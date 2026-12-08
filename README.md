@@ -6,7 +6,7 @@
 The goal is to help travellers discover not only the famous ghats and temples but also the lesser-known stories and experiences that make Kashi unique.
 
 ## 🌐 Live Website
-[Visit Unseen Kashi](https://sanjeevkummrr.github.io/Unseen-Kashi/)
+[Visit Unseen Kashi](https://sanjeevkummrr.github.io/Kashi2.0/)
 
 ## ✨ Features
 
