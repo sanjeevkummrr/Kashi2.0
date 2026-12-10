@@ -1462,3 +1462,90 @@ h2 em {
     font-size: 11px;
   }
 }
+/* ADD TO TRAIL BUTTON & WHATSAPP TRAIL STYLING */
+.trail-toggle-btn {
+  background: rgba(197, 161, 93, 0.12) !important;
+  border: 1px solid var(--gold) !important;
+  color: var(--gold-light) !important;
+  padding: 7px 13px;
+  border-radius: 3px;
+  font-size: 11px !important;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.trail-toggle-btn:hover,
+.trail-toggle-btn.added {
+  background: var(--gold) !important;
+  color: var(--bg) !important;
+}
+
+.favourite-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  padding: 10px 16px;
+  color: var(--ivory);
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.trail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+/* ADD TO TRAIL & FLOATING WHATSAPP BAR */
+.trail-toggle-btn {
+  background: rgba(197, 161, 93, 0.14) !important;
+  border: 1px solid var(--gold) !important;
+  color: var(--gold-light) !important;
+  padding: 7px 14px;
+  border-radius: 3px;
+  font-size: 11px !important;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.trail-toggle-btn:hover,
+.trail-toggle-btn.added {
+  background: var(--gold) !important;
+  color: var(--bg) !important;
+}
+
+.favourite-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  padding: 10px 16px;
+  color: var(--ivory);
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.floating-trail-bar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #201f1a;
+  border: 1px solid var(--gold);
+  padding: 12px 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 999;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  width: max-content;
+  max-width: 92vw;
+}
+
+.floating-trail-bar span {
+  font-size: 13px;
+  color: var(--ivory);
+  font-weight: 500;
+}
