@@ -2,7 +2,7 @@
 
 Beyond the Ghats. Discover the Soul of Kashi.
 
-🔗 Live Preview: https://sanjeevkummrr.github.io/Unseen-Kashi/
+🔗 Live Preview: (https://sanjeevkummrr.github.io/Kashi2.0/)
 
 Unseen Kashi is a responsive, culturally rich web application designed to help travelers explore the hidden temples, sacred ghats, heritage alleys, and iconic street food of Varanasi (Banaras/Kashi). Users can curate their own custom sightseeing trail and directly inquire about timings, routes, and guided tours via WhatsApp.
 
