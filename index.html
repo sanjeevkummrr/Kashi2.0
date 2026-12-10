@@ -31,6 +31,7 @@
       <a href="#explore" data-i18n="explore">Explore</a>
       <a href="#experiences" data-i18n="experiences">Experiences</a>
       <a href="#planner" data-i18n="planner">Plan a Trip</a>
+      <a href="#trail">My Trail</a>
       <a href="#gallery" data-i18n="gallery">Gallery</a>
       <a href="#planner" class="nav-cta" data-i18n="discoverCta">Discover Kashi ↗</a>
     </nav>
@@ -76,9 +77,9 @@
         <div>
           <div class="eyebrow">THE CITY AWAITS</div>
           <h2>Explore <em>Kashi</em></h2>
-          <p>From sacred temples to forgotten corners.</p>
+          <p>Select places you want to visit using "+ Add to Trail" and ask timing & route directly on WhatsApp.</p>
         </div>
-        <a href="#map" class="text-link">Explore on map ↗</a>
+        <a href="#trail" class="text-link">View My Trail ↗</a>
       </div>
 
       <div class="toolbar">
@@ -88,7 +89,7 @@
           <option value="Temple">Temples</option>
           <option value="Ghat">Ghats</option>
           <option value="Heritage">Heritage</option>
-          <option value="Nature">Nature</option>
+          <option value="Food">Food</option>
         </select>
       </div>
 
@@ -234,17 +235,25 @@
       </div>
     </section>
 
-    <!-- FAVOURITES -->
-    <section class="section favourites-section">
+    <!-- YOUR KASHI TRAIL (SAVED PLACES + WHATSAPP REDIRECT) -->
+    <section class="section favourites-section" id="trail">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">YOUR PERSONAL COLLECTION</div>
-          <h2>Saved <em>Places</em></h2>
-          <p>Keep your favourite destinations close.</p>
+          <div class="eyebrow">YOUR PERSONAL TRAIL</div>
+          <h2>Your Kashi <em>Trail</em></h2>
+          <p>Jo jagah aapko ghoomni hain unhe add karein aur seedha WhatsApp par timing & route poochein.</p>
         </div>
       </div>
       <div id="favouritesList" class="favourites-list">
-        <p class="empty-state">Your saved places will appear here. Use the ♡ button on any destination.</p>
+        <p class="empty-state">Abhi aapki trail khali hai. Upar kisi bhi destination par "+ Add to Trail" click karein.</p>
+      </div>
+      <div id="trailActions" class="trail-actions" style="display: none; margin-top: 24px;">
+        <button id="sendTrailWhatsapp" class="btn btn-gold">
+          Ask Timing & Plan on WhatsApp ↗
+        </button>
+        <button id="clearTrail" class="btn btn-outline" style="margin-left: 10px;">
+          Clear Trail
+        </button>
       </div>
     </section>
 
@@ -359,12 +368,11 @@
       <h2>See you in <em>Kashi.</em></h2>
       <p>Have a question or need help planning your visit?</p>
       <a href="https://wa.me/9169203351?text=Namaste%2C%20I%20am%20interested%20in%20exploring%20Kashi.%20Please%20help%20me%20plan%20my%20trip."
-   target="_blank"
-   rel="noopener"
-   class="btn btn-gold">
-   Contact via WhatsApp ↗
-</a>
-      <p class="small-note">Replace the WhatsApp link with your own verified business number before publishing.</p>
+         target="_blank"
+         rel="noopener"
+         class="btn btn-gold">
+         Contact via WhatsApp ↗
+      </a>
     </section>
   </main>
 
@@ -376,34 +384,41 @@
     <p>Beyond the Ghats. Discover the Soul of Kashi.</p>
     <div class="footer-links">
       <a href="#explore">Explore</a>
+      <a href="#trail">My Trail</a>
       <a href="#planner">Plan a Trip</a>
       <a href="#about">About</a>
       <a href="#assistant">Travel Assistant</a>
     </div>
 
-<div class="image-credits">
-  <p><strong>Photography Credits & Licences</strong></p>
-
-  <p>
-    <a href="https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg" target="_blank" rel="noopener">Ganga Sunrise – Schwiki</a> ·
-    <a href="https://commons.wikimedia.org/wiki/File:Kashi_Vishwanath_Corridor_Gate.jpg" target="_blank" rel="noopener">Kashi Vishwanath – RishabhSinghIND</a> ·
-    <a href="https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg" target="_blank" rel="noopener">Sarnath – Hardy Explorer</a> ·
-    <a href="https://commons.wikimedia.org/wiki/File:A_lane_leading_to_Meera_Ghat,_in_Varanasi.jpg" target="_blank" rel="noopener">Old Kashi Lane – R. M. Calamar</a> ·
-    <a href="https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_evening_at_Dashashwamedh_ghat,_Varanasi.jpg" target="_blank" rel="noopener">Ganga Aarti – Original photographer</a>
-  </p>
-
-  <p>
-    Images are credited to their respective creators.
-    Please refer to the original Wikimedia Commons file pages
-    for individual licence and attribution requirements.
-  </p>
-</div>
+    <div class="image-credits">
+      <p><strong>Photography Credits & Licences</strong></p>
+      <p>
+        <a href="https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg" target="_blank" rel="noopener">Ganga Sunrise – Schwiki</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Kashi_Vishwanath_Corridor_Gate.jpg" target="_blank" rel="noopener">Kashi Vishwanath – RishabhSinghIND</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg" target="_blank" rel="noopener">Sarnath – Hardy Explorer</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:A_lane_leading_to_Meera_Ghat,_in_Varanasi.jpg" target="_blank" rel="noopener">Old Kashi Lane – R. M. Calamar</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_evening_at_Dashashwamedh_ghat,_Varanasi.jpg" target="_blank" rel="noopener">Ganga Aarti – Original photographer</a>
+      </p>
+      <p>
+        Images are credited to their respective creators.
+        Please refer to the original Wikimedia Commons file pages
+        for individual licence and attribution requirements.
+      </p>
+    </div>
 
     <div class="footer-bottom">
       <span>© <span id="year"></span> Unseen Kashi. All rights reserved.</span>
       <span>Made with ♥ for Kashi</span>
     </div>
   </footer>
+
+  <!-- FLOATING WHATSAPP TRAIL BAR -->
+  <div id="floatingTrailBar" class="floating-trail-bar" style="display: none;">
+    <span id="floatingTrailCount">0 Places added</span>
+    <button id="floatingWhatsappBtn" class="btn btn-gold">
+      Ask Time & Plan on WhatsApp ↗
+    </button>
+  </div>
 
   <button id="backToTop" aria-label="Back to top">↑</button>
   <script src="script.js"></script>
