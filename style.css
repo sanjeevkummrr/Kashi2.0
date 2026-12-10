@@ -1380,3 +1380,85 @@ h2 em {
 .image-credits a:hover {
   color: white;
 }
+
+/* Dynamic image styling */
+
+.destination-image {
+  position: relative;
+  height: 230px;
+  background-color: #30291e;
+  background-position: center;
+  background-size: cover;
+}
+
+.image-credit {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 9px;
+  border: none;
+  border-radius: 3px;
+  background: rgba(0,0,0,.75);
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.food-photo {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  margin-bottom: 20px;
+  background: #30291e;
+}
+
+.food-photo-source {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.food-photo-source[hidden] {
+  display: none;
+}
+/* TOP RIGHT LANGUAGE TOGGLE */
+.header-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.navbar nav {
+  margin-left: auto;
+  margin-right: 22px;
+}
+
+.language-btn {
+  background: rgba(197, 161, 93, 0.12);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.language-btn:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+@media (max-width: 700px) {
+  .header-right-controls {
+    gap: 10px;
+  }
+  .language-btn {
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+}
