@@ -1,8 +1,10 @@
 "use strict";
 
 // ==========================================
-// UNSEEN KASHI - DESTINATIONS DATA (LOCAL IMAGES)
+// UNSEEN KASHI - DESTINATIONS DATA
 // ==========================================
+
+const WHATSAPP_NUMBER = "9169203351"; // Apna 12-digit WhatsApp number (91 + 10 digits) yahan check karein
 
 const destinations = [
   {
@@ -371,7 +373,7 @@ let currentLanguage = getStored("uk_language", "en");
 let lastItinerary = getStored("uk_itinerary", null);
 
 // ==========================================
-// DESTINATION RENDERING
+// DESTINATION RENDERING (WITH ADD TO TRAIL)
 // ==========================================
 
 const destinationGrid = document.getElementById("destinationGrid");
@@ -385,7 +387,7 @@ function renderDestinations(list = destinations) {
   }
 
   list.forEach(place => {
-    const isFavourite = favourites.includes(place.id);
+    const isAdded = favourites.includes(place.id);
     const card = document.createElement("article");
     card.className = "destination-card";
 
@@ -397,10 +399,10 @@ function renderDestinations(list = destinations) {
 
         <span class="destination-tag">${place.category}</span>
 
-        <button class="fav-btn ${isFavourite ? "active" : ""}"
+        <button class="fav-btn ${isAdded ? "active" : ""}"
           data-fav="${place.id}"
-          aria-label="Save ${place.name}">
-          ${isFavourite ? "♥" : "♡"}
+          aria-label="Add ${place.name} to trail">
+          ${isAdded ? "✓" : "+"}
         </button>
       </div>
 
@@ -414,14 +416,12 @@ function renderDestinations(list = destinations) {
         </div>
 
         <div class="destination-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}"
-            target="_blank"
-            rel="noopener">
-            View Location ↗
-          </a>
+          <button class="trail-toggle-btn ${isAdded ? "added" : ""}" data-fav="${place.id}">
+            ${isAdded ? "✓ Added to Trail" : "+ Add to Trail"}
+          </button>
 
           <button data-audio="${place.id}">
-            Listen to story ♫
+            Listen ♫
           </button>
         </div>
       </div>
@@ -452,7 +452,7 @@ document.getElementById("searchInput").addEventListener("input", filterDestinati
 document.getElementById("categoryFilter").addEventListener("change", filterDestinations);
 
 // ==========================================
-// FAVOURITES
+// TRAIL / FAVOURITES + FLOATING BAR + WHATSAPP REDIRECT
 // ==========================================
 
 function toggleFavourite(id) {
@@ -469,24 +469,68 @@ function toggleFavourite(id) {
 
 function renderFavourites() {
   const container = document.getElementById("favouritesList");
+  const trailActions = document.getElementById("trailActions");
+  const floatingBar = document.getElementById("floatingTrailBar");
+  const floatingCount = document.getElementById("floatingTrailCount");
   const savedPlaces = destinations.filter(place => favourites.includes(place.id));
+
+  // Floating bar update
+  if (floatingBar && floatingCount) {
+    if (savedPlaces.length > 0) {
+      floatingBar.style.display = "flex";
+      floatingCount.textContent = `${savedPlaces.length} ${savedPlaces.length === 1 ? "Place" : "Places"} added to your trail`;
+    } else {
+      floatingBar.style.display = "none";
+    }
+  }
 
   if (!savedPlaces.length) {
     container.innerHTML =
-      '<p class="empty-state">Your saved places will appear here. Use the ♡ button on any destination.</p>';
+      '<p class="empty-state">Abhi aapki trail khali hai. Upar kisi bhi destination par "+ Add to Trail" click karein.</p>';
+    if (trailActions) trailActions.style.display = "none";
     return;
   }
 
-  container.innerHTML = savedPlaces.map(place => `
+  container.innerHTML = savedPlaces.map((place, index) => `
     <div class="favourite-chip">
-      ${place.name}
+      <span>${index + 1}. ${place.name}</span>
       <button data-remove="${place.id}" aria-label="Remove ${place.name}"
-        style="background:none;border:0;color:#e77b73;margin-left:8px">
+        style="background:none;border:0;color:#e77b73;margin-left:10px;font-size:16px;">
         ×
       </button>
     </div>
   `).join("");
+
+  if (trailActions) trailActions.style.display = "flex";
 }
+
+function redirectToWhatsAppTrail() {
+  const savedPlaces = destinations.filter(place => favourites.includes(place.id));
+  if (!savedPlaces.length) return;
+
+  const placesListText = savedPlaces
+    .map((place, i) => `${i + 1}. ${place.name} (${place.category})`)
+    .join("\n");
+
+  const message =
+    `Namaste Unseen Kashi! 🙏\n\n` +
+    `Mujhe Kashi mein yeh-yeh jagah ghoomni hain:\n\n` +
+    `${placesListText}\n\n` +
+    `Kripya batayein ki in sab jagahon ko cover karne mein kitna time lagega, best route kya hoga, aur guided tour / stay ke kya options hain?`;
+
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(whatsappUrl, "_blank", "noopener");
+}
+
+document.getElementById("sendTrailWhatsapp")?.addEventListener("click", redirectToWhatsAppTrail);
+document.getElementById("floatingWhatsappBtn")?.addEventListener("click", redirectToWhatsAppTrail);
+
+document.getElementById("clearTrail")?.addEventListener("click", () => {
+  favourites = [];
+  saveStored("uk_favourites", favourites);
+  filterDestinations();
+  renderFavourites();
+});
 
 document.addEventListener("click", event => {
   const favButton = event.target.closest("[data-fav]");
@@ -751,16 +795,7 @@ const translations = {
     experiences: "Experiences",
     planner: "Plan a Trip",
     gallery: "Gallery",
-    discoverCta: "Discover Kashi ↗",
-    heroTitle: "Beyond the Ghats.<br>Discover the <em>Soul</em> of Kashi.",
-    heroSub: "Where every narrow lane tells a story, every sunrise feels sacred, and every moment becomes a memory.",
-    heroBtn1: "Explore the City ↗",
-    heroBtn2: "Plan Your Journey",
-    exploreHeading: "Explore <em>Kashi</em>",
-    expHeading: "Experience <em>Banaras</em>",
-    foodHeading: "Food & <em>Flavours</em>",
-    plannerHeading: "Plan Your <em>Kashi Journey</em>",
-    contactHeading: "See you in <em>Kashi.</em>"
+    discoverCta: "Discover Kashi ↗"
   },
   hi: {
     home: "होम",
@@ -768,16 +803,7 @@ const translations = {
     experiences: "अनुभव",
     planner: "यात्रा योजना",
     gallery: "गैलरी",
-    discoverCta: "काशी जानें ↗",
-    heroTitle: "घाटों से परे,<br>काशी की <em>आत्मा</em> को महसूस करें।",
-    heroSub: "जहाँ हर संकरी गली एक कहानी कहती है, हर सूर्योदय पावन लगता है, और हर पल एक याद बन जाता है।",
-    heroBtn1: "शहर घूमें ↗",
-    heroBtn2: "यात्रा प्लान करें",
-    exploreHeading: "<em>काशी</em> दर्शन",
-    expHeading: "<em>बनारस</em> का अनुभव",
-    foodHeading: "स्वाद और <em>जायका</em>",
-    plannerHeading: "अपनी <em>काशी यात्रा</em> प्लान करें",
-    contactHeading: "<em>काशी</em> में मिलते हैं।"
+    discoverCta: "काशी जानें ↗"
   }
 };
 
