@@ -96,6 +96,39 @@
       <div class="destination-grid" id="destinationGrid"></div>
     </section>
 
+    <!-- SERIAL GHAT WALK (SOUTH TO NORTH - ALL 84 GHATS) -->
+    <section class="section ghat-walk-section" id="ghat-walk">
+      <div class="section-heading" style="margin-bottom: 18px;">
+        <div>
+          <div class="eyebrow">SOUTH TO NORTH SEQUENCE • ALL 84 GHATS</div>
+          <h2>The Sacred <em>Ghat Sequence</em></h2>
+          <p>Assi Ghat se Adi Keshav Ghat tak — kisi bhi ghat par click karke uski detail dekhein.</p>
+        </div>
+      </div>
+
+      <div class="ghat-filter-bar">
+        <input type="search" id="ghatSearchInput" placeholder="Ghat ka naam likh kar dhundhein (e.g. Manikarnika, Kedar)...">
+      </div>
+
+      <div class="ghat-timeline" id="ghatTimeline"></div>
+    </section>
+
+    <!-- GHAT DETAIL POP-UP MODAL -->
+    <div id="ghatModal" class="ghat-modal" aria-hidden="true">
+      <div class="ghat-modal-box">
+        <button id="closeGhatModal" class="ghat-modal-close" aria-label="Close">×</button>
+        <span id="modalOrder" class="eyebrow"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalZone" class="modal-zone"></p>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div id="modalBestTime" class="modal-time"></div>
+        <div class="modal-actions">
+          <button id="modalAddTrail" class="btn btn-gold">+ Add to My Trail</button>
+          <a id="modalMapLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">Open Map ↗</a>
+        </div>
+      </div>
+    </div>
+
     <!-- HIDDEN GEMS -->
     <section class="hidden-section section">
       <div class="hidden-copy">
