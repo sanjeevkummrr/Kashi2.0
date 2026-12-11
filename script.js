@@ -889,6 +889,173 @@ backToTop.addEventListener("click", () => {
 });
 
 // ==========================================
+// SERIAL GHAT SEQUENCE (SOUTH TO NORTH) & POP-UP
+// ==========================================
+
+// ==========================================
+// ALL 84 GHATS IN SERIAL ORDER (SOUTH TO NORTH)
+// ==========================================
+
+const all84Ghats = [
+  { name: "Assi Ghat", zone: "South Zone", desc: "Where River Assi meets the Ganga; famous for Subah-e-Banaras sunrise aarti and morning yoga.", time: "5:00 AM – 7:00 AM & 6:30 PM", destId: 11 },
+  { name: "Ganga Mahal Ghat", zone: "South Zone", desc: "Built in the 19th century by the Maharaja of Benares adjacent to Assi Ghat.", time: "Morning & Evening" },
+  { name: "Rewa Ghat", zone: "South Zone", desc: "Named after the historic estate of Rewa (Madhya Pradesh), featuring stone palace steps.", time: "Morning & Sunset" },
+  { name: "Tulsi Ghat", zone: "South Zone", desc: "Named after poet-saint Goswami Tulsidas who lived here and composed parts of Ramcharitmanas.", time: "5:30 AM – 8:00 AM", destId: 14 },
+  { name: "Bhadaini Ghat", zone: "South Zone", desc: "Associated with the ancient Surya (Sun) shrine and waterworks heritage of Kashi.", time: "Morning" },
+  { name: "Janaki Ghat", zone: "South Zone", desc: "Built in 1870 by Maharani Kunwar of Sursand; known for its riverside shrines.", time: "Morning & Evening" },
+  { name: "Mata Anandamai Ghat", zone: "South Zone", desc: "Named after saint Sri Anandamayi Ma, adjoining her peaceful riverside ashram.", time: "6:00 AM – 7:00 PM" },
+  { name: "Vachcharaja Ghat", zone: "South Zone", desc: "Quiet stone ghat traditionally associated with the Jain community of Varanasi.", time: "Morning" },
+  { name: "Jain Ghat", zone: "South Zone", desc: "Birthplace of the 7th Jain Tirthankara Suparshvanatha, crowned by white-and-red temple spires.", time: "6:00 AM – 8:30 AM", destId: 16 },
+  { name: "Nishadraj Ghat", zone: "South Zone", desc: "Named after Nishadraj, the legendary boatman devotee from the Ramayana; hub of local boatmen.", time: "Morning", destId: 16 },
+  { name: "Prabhu Ghat", zone: "South Zone", desc: "Built in the early 20th century by Babu Nirmal Kumar of Bengal.", time: "Morning" },
+  { name: "Panchkota Ghat", zone: "South Zone", desc: "Constructed in the late 19th century by the Raja of Panchkot (Bengal).", time: "Morning" },
+  { name: "Chet Singh Ghat", zone: "South Zone", desc: "Fortress-like riverside palace where Maharaja Chet Singh fought British forces in 1781.", time: "Morning & Sunset" },
+  { name: "Niranjani Ghat", zone: "South Zone", desc: "Associated with the Niranjani Akhara of Naga sadhus, built in 1897.", time: "Morning" },
+  { name: "Mahanirvani Ghat", zone: "South Zone", desc: "Linked to the Mahanirvani Akhara; visited by devotees for quiet morning baths.", time: "Morning" },
+  { name: "Shivala Ghat", zone: "South Zone", desc: "Built by Raja Balwant Singh; features historic royal architecture and Shiva temples.", time: "Morning & Sunset" },
+  { name: "Gularia Ghat", zone: "South Zone", desc: "Named after a large gular (fig) tree that once stood on its embankment.", time: "Morning" },
+  { name: "Dandi Ghat", zone: "South Zone", desc: "Traditionally used by Dandi sanyasis (ascetics carrying ceremonial staffs).", time: "Morning" },
+  { name: "Hanuman Ghat", zone: "South Zone", desc: "Originally Rameswaram Ghat; associated with Saint Vallabhacharya and South Indian heritage.", time: "6:00 AM – 8:00 PM" },
+  { name: "Prachin Hanuman Ghat", zone: "South Zone", desc: "Houses an ancient Hanuman shrine revered by local wrestlers and devotees.", time: "Morning & Evening" },
+  { name: "Karnataka State Ghat", zone: "South Zone", desc: "Built by the Mysore royal state in the early 20th century for pilgrims from Karnataka.", time: "Morning" },
+  { name: "Harishchandra Ghat", zone: "South-Central Zone", desc: "One of Kashi's two sacred cremation ghats, named after truthful King Harishchandra.", time: "24 Hours (Respectful visit)" },
+  { name: "Lali Ghat", zone: "South-Central Zone", desc: "Built in 1778; known for traditional akharas (wrestling grounds) and narrow lane access.", time: "Morning" },
+  { name: "Vijayanagaram Ghat", zone: "South-Central Zone", desc: "Constructed in 1890 by the Maharaja of Vijayanagaram with distinctive South Indian stonework.", time: "Morning" },
+  { name: "Kedar Ghat", zone: "South-Central Zone", desc: "Home to the famous Gauri Kund and Kedareshwar Temple, painted in iconic red-and-white stripes.", time: "5:30 AM – 9:00 PM" },
+  { name: "Chaowki Ghat", zone: "South-Central Zone", desc: "Known for its sacred peepal tree sheltering ancient stone Naga (serpent) idols.", time: "Morning" },
+  { name: "Ksemesvara Ghat", zone: "South-Central Zone", desc: "Named after Lord Ksemesvara; also historically known as Somesvara Ghat.", time: "Morning" },
+  { name: "Mansarovar Ghat", zone: "South-Central Zone", desc: "Built by Raja Man Singh of Amber; named after the sacred Mansarovar Lake.", time: "Morning" },
+  { name: "Narad Ghat", zone: "South-Central Zone", desc: "Named after Sage Narada; local folklore says couples bathing here face playful quarrels.", time: "Morning" },
+  { name: "Raja Ghat", zone: "South-Central Zone", desc: "Built by Bajirao Peshwa I in the 18th century; features grand Maratha architecture.", time: "Morning & Sunset" },
+  { name: "Khori Ghat", zone: "South-Central Zone", desc: "Also known as Ganga Mahal (II) Ghat, tucked between Raja and Pandey Ghats.", time: "Morning" },
+  { name: "Pandey Ghat", zone: "South-Central Zone", desc: "Named after famous wrestler Babua Pandey; lively morning akhara and riverfront.", time: "Morning" },
+  { name: "Sarveshwara Ghat", zone: "South-Central Zone", desc: "Small, peaceful ghat named after the Sarveshwara Shiva shrine above its steps.", time: "Morning" },
+  { name: "Digpatia Ghat", zone: "South-Central Zone", desc: "Built in 1830 by the Raja of Digpatia (Bengal) with an ornate riverside palace.", time: "Morning" },
+  { name: "Chausathi Ghat", zone: "Central Zone", desc: "Home to the ancient temple of 64 Yoginis; famous for vibrant Holi celebrations.", time: "6:00 AM – 8:00 PM" },
+  { name: "Rana Mahal Ghat", zone: "Central Zone", desc: "Built in 1670 by Rana Jagat Singh of Udaipur in classic Rajasthani palace style.", time: "Morning & Sunset" },
+  { name: "Darbhanga Ghat", zone: "Central Zone", desc: "Famous for its towering sandstone palace built by the royal family of Darbhanga.", time: "Morning & Sunset" },
+  { name: "Munshi Ghat", zone: "Central Zone", desc: "Built in 1912 by Sridhara Narayana Munshi, finance minister of the Darbhanga estate.", time: "Morning & Sunset" },
+  { name: "Ahilyabai Ghat", zone: "Central Zone", desc: "Rebuilt in 1778 by Queen Ahilyabai Holkar of Indore, who also rebuilt Kashi Vishwanath.", time: "Morning & Evening" },
+  { name: "Sheetla Ghat", zone: "Central Zone", desc: "Adjacent to Dashashwamedh; houses the sacred Sheetla Mata shrine visited by newlyweds.", time: "Morning & Evening" },
+  { name: "Dashashwamedh Ghat", zone: "Central Zone • Main Ghat", desc: "Kashi's oldest and liveliest ghat, world-famous for the grand evening Agni Pooja Ganga Aarti.", time: "Evening Aarti: 6:00 / 7:00 PM", destId: 10 },
+  { name: "Prayag Ghat", zone: "Central Zone", desc: "Represents the spiritual merit of Prayagraj right within Kashi; adjoins Dashashwamedh.", time: "Morning & Evening" },
+  { name: "Rajendra Prasad Ghat", zone: "Central Zone", desc: "Named in 1979 after India's first President, Dr. Rajendra Prasad; features a stone horse pillar.", time: "Morning & Evening" },
+  { name: "Man Mandir Ghat", zone: "Central Zone", desc: "Built by Raja Man Singh in 1600; houses Sawai Jai Singh's 18th-century rooftop astronomical observatory.", time: "8:30 AM – 5:00 PM", destId: 22 },
+  { name: "Tripura Bhairavi Ghat", zone: "Central Zone", desc: "Named after Goddess Tripura Bhairavi, one of the ten Mahavidyas worshipped above the ghat.", time: "Morning & Evening" },
+  { name: "Meer Ghat", zone: "Central Zone", desc: "Known for the Dharmakup (sacred well) and Vishalakshi Shakti Peeth temple nearby.", time: "6:00 AM – 8:00 PM" },
+  { name: "Phuta / Naya Ghat", zone: "Central Zone", desc: "Originally Yajnesvara Ghat; reconstructed in the 19th century as Naya (New) Ghat.", time: "Morning" },
+  { name: "Nepali Ghat", zone: "Central Zone", desc: "Connected to the historic Nepali heritage presence along the central riverfront.", time: "Morning" },
+  { name: "Lalita Ghat", zone: "Central Zone", desc: "Gateway to Kashi Vishwanath Corridor and home to the 19th-century wooden Nepali Temple.", time: "6:00 AM – 8:00 PM", destId: 6 },
+  { name: "Bauli / Amroha Ghat", zone: "Central Zone", desc: "Named after a deep stepwell (bauli) built on its upper terrace in the 18th century.", time: "Morning" },
+  { name: "Jalashayi Ghat", zone: "Central Zone", desc: "Situated right beside Manikarnika; historically used for sacred rituals before cremation.", time: "Morning" },
+  { name: "Khirki Ghat", zone: "Central Zone", desc: "Named for its window-like architectural openings overlooking the sacred cremation ground.", time: "Morning" },
+  { name: "Manikarnika Ghat", zone: "Central Zone", desc: "The primary Mahashamshana (sacred cremation ghat) of Kashi, believed to grant moksha.", time: "24 Hours (Observe respectfully)" },
+  { name: "Bajirao Ghat", zone: "Central Zone", desc: "Built by Peshwa Bajirao II; houses the Dattatreya shrine.", time: "Morning" },
+  { name: "Scindia Ghat", zone: "Central Zone", desc: "Famous for the tilted, half-submerged Ratneshwar Mahadev temple and massive stone walls.", time: "4:30 PM – 6:30 PM", destId: 15 },
+  { name: "Sankatha Ghat", zone: "Central-North Zone", desc: "Leads directly to the revered Sankatha Devi temple; popular on Fridays.", time: "6:00 AM – 8:00 PM" },
+  { name: "Ganga Mahal (II) Ghat", zone: "Central-North Zone", desc: "Historic riverfront embankment adjoining Sankatha and Bhonsale Ghats.", time: "Morning" },
+  { name: "Bhonsale Ghat", zone: "Central-North Zone", desc: "Built in 1795 by the Bhonsale royal family of Nagpur with ornate stone windows.", time: "Morning" },
+  { name: "Naya Ghat (North)", zone: "Central-North Zone", desc: "Rebuilt after riverbank erosion; connects Bhonsale Ghat to Ganesh Ghat.", time: "Morning" },
+  { name: "Ganesh Ghat", zone: "Central-North Zone", desc: "Also known as Agnishwar Ghat; named after the ancient Ganesha temple above it.", time: "Morning" },
+  { name: "Mehta Ghat", zone: "Central-North Zone", desc: "Built in the early 20th century by V.S. Mehta; features clean, wide steps.", time: "Morning" },
+  { name: "Ram Ghat", zone: "Central-North Zone", desc: "Built by the Raja of Jaipur; houses shrines dedicated to Lord Rama and Hanuman.", time: "Morning" },
+  { name: "Jatara Ghat", zone: "Central-North Zone", desc: "Built in 1766 by Madho Rao Peshwa; peaceful stretch away from heavy tourist crowds.", time: "Morning" },
+  { name: "Raja Gwalior Ghat", zone: "Central-North Zone", desc: "Constructed by the Scindia rulers of Gwalior in the 19th century.", time: "Morning" },
+  { name: "Mangala Gauri Ghat", zone: "Central-North Zone", desc: "Steps leading up to the ancient Mangala Gauri temple (one of Kashi's Gauri shrines).", time: "6:00 AM – 8:00 PM" },
+  { name: "Venimadhav Ghat", zone: "Central-North Zone", desc: "Part of the sacred Panchaganga complex, dedicated to Lord Vishnu as Venimadhav.", time: "Morning" },
+  { name: "Panchaganga Ghat", zone: "Central-North Zone", desc: "Believed to be the secret confluence of five sacred rivers; famous for Kartik month lamps.", time: "5:30 AM – 8:00 PM" },
+  { name: "Durga Ghat", zone: "North-Central Zone", desc: "Built in 1772 by Narayana Dikshit; offers sweeping views of the crescent bend of the Ganga.", time: "Morning & Sunset" },
+  { name: "Brahma Ghat", zone: "North-Central Zone", desc: "Associated with Lord Brahma and traditional Vedic learning monasteries above the steps.", time: "Morning" },
+  { name: "Bundi Parkota Ghat", zone: "North-Central Zone", desc: "Built in 1580 by Surjan Hada, the ruler of Bundi (Rajasthan), with fort-like walls.", time: "Morning" },
+  { name: "Sheetla Ghat (North)", zone: "North-Central Zone", desc: "Northern shrine dedicated to Goddess Sheetla along the quiet old-city stretch.", time: "Morning" },
+  { name: "Lal Ghat", zone: "North-Central Zone", desc: "Known for historic brick-and-stone masonry overlooking the tranquil northern river curve.", time: "Morning" },
+  { name: "Hanumangarhi Ghat", zone: "North Zone", desc: "Connected to the Hanumangarhi monastic order; serene river views.", time: "Morning" },
+  { name: "Gaya Ghat", zone: "North Zone", desc: "Associated with ancestral rituals (Pind Daan) traditionally linked to Gaya.", time: "Morning" },
+  { name: "Badri Narayan Ghat", zone: "North Zone", desc: "Dedicated to Lord Badrinath; peaceful embankment lined with old neem and peepal trees.", time: "Morning" },
+  { name: "Trilochan Ghat", zone: "North Zone", desc: "Named after the ancient Trilochan Mahadev temple nearby; features two stone turrets in the river.", time: "6:00 AM – 8:00 PM" },
+  { name: "Gola Ghat", zone: "North Zone", desc: "Historically served as a major river port and grain storage (gola) point in old Banaras.", time: "Morning" },
+  { name: "Nandeshwar Ghat", zone: "North Zone", desc: "Named after Nandi, the sacred bull of Lord Shiva; quiet local neighbourhood ghat.", time: "Morning" },
+  { name: "Sakka Ghat", zone: "North Zone", desc: "Constructed in the late 18th century; offers unobstructed sunrise views across the Ganga.", time: "Morning" },
+  { name: "Telianala Ghat", zone: "North Zone", desc: "Marks the historic stream channel meeting the river in northern Varanasi.", time: "Morning" },
+  { name: "Naya / Phuta Ghat (North)", zone: "North Zone", desc: "Peaceful northern embankment near Prahlad Ghat.", time: "Morning" },
+  { name: "Prahlad Ghat", zone: "North Zone", desc: "Named after devotee Prahlad; wide, breezy steps popular with morning walkers.", time: "6:00 AM – 9:00 AM" },
+  { name: "Rani Ghat", zone: "North Zone", desc: "Built by Queen Baija Bai of Gwalior; stands just south of Rajghat.", time: "Morning" },
+  { name: "Rajghat & Namo Ghat", zone: "North End • Malviya Bridge", desc: "Historic northern gateway beneath Malviya Bridge, adjoining modern Namo Ghat's Namaste sculptures.", time: "6:00 AM – 9:00 PM", destId: 12 },
+  { name: "Adi Keshav Ghat", zone: "North End • Varuna Sangam", desc: "The 84th and northernmost ghat where the Varuna meets the Ganga; home to Kashi's oldest Vishnu temple.", time: "6:00 AM – 8:00 PM", destId: 8 }
+];
+
+function renderGhatTimeline(filterText = "") {
+  const container = document.getElementById("ghatTimeline");
+  if (!container) return;
+
+  const query = filterText.trim().toLowerCase();
+
+  const html = all84Ghats
+    .map((ghat, idx) => ({ ...ghat, num: String(idx + 1).padStart(2, "0"), originalIdx: idx }))
+    .filter(g => g.name.toLowerCase().includes(query) || g.zone.toLowerCase().includes(query))
+    .map((ghat, i, arr) => `
+      <button type="button" class="ghat-pill" data-ghat-index="${ghat.originalIdx}">
+        <span>${ghat.num}.</span> ${ghat.name}
+      </button>${i < arr.length - 1 ? '<span class="ghat-arrow">→</span>' : ''}
+    `)
+    .join("");
+
+  container.innerHTML = html || '<p class="empty-state">Is naam ka koi ghat nahi mila.</p>';
+}
+
+document.getElementById("ghatSearchInput")?.addEventListener("input", (e) => {
+  renderGhatTimeline(e.target.value);
+});
+
+function openGhatModal(index) {
+  const ghat = all84Ghats[index];
+  const modal = document.getElementById("ghatModal");
+  if (!ghat || !modal) return;
+
+  const stepNum = String(index + 1).padStart(2, "0");
+  document.getElementById("modalOrder").textContent = `GHAT #${stepNum} OF ${all84Ghats.length} • SOUTH TO NORTH`;
+  document.getElementById("modalTitle").textContent = ghat.name;
+  document.getElementById("modalZone").textContent = ghat.zone;
+  document.getElementById("modalDesc").textContent = ghat.desc;
+  document.getElementById("modalBestTime").textContent = `◷ Best Time: ${ghat.time}`;
+
+  const addBtn = document.getElementById("modalAddTrail");
+  if (ghat.destId) {
+    addBtn.style.display = "inline-flex";
+    const isAdded = favourites.includes(ghat.destId);
+    addBtn.textContent = isAdded ? "✓ Added in Trail" : "+ Add to My Trail";
+    addBtn.onclick = () => {
+      toggleFavourite(ghat.destId);
+      addBtn.textContent = favourites.includes(ghat.destId) ? "✓ Added in Trail" : "+ Add to My Trail";
+    };
+  } else {
+    // Jin ghats ka card upar Explore mein nahi hai, unke liye seedha WhatsApp enquiry button
+    addBtn.style.display = "inline-flex";
+    addBtn.textContent = "Ask on WhatsApp ↗";
+    addBtn.onclick = () => {
+      const msg = `Namaste Unseen Kashi! Mujhe Ghat #${stepNum} (${ghat.name}) aur aas-paas ke ghats ke baare mein jaankari chahiye.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    };
+  }
+
+  document.getElementById("modalMapLink").href =
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ghat.name + ", Varanasi")}`;
+
+  modal.classList.add("open");
+}
+
+document.addEventListener("click", (e) => {
+  const stepCard = e.target.closest("[data-ghat-index]");
+  if (stepCard) {
+    openGhatModal(Number(stepCard.dataset.ghatIndex));
+  }
+  if (e.target.id === "closeGhatModal" || e.target.id === "ghatModal") {
+    document.getElementById("ghatModal")?.classList.remove("open");
+  }
+});
+
+
+// ==========================================
 // INITIALIZATION
 // ==========================================
 
@@ -896,6 +1063,7 @@ function initializeWebsite() {
   document.getElementById("year").textContent = new Date().getFullYear();
 
   renderDestinations();
+  renderGhatTimeline(); 
   renderFood();
   renderMapList();
   renderFavourites();
