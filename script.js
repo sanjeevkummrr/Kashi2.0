@@ -370,7 +370,6 @@ function saveStored(key, value) {
 
 let favourites = getStored("uk_favourites", []);
 let currentLanguage = getStored("uk_language", "en");
-let lastItinerary = getStored("uk_itinerary", null);
 
 // ==========================================
 // DESTINATION RENDERING (WITH ADD TO TRAIL)
@@ -577,110 +576,49 @@ function renderFood() {
 // MAP DESTINATIONS
 // ==========================================
 
-function renderMapList() {
-  const list = document.getElementById("mapList");
+let mapCategory = "all";
 
-  list.innerHTML = destinations.map(place => `
+function renderMapList() {
+  const tabs = document.getElementById("mapTabs");
+  const list = document.getElementById("mapList");
+  if (!tabs || !list) return;
+
+  const categories = [
+    { key: "all", label: "All" },
+    { key: "Temple", label: "Temples" },
+    { key: "Ghat", label: "Ghats" },
+    { key: "Heritage", label: "Heritage" },
+    { key: "Food", label: "Food" }
+  ];
+
+  tabs.innerHTML = categories.map(c => {
+    const count = c.key === "all"
+      ? destinations.length
+      : destinations.filter(p => p.category === c.key).length;
+    return `<button type="button" class="map-tab ${mapCategory === c.key ? "active" : ""}" data-map-cat="${c.key}">${c.label} <small>${count}</small></button>`;
+  }).join("");
+
+  const shown = mapCategory === "all"
+    ? destinations
+    : destinations.filter(p => p.category === mapCategory);
+
+  list.innerHTML = shown.map(place => `
     <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}"
       target="_blank" rel="noopener">
       <span style="color:#c5a15d">⌖</span>
       ${place.name} ↗
     </a>
   `).join("");
+  list.scrollTop = 0;
 }
 
-// ==========================================
-// TRIP PLANNER
-// ==========================================
-
-function generateItinerary() {
-  const days = Number(document.getElementById("tripDays").value);
-  const type = document.getElementById("travelType").value;
-
-  const selected = destinations.filter(place => place.tags.includes(type));
-  const result = document.getElementById("itineraryResult");
-
-  if (!selected.length) {
-    result.textContent = "No destinations available for this preference.";
-    return;
+document.addEventListener("click", event => {
+  const tab = event.target.closest("[data-map-cat]");
+  if (tab) {
+    mapCategory = tab.dataset.mapCat;
+    renderMapList();
   }
-
-  const itinerary = [];
-
-  for (let i = 0; i < days; i++) {
-    const first = selected[(i * 2) % selected.length];
-    const second = selected[(i * 2 + 1) % selected.length];
-
-    itinerary.push({
-      day: i + 1,
-      places: [first, second]
-    });
-  }
-
-  lastItinerary = {
-    days,
-    type,
-    itinerary,
-    created: new Date().toISOString()
-  };
-
-  saveStored("uk_itinerary", lastItinerary);
-
-  result.innerHTML = `
-    <h4>Your ${days}-Day Kashi Journey</h4>
-    ${itinerary.map(day => `
-      <div style="margin-bottom:17px">
-        <strong style="color:#c5a15d">Day ${day.day}</strong>
-        <ul>
-          ${day.places.map(place => `
-            <li>
-              ${place.name}
-              <a style="color:#c5a15d"
-                target="_blank" rel="noopener"
-                href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}">
-                Map ↗
-              </a>
-            </li>
-          `).join("")}
-        </ul>
-      </div>
-    `).join("")}
-    <p>Suggested places only. Check opening times and travel distances before setting out.</p>
-  `;
-}
-
-document.getElementById("generateTrip").addEventListener("click", generateItinerary);
-
-// ==========================================
-// BUDGET CALCULATOR
-// ==========================================
-
-function calculateBudget() {
-  const travellers = Math.max(1, Number(document.getElementById("travellers").value) || 1);
-  const days = Number(document.getElementById("tripDays").value);
-  const hotel = Math.max(0, Number(document.getElementById("hotelCost").value) || 0);
-  const food = Math.max(0, Number(document.getElementById("foodCost").value) || 0);
-  const transport = Math.max(0, Number(document.getElementById("transportCost").value) || 0);
-  const other = Math.max(0, Number(document.getElementById("otherCost").value) || 0);
-
-  const total =
-    (hotel * Math.max(0, days - 1)) +
-    (food * travellers * days) +
-    (transport * days) +
-    other;
-
-  document.getElementById("budgetTotal").textContent =
-    total.toLocaleString("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0
-    });
-
-  return total;
-}
-
-document.getElementById("calculateBudget").addEventListener("click", calculateBudget);
-document.getElementById("tripDays").addEventListener("change", calculateBudget);
+});
 
 // ==========================================
 // AUDIO GUIDE - BROWSER SPEECH
@@ -750,7 +688,7 @@ function getAssistantReply(question) {
     return "Sarnath is an important Buddhist heritage destination associated with Buddha's first sermon. Consider allowing enough time for its monuments and museum.";
   }
   if (q.includes("budget") || q.includes("cost")) {
-    return "Use the Trip Budget Calculator on this page. Enter your own hotel, food and transport estimates for a more useful calculation.";
+    return "Budget depends on your stay, food and transport choices. Add places to your Trail and ask us on WhatsApp for a personalised estimate.";
   }
   if (q.includes("weather")) {
     return "I don't have live weather access in this demo. Please check a reliable weather service before your journey.";
@@ -793,7 +731,6 @@ const translations = {
     home: "Home",
     explore: "Explore",
     experiences: "Experiences",
-    planner: "Plan a Trip",
     gallery: "Gallery",
     discoverCta: "Discover Kashi ↗"
   },
@@ -801,7 +738,6 @@ const translations = {
     home: "होम",
     explore: "घूमें",
     experiences: "अनुभव",
-    planner: "यात्रा योजना",
     gallery: "गैलरी",
     discoverCta: "काशी जानें ↗"
   }
@@ -838,8 +774,7 @@ function exportGuide() {
   const data = {
     title: "My Unseen Kashi Travel Guide",
     exportedAt: new Date().toISOString(),
-    savedDestinations: savedPlaces,
-    itinerary: lastItinerary
+    savedDestinations: savedPlaces
   };
 
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -1044,7 +979,40 @@ function openGhatModal(index) {
   modal.classList.add("open");
 }
 
+function openGhatListModal() {
+  const modal = document.getElementById("ghatListModal");
+  if (!modal) return;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  const search = document.getElementById("ghatSearchInput");
+  if (search) { search.value = ""; renderGhatTimeline(); }
+}
+
+function closeGhatListModal() {
+  const modal = document.getElementById("ghatListModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function closeGhatDetailModal() {
+  document.getElementById("ghatModal")?.classList.remove("open");
+}
+
+document.getElementById("openGhatListBtn")?.addEventListener("click", openGhatListModal);
+document.getElementById("closeGhatListModal")?.addEventListener("click", closeGhatListModal);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const detail = document.getElementById("ghatModal");
+  if (detail?.classList.contains("open")) closeGhatDetailModal();
+  else closeGhatListModal();
+});
+
 document.addEventListener("click", (e) => {
+  if (e.target.id === "ghatListModal") closeGhatListModal();
   const stepCard = e.target.closest("[data-ghat-index]");
   if (stepCard) {
     openGhatModal(Number(stepCard.dataset.ghatIndex));
@@ -1068,11 +1036,6 @@ function initializeWebsite() {
   renderMapList();
   renderFavourites();
   updateLanguage();
-  calculateBudget();
-
-  if (lastItinerary) {
-    document.getElementById("tripDays").value = lastItinerary.days;
-  }
 }
 
 initializeWebsite();
