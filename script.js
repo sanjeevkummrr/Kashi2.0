@@ -316,8 +316,391 @@ const destinations = [
     image: "images/place-31.jpg",
     map: "Baati Chokha & Banarasi Meetha Paan, Teliyabagh / Rathyatra & Ravidas Gate, Varanasi",
     tags: ["food", "culture", "mixed"]
+  },
+  {
+    id: 32,
+    name: "Shri Kashi Vishwanath Temple",
+    category: "Temple",
+    description: "One of the twelve sacred Jyotirlingas of Lord Shiva, standing at the spiritual heart of Varanasi beside the grand Kashi Vishwanath Corridor.",
+    time: "3:00 AM – 11:00 PM (Mangala Aarti: 3:00 AM)",
+    image: "images/place-32.jpg",
+    map: "Shri Kashi Vishwanath Temple, Lahori Tola, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 33,
+    name: "Shri Kaal Bhairav Temple",
+    category: "Temple",
+    description: "Revered as the 'Kotwal of Kashi' (guardian deity of the city). Devotees traditionally seek his blessings upon arriving in Varanasi.",
+    time: "5:00 AM – 1:30 PM & 4:30 PM – 9:30 PM",
+    image: "images/place-33.jpg",
+    map: "Shri Kaal Bhairav Temple, Visheshwarganj, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 34,
+    name: "Shri Sankat Mochan Hanuman Temple",
+    category: "Temple",
+    description: "Founded by poet-saint Goswami Tulsidas along the Assi stream, dedicated to Lord Hanuman as the reliever of troubles.",
+    time: "5:00 AM – 10:00 PM",
+    image: "images/place-34.jpg",
+    map: "Sankat Mochan Hanuman Temple, Saket Nagar, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 35,
+    name: "Shri Durga Temple (Durga Kund)",
+    category: "Temple",
+    description: "An iconic 18th-century red-ochre Nagara-style temple built by Rani Bhavani beside a historic rectangular stone water tank.",
+    time: "5:00 AM – 11:00 PM",
+    image: "images/place-35.jpg",
+    map: "Durga Kund Mandir, Durgakund, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 36,
+    name: "Vishwanath Temple, BHU (New VT)",
+    category: "Temple",
+    description: "A towering white marble Shiva temple inside the Banaras Hindu University campus, featuring one of India's tallest temple shikhars.",
+    time: "4:00 AM – 11:00 AM, 12:00 PM – 7:00 PM",
+    image: "images/place-36.jpg",
+    map: "Shri Vishwanath Mandir, BHU Campus, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 37,
+    name: "Gurudham Temple",
+    category: "Temple",
+    description: "An extraordinary 19th-century octagonal stone temple built in 1814 by Maharaja Jai Narayan Ghoshal, tucked away near Kamachha.",
+    time: "6:00 AM – 8:00 PM",
+    image: "images/place-37.jpg",
+    map: "Gurudham Temple, Gurudham Colony, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 38,
+    name: "Vishalakshi Devi Temple",
+    category: "Temple",
+    description: "One of the revered 51 Shakti Peethas, located near Meer Ghat and built in striking South Indian architectural style.",
+    time: "4:30 AM – 11:00 AM & 5:00 PM – 10:00 PM",
+    image: "images/place-38.jpg",
+    map: "Shri Vishalakshi Mata Shaktipeeth Temple, Meer Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 39,
+    name: "Baba Kinaram Ashram (Krim Kund)",
+    category: "Temple",
+    description: "The historic spiritual headquarters of the Aghor tradition in Ravindrapuri, featuring the sacred Krim Kund and serene meditation grounds.",
+    time: "6:00 AM – 8:00 PM",
+    image: "images/place-39.jpg",
+    map: "Baba Kinaram Sthal Krim Kund, Ravindrapuri, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 40,
+    name: "Tulsi Manas Temple",
+    category: "Temple",
+    description: "A white marble temple dedicated to Lord Rama with verses and scenes from the Ramcharitmanas engraved across its interior walls.",
+    time: "5:30 AM – 12:00 PM & 3:30 PM – 9:00 PM",
+    image: "images/place-40.jpg",
+    map: "Tulsi Manas Mandir, Durgakund, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 41,
+    name: "Shri Guru Ravidas Janm Sthan Mandir",
+    category: "Temple",
+    description: "A grand, peaceful temple complex in Seer Goverdhanpur marking the birthplace of 15th-century Bhakti saint Guru Ravidas.",
+    time: "6:00 AM – 9:00 PM",
+    image: "images/place-41.jpg",
+    map: "Shri Guru Ravidas Janam Asthan Mandir, Seer Goverdhanpur, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 42,
+    name: "Batuk Bhairav Temple",
+    category: "Temple",
+    description: "A revered ancient shrine in Kamachha dedicated to the youthful form of Lord Bhairav, known for its intense devotional energy.",
+    time: "5:00 AM – 1:30 PM & 4:30 PM – 9:30 PM",
+    image: "images/place-42.jpg",
+    map: "Batuk Bhairav Mandir, Kamachha, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 43,
+    name: "Laat Bhairav Temple",
+    category: "Temple",
+    description: "An ancient Bhairav shrine near Kashi Station centered around a historic stone pillar (Laat) steeped in Kashi folklore.",
+    time: "6:00 AM – 8:30 PM",
+    image: "images/place-43.jpg",
+    map: "Laat Bhairav Mandir, Jalalipura / Kashi Station Road, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 44,
+    name: "Annapurna Bhavani Temple",
+    category: "Temple",
+    description: "Located right beside Kashi Vishwanath, dedicated to Goddess Annapurna—the divine provider of food and nourishment in Kashi.",
+    time: "4:00 AM – 11:30 AM & 7:00 PM – 11:00 PM",
+    image: "images/place-44.jpg",
+    map: "Shri Annapurna Mandir, Vishwanath Gali, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 45,
+    name: "Bharat Mata Temple",
+    category: "Heritage",
+    description: "Inaugurated by Mahatma Gandhi in 1936, this unique temple houses a detailed relief map of undivided India carved out of Makrana marble.",
+    time: "9:30 AM – 8:00 PM",
+    image: "images/place-45.jpg",
+    map: "Bharat Mata Mandir, Mahatma Gandhi Kashi Vidyapith Road, Varanasi",
+    tags: ["culture", "mixed"]
+  },
+  {
+    id: 46,
+    name: "Sumera Devi Temple",
+    category: "Temple",
+    description: "An ancient, serene Shakti temple on the Ramnagar side surrounded by rural calm, known for its traditional stone architecture.",
+    time: "6:00 AM – 8:00 PM",
+    image: "images/place-46.jpg",
+    map: "Sumeru Devi Temple, Ramnagar, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 47,
+    name: "Trilochan Mahadev Temple",
+    category: "Temple",
+    description: "One of Kashi's oldest Shiva shrines above Trilochan Ghat, worshipped as the three-eyed form of Lord Shiva.",
+    time: "5:30 AM – 9:30 PM",
+    image: "images/place-47.jpg",
+    map: "Trilochan Mahadev Temple, Trilochan Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 48,
+    name: "Sankatha Devi Temple",
+    category: "Temple",
+    description: "A historic riverside temple above Sankatha Ghat dedicated to Goddess Sankatha, believed to remove obstacles and hardships.",
+    time: "5:00 AM – 10:00 PM",
+    image: "images/place-48.jpg",
+    map: "Sankatha Mata Mandir, Scindia Ghat / Sankatha Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 49,
+    name: "Panchakroshi Temple",
+    category: "Temple",
+    description: "Located in the old city near Chauk, this unique shrine features reliefs of all key temples along the sacred Panchakroshi Yatra.",
+    time: "6:00 AM – 9:00 PM",
+    image: "images/place-49.jpg",
+    map: "Panchakroshi Temple, Thatheri Bazar / Chowk, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 50,
+    name: "Kirittivasheshvara Temple",
+    category: "Temple",
+    description: "A revered ancient Shiva shrine in Daranagar mentioned in the Kashi Khanda, linked to the legend of Lord Shiva and Gajasura.",
+    time: "6:00 AM – 9:00 PM",
+    image: "images/place-50.jpg",
+    map: "Krittivaseshwar Mahadev Mandir, Daranagar, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 51,
+    name: "Gauri Kedareshwar Temple",
+    category: "Temple",
+    description: "One of Kashi's most sacred Shiva temples sitting right above Kedar Ghat, recognizable by its red-and-white South Indian style stripes.",
+    time: "4:00 AM – 11:00 PM",
+    image: "images/place-51.jpg",
+    map: "Shri Kedareshwar Mahadev Mandir, Kedar Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 52,
+    name: "Vyasa Kashi Temple",
+    category: "Temple",
+    description: "Located across the river inside the Ramnagar Fort complex, associated with Sage Ved Vyasa establishing his own Kashi on the eastern bank.",
+    time: "6:00 AM – 8:00 PM",
+    image: "images/place-52.jpg",
+    map: "Vyas Kashi Temple, Ramnagar Fort, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 53,
+    name: "Markandey Mahadev Temple",
+    category: "Temple",
+    description: "A revered ancient Shiva temple at Kaithi where the Gomti meets the Ganga, linked to Sage Markandeya's victory over death.",
+    time: "5:00 AM – 9:00 PM",
+    image: "images/place-53.jpg",
+    map: "Markandey Mahadev Mandir, Kaithi (Ghazipur Road), Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 54,
+    name: "Bindu Madhav Temple",
+    category: "Temple",
+    description: "One of the five most sacred Vishnu shrines in Kashi, perched quietly above Panchaganga Ghat with heritage stonework.",
+    time: "6:00 AM – 12:00 PM & 4:00 PM – 8:30 PM",
+    image: "images/place-54.jpg",
+    map: "Bindu Madhav Temple, Panchaganga Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 55,
+    name: "Beni Madhav Temple",
+    category: "Temple",
+    description: "Part of the sacred Panchaganga Vishnu heritage above Venimadhav Ghat, offering tranquil glimpses of old Banaras.",
+    time: "6:00 AM – 8:00 PM",
+    image: "images/place-55.jpg",
+    map: "Veni Madhav Temple, Panchaganga Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 56,
+    name: "Dehli Vinayak Temple",
+    category: "Temple",
+    description: "A key guardian Ganesh temple along the Panchakroshi pilgrimage route on the western outskirts of Varanasi.",
+    time: "6:00 AM – 8:30 PM",
+    image: "images/place-56.jpg",
+    map: "Dehli Vinayak Temple, Kotwa / Panchkoshi Road, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 57,
+    name: "Dhundiraj Ganesh Temple",
+    category: "Temple",
+    description: "An ancient, highly revered Ganesh shrine tucked in the lanes near Kashi Vishwanath, traditionally visited before entering the main temple.",
+    time: "5:00 AM – 10:00 PM",
+    image: "images/place-57.jpg",
+    map: "Dhundiraj Ganesh Mandir, Vishwanath Gali, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 58,
+    name: "Shitala Mata Mandir",
+    category: "Temple",
+    description: "A historic riverside temple beside Dashashwamedh Ghat dedicated to Goddess Shitala, visited daily by locals and newlyweds.",
+    time: "5:00 AM – 10:00 PM",
+    image: "images/place-58.jpg",
+    map: "Sheetla Mata Mandir, Dashashwamedh / Sheetla Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 59,
+    name: "Lakshmi Kund",
+    category: "Heritage",
+    description: "An ancient sacred water tank and Mahalakshmi temple complex in Luxa, famous for the 16-day Sorahiya Mela celebrations.",
+    time: "6:00 AM – 9:00 PM",
+    image: "images/place-59.jpg",
+    map: "Lakshmi Kund, Luxa, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 60,
+    name: "Chaukhandi Stupa",
+    category: "Heritage",
+    description: "A terraced Gupta-period Buddhist stupa topped with a Mughal-era octagonal tower, marking where Buddha reunited with his first five disciples.",
+    time: "6:00 AM – 6:00 PM",
+    image: "images/place-60.jpg",
+    map: "Chaukhandi Stupa, Sarnath, Varanasi",
+    tags: ["culture", "mixed"]
+  },
+  {
+    id: 61,
+    name: "Sarnath Jain Temple",
+    category: "Temple",
+    description: "A serene Digambara Jain temple right beside Dhamek Stupa marking the birthplace of the 11th Jain Tirthankara, Shreyansanatha.",
+    time: "6:00 AM – 7:00 PM",
+    image: "images/place-61.jpg",
+    map: "Shri Digambar Jain Temple, Sarnath, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 62,
+    name: "Chandrawati Jain Temple",
+    category: "Temple",
+    description: "A tranquil riverside Jain pilgrimage site on the outskirts of Varanasi marking the birthplace of the 8th Tirthankara, Chandraprabha.",
+    time: "6:00 AM – 8:00 PM",
+    image: "images/place-62.jpg",
+    map: "Chandrapuri / Chandrawati Jain Temple, Kaithi Road, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 63,
+    name: "Bhadaini Jain Temple",
+    category: "Temple",
+    description: "Located near Jain Ghat in Bhadaini, honoring the birthplace of the 7th Jain Tirthankara Suparshvanatha with striking temple spires.",
+    time: "6:00 AM – 8:00 PM",
+    image: "images/place-63.jpg",
+    map: "Bhadaini Jain Temple, Jain Ghat, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
+  },
+  {
+    id: 64,
+    name: "Alamgir Mosque (Beni Madhav Ka Darera)",
+    category: "Heritage",
+    description: "A 17th-century landmark overlooking Panchaganga Ghat, blending Indo-Islamic domes with traditional Banarasi riverfront masonry.",
+    time: "6:00 AM – 7:00 PM (Check prayer timings)",
+    image: "images/place-64.jpg",
+    map: "Alamgir Mosque, Panchaganga Ghat, Varanasi",
+    tags: ["culture", "mixed"]
+  },
+  {
+    id: 65,
+    name: "Catholic Church (St. Mary's Cathedral)",
+    category: "Heritage",
+    description: "A peaceful, architecturally distinctive cathedral in Varanasi Cantonment blending Indian motifs with Christian heritage.",
+    time: "7:00 AM – 7:00 PM",
+    image: "images/place-65.jpg",
+    map: "St. Mary's Cathedral, Varanasi Cantonment, Varanasi",
+    tags: ["culture", "mixed"]
+  },
+  {
+    id: 66,
+    name: "Sri Guru Nanak Dev Ji Gurudwara",
+    category: "Heritage",
+    description: "Historic Gurudwara Gurubagh in Kamachha commemorating Guru Nanak Dev Ji's visit to Kashi, known for its calm atmosphere and langar.",
+    time: "5:00 AM – 9:00 PM",
+    image: "images/place-66.jpg",
+    map: "Gurudwara Shri Guru Bagh, Kamachha, Varanasi",
+    tags: ["spiritual", "culture", "mixed"]
   }
 ];
+
+// Famous places ko sabse top par dikhane ke liye priority order (ID ke hisaab se)
+const famousOrder = [
+  32, // Shri Kashi Vishwanath Temple
+  33, // Shri Kaal Bhairav Temple
+  10, // Dashashwamedh Ghat
+  11, // Assi Ghat (Subah-e-Banaras)
+  34, // Shri Sankat Mochan Hanuman Temple
+  44, // Annapurna Bhavani Temple
+  35, // Shri Durga Temple (Durga Kund)
+  36, // Vishwanath Temple, BHU (New VT)
+  40, // Tulsi Manas Temple
+  18, // Sarnath (Dhamek Stupa & Mulagandha Kuti Vihar)
+  12, // Namo Ghat (Khidkiya Ghat)
+  7,  // Swarved Mahamandir Dham
+  38, // Vishalakshi Devi Temple
+  51, // Gauri Kedareshwar Temple
+  45, // Bharat Mata Temple
+  4,  // Ratneshwar Mahadev Mandir
+  6,  // Nepali Temple (Kathwala Mandir)
+  41, // Shri Guru Ravidas Janm Sthan Mandir
+  26, // Ram Bhandar (Kachori Sabzi & Jalebi)
+  27  // Kashi Chat Bhandar (Tamatar Chaat)
+];
+
+destinations.sort((a, b) => {
+  const indexA = famousOrder.indexOf(a.id);
+  const indexB = famousOrder.indexOf(b.id);
+  if (indexA === -1 && indexB === -1) return 0;
+  if (indexA === -1) return 1;
+  if (indexB === -1) return -1;
+  return indexA - indexB;
+});
 
 const foods = [
   {
