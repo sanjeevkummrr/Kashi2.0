@@ -1,74 +1,29 @@
-ॐ Unseen Kashi — The Soul of Varanasi
+# ॐ Unseen Kashi — Beyond the Ghats
 
-Beyond the Ghats. Discover the Soul of Kashi.
+A bilingual (English & हिंदी) static travel guide and custom trail planner for **Varanasi (Banaras / Kashi)**. Designed with a warm *Saffron Dusk & Espresso* heritage theme, Unseen Kashi helps visitors discover 66+ curated temples, ghats, heritage landmarks, and iconic street food spots—and plan their custom city trail directly on WhatsApp.
 
-🔗 Live Preview: (https://sanjeevkummrr.github.io/Kashi2.0/)
+---
 
-Unseen Kashi is a responsive, culturally rich web application designed to help travelers explore the hidden temples, sacred ghats, heritage alleys, and iconic street food of Varanasi (Banaras/Kashi). Users can curate their own custom sightseeing trail and directly inquire about timings, routes, and guided tours via WhatsApp.
+## ✨ Key Features
 
-✨ Key Features
+* **Compact Category-First Homepage (`index.html`)** — Streamlined 6-section layout featuring 4 visual catalog cards (**Temples**, **Ghats**, **Heritage**, and **Food & Flavours**) that redirect to a dedicated directory page.
+* **Reusable Filterable Catalog (`catalog.html`)** — Browse all **66 curated destinations** by category or live search, complete with visiting hours, Google Maps links, audio descriptions, and one-tap trail saving.
+* **Full English / हिंदी Bilingual Support** — Instant one-click toggle in the header translates the entire interface, all 66 destination names and descriptions, and all 84 ghats across both pages (saved in `localStorage`).
+* **All 84 Sacred Ghats (South to North)** — Compact pop-up modal listing every ghat in serial order from **Assi Ghat** to **Adi Keshav Ghat**, with live search, zone info, timings, map links, and WhatsApp inquiry.
+* **Personal Kashi Trail + WhatsApp Integration** — Visitors can add stops from any category to **My Trail** (synced across pages via `localStorage`), export their saved guide as a `.json` file, or send their selected itinerary straight to WhatsApp with a pre-filled message.
+* **Quick Header WhatsApp Button** — Persistent WhatsApp logo button in the sticky navigation bar for instant trip inquiries.
+* **Built-in Audio Guide** — Browser-native text-to-speech (`Web Speech API`) for listening to Kashi's story and individual place descriptions in English or Hindi.
+* **Fully Responsive Design** — Clean mobile navigation drawer, floating WhatsApp trail bar, and adaptive grids for desktop, tablet, and mobile.
 
-Curated Kashi Explorer: Browse 30+ temples, ghats, heritage landmarks, and iconic food spots with live search and category filtering (Temple, Ghat, Heritage, Food).
+---
 
-Build Your Kashi Trail & WhatsApp Redirect:
+## 📁 Project Structure
 
-Click + Add to Trail on any destination card to save places to your personal itinerary (localStorage persisted).
-
-Real-time floating trail bar tracks selected spots.
-
-One-click Ask Time & Plan on WhatsApp generates a formatted WhatsApp message listing all selected destinations to inquire about total travel duration, optimal routing, and guided tour availability.
-
-Trip Planner & Budget Calculator: Generate multi-day itineraries based on travel preferences (Spiritual, Culture, Food, Mixed) and estimate trip costs in INR (₹).
-
-Bilingual Support (English & हिंदी): Instant toggle between English and Hindi UI labels.
-
-Interactive Audio Guide: Built-in Web Speech API narration in English (en-IN) and Hindi (hi-IN) for destination stories.
-
-Offline Guide Export: Download your saved trail and generated itinerary as a .json file for offline access.
-
-🛠️ Tech Stack
-
-Frontend: Semantic HTML5, Custom CSS3 (CSS Variables, Flexbox, Grid, Responsive Media Queries)
-
-Scripting: Vanilla JavaScript (ES6+, localStorage, Web Speech API, WhatsApp Deep Linking)
-
-Typography: Google Fonts (Cormorant Garamond & DM Sans)
-
-📂 Project Structure
-
+```text
 Unseen-Kashi/
-├── index.html       # Main landing page, Trail section & Floating WhatsApp bar
-├── style.css        # Dark charcoal, ivory & antique gold heritage theme
-├── script.js        # Destination data, Trail state management, WhatsApp URL builder & planner logic
-├── images/          # Local destination and food photography assets
-└── README.md        # Project documentation
-
-
-🚀 Getting Started
-
-Clone the repository:
-
-git clone https://github.com/sanjeevkummrr/Unseen-Kashi.git
-
-
-Navigate to the project folder:
-
-cd Unseen-Kashi
-
-
-Configure your WhatsApp Number:
-Open script.js and update the WHATSAPP_NUMBER constant at the top of the file with your 12-digit number (country code + 10-digit mobile number):
-
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-
-
-Run locally:
-Open index.html directly in your browser or use a live server extension (e.g., VS Code Live Server).
-
-📸 Image Credits & Licensing
-
-Hero, gallery, and cultural section photography sourced via Wikimedia Commons with full creator attributions linked in the website footer.
-
-🙏 Har Har Mahadev
-
-Made with ♥ for Kashi.
+├── index.html      # Main landing page (Hero, 4 Categories, 84 Ghats Modal, My Trail, Gallery, About, Contact)
+├── catalog.html    # Dynamic category & search directory for all 66 destinations
+├── style.css       # Saffron Dusk & Espresso responsive theme + modal & header styling
+├── script.js       # 66 destinations data, 84 ghats data, full EN/HI translations, Trail & WhatsApp logic
+├── images/         # Local photography (hero-bg.jpg, default-kashi.jpg, place-1.jpg ... place-66.jpg)
+└── README.md       # Project documentation
