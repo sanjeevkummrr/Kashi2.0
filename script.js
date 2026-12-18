@@ -1,10 +1,10 @@
 "use strict";
 
 // ==========================================
-// UNSEEN KASHI - DESTINATIONS DATA
+// UNSEEN KASHI - DESTINATIONS DATA (ALL 66)
 // ==========================================
 
-const WHATSAPP_NUMBER = "9169203351"; // Apna 12-digit WhatsApp number (91 + 10 digits) yahan check karein
+const WHATSAPP_NUMBER = "9169203351";
 
 const destinations = [
   {
@@ -669,28 +669,9 @@ const destinations = [
   }
 ];
 
-// Famous places ko sabse top par dikhane ke liye priority order (ID ke hisaab se)
 const famousOrder = [
-  32, // Shri Kashi Vishwanath Temple
-  33, // Shri Kaal Bhairav Temple
-  10, // Dashashwamedh Ghat
-  11, // Assi Ghat (Subah-e-Banaras)
-  34, // Shri Sankat Mochan Hanuman Temple
-  44, // Annapurna Bhavani Temple
-  35, // Shri Durga Temple (Durga Kund)
-  36, // Vishwanath Temple, BHU (New VT)
-  40, // Tulsi Manas Temple
-  18, // Sarnath (Dhamek Stupa & Mulagandha Kuti Vihar)
-  12, // Namo Ghat (Khidkiya Ghat)
-  7,  // Swarved Mahamandir Dham
-  38, // Vishalakshi Devi Temple
-  51, // Gauri Kedareshwar Temple
-  45, // Bharat Mata Temple
-  4,  // Ratneshwar Mahadev Mandir
-  6,  // Nepali Temple (Kathwala Mandir)
-  41, // Shri Guru Ravidas Janm Sthan Mandir
-  26, // Ram Bhandar (Kachori Sabzi & Jalebi)
-  27  // Kashi Chat Bhandar (Tamatar Chaat)
+  32, 33, 10, 11, 34, 44, 35, 36, 40, 18,
+  12, 7, 38, 51, 45, 4, 6, 41, 26, 27
 ];
 
 destinations.sort((a, b) => {
@@ -702,35 +683,8 @@ destinations.sort((a, b) => {
   return indexA - indexB;
 });
 
-const foods = [
-  {
-    name: "Kachori Sabzi",
-    description: "A popular North Indian breakfast of crisp kachoris and spicy potato curry.",
-    type: "Breakfast",
-    image: "images/food-1.jpg"
-  },
-  {
-    name: "Tamatar Chaat",
-    description: "A flavourful Banarasi street-food speciality.",
-    type: "Street Food",
-    image: "images/food-2.jpg"
-  },
-  {
-    name: "Malaiyyo",
-    description: "A delicate seasonal milk-based dessert traditionally enjoyed in winter.",
-    type: "Seasonal Dessert",
-    image: "images/food-3.jpg"
-  },
-  {
-    name: "Banarasi Paan",
-    description: "A famous part of the city's food culture.",
-    type: "Local Tradition",
-    image: "images/food-4.jpg"
-  }
-];
-
 // ==========================================
-// STORAGE HELPERS
+// STORAGE HELPERS (SHARED ACROSS BOTH PAGES)
 // ==========================================
 
 function getStored(key, fallback) {
@@ -738,7 +692,6 @@ function getStored(key, fallback) {
     const value = localStorage.getItem(key);
     return value ? JSON.parse(value) : fallback;
   } catch (error) {
-    console.warn("Storage read failed:", error);
     return fallback;
   }
 }
@@ -753,23 +706,79 @@ function saveStored(key, value) {
 
 let favourites = getStored("uk_favourites", []);
 let currentLanguage = getStored("uk_language", "en");
+let activeCatalogCategory = "all";
 
 // ==========================================
-// DESTINATION RENDERING (WITH ADD TO TRAIL)
+// HOMEPAGE CATEGORY COUNTS
 // ==========================================
 
-const destinationGrid = document.getElementById("destinationGrid");
+function updateCategoryCounts() {
+  const counts = {
+    all: destinations.length,
+    Temple: destinations.filter(p => p.category === "Temple").length,
+    Ghat: destinations.filter(p => p.category === "Ghat").length,
+    Heritage: destinations.filter(p => p.category === "Heritage").length,
+    Food: destinations.filter(p => p.category === "Food").length
+  };
 
-function renderDestinations(list = destinations) {
-  destinationGrid.innerHTML = "";
+  document.querySelectorAll("[data-cat-count]").forEach(el => {
+    const cat = el.dataset.catCount;
+    const label = cat === "Temple" ? "Temples" : cat === "Ghat" ? "Featured Ghats" : cat === "Heritage" ? "Heritage Spots" : "Food Stops";
+    el.textContent = `${counts[cat]} ${label}`;
+  });
+
+  document.querySelectorAll("[data-cat-pill-count]").forEach(el => {
+    const cat = el.dataset.catPillCount;
+    el.textContent = `(${counts[cat]})`;
+  });
+}
+
+// ==========================================
+// CATALOG PAGE (catalog.html)
+// ==========================================
+
+const catalogMeta = {
+  all: {
+    eyebrow: "COMPLETE DIRECTORY",
+    title: "All <em>Destinations</em>",
+    subtitle: "Browse all 66 curated temples, ghats, heritage landmarks, and iconic Banarasi food stops."
+  },
+  Temple: {
+    eyebrow: "SACRED SHRINES",
+    title: "Temples of <em>Kashi</em>",
+    subtitle: "From the sacred Kashi Vishwanath Jyotirlinga to ancient hidden Shiva, Shakti, and Ganesh shrines."
+  },
+  Ghat: {
+    eyebrow: "ALONG THE GANGA",
+    title: "Featured <em>Ghats</em>",
+    subtitle: "Experience sunrise yoga at Assi, evening Ganga Aarti at Dashashwamedh, and quiet heritage riverfronts."
+  },
+  Heritage: {
+    eyebrow: "HISTORY & CULTURE",
+    title: "Heritage & <em>Hidden Lanes</em>",
+    subtitle: "Explore Sarnath, ancient stepwells, Banarasi silk weaving quarters, museums, and historic forts."
+  },
+  Food: {
+    eyebrow: "TASTE OF BANARAS",
+    title: "Food & <em>Flavours</em>",
+    subtitle: "Legendary morning kachori-sabzi, tamatar chaat, winter malaiyo, kulhad lassi, and Banarasi paan."
+  }
+};
+
+function renderDestinations(list) {
+  const grid = document.getElementById("destinationGrid");
+  if (!grid) return;
+
+  grid.innerHTML = "";
 
   if (!list.length) {
-    destinationGrid.innerHTML = '<p class="empty-state">No destinations found.</p>';
+    grid.innerHTML = '<p class="empty-state">No places matched your search.</p>';
     return;
   }
 
   list.forEach(place => {
     const isAdded = favourites.includes(place.id);
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}`;
     const card = document.createElement("article");
     card.className = "destination-card";
 
@@ -777,10 +786,8 @@ function renderDestinations(list = destinations) {
       <div class="destination-image"
         role="img"
         aria-label="Photo of ${place.name}"
-        style="background-image: linear-gradient(0deg, rgba(0,0,0,.2), transparent), url('${place.image}'), url('images/default-kashi.jpg');">
-
+        style="background-image: linear-gradient(0deg, rgba(0,0,0,.22), transparent), url('${place.image}'), url('images/default-kashi.jpg');">
         <span class="destination-tag">${place.category}</span>
-
         <button class="fav-btn ${isAdded ? "active" : ""}"
           data-fav="${place.id}"
           aria-label="Add ${place.name} to trail">
@@ -791,50 +798,85 @@ function renderDestinations(list = destinations) {
       <div class="destination-info">
         <h3>${place.name}</h3>
         <p>${place.description}</p>
-
-        <div class="destination-meta">
-          <span>◷ ${place.time}</span>
-          <span>${place.category}</span>
-        </div>
-
+        <div class="destination-meta">◷ ${place.time}</div>
         <div class="destination-actions">
           <button class="trail-toggle-btn ${isAdded ? "added" : ""}" data-fav="${place.id}">
             ${isAdded ? "✓ Added to Trail" : "+ Add to Trail"}
           </button>
-
-          <button data-audio="${place.id}">
-            Listen ♫
-          </button>
+          <div class="card-secondary-actions">
+            <a href="${mapUrl}" target="_blank" rel="noopener">Map ↗</a>
+            <button type="button" data-audio="${place.id}">Listen ♫</button>
+          </div>
         </div>
       </div>
     `;
 
-    destinationGrid.appendChild(card);
+    grid.appendChild(card);
   });
 }
 
-function filterDestinations() {
-  const query = document.getElementById("searchInput").value.trim().toLowerCase();
-  const category = document.getElementById("categoryFilter").value;
+function filterCatalog() {
+  const grid = document.getElementById("destinationGrid");
+  if (!grid) return;
+
+  const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
 
   const filtered = destinations.filter(place => {
+    const matchesCategory = activeCatalogCategory === "all" || place.category === activeCatalogCategory;
     const matchesQuery =
       place.name.toLowerCase().includes(query) ||
       place.description.toLowerCase().includes(query) ||
       place.category.toLowerCase().includes(query);
-
-    const matchesCategory = category === "all" || place.category === category;
-    return matchesQuery && matchesCategory;
+    return matchesCategory && matchesQuery;
   });
 
   renderDestinations(filtered);
 }
 
-document.getElementById("searchInput").addEventListener("input", filterDestinations);
-document.getElementById("categoryFilter").addEventListener("change", filterDestinations);
+function setCatalogCategory(category) {
+  const valid = ["all", "Temple", "Ghat", "Heritage", "Food"];
+  activeCatalogCategory = valid.includes(category) ? category : "all";
+
+  const meta = catalogMeta[activeCatalogCategory];
+  const eyebrowEl = document.getElementById("catalogEyebrow");
+  const titleEl = document.getElementById("catalogTitle");
+  const subtitleEl = document.getElementById("catalogSubtitle");
+
+  if (eyebrowEl) eyebrowEl.textContent = meta.eyebrow;
+  if (titleEl) titleEl.innerHTML = meta.title;
+  if (subtitleEl) subtitleEl.textContent = meta.subtitle;
+
+  document.querySelectorAll(".cat-pill").forEach(pill => {
+    pill.classList.toggle("active", pill.dataset.cat === activeCatalogCategory);
+  });
+
+  if (window.history && window.history.replaceState) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("category", activeCatalogCategory);
+    window.history.replaceState({}, "", url);
+  }
+
+  filterCatalog();
+}
+
+function initCatalogPage() {
+  if (!document.getElementById("destinationGrid")) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const initialCat = params.get("category") || "all";
+  setCatalogCategory(initialCat);
+
+  document.getElementById("searchInput")?.addEventListener("input", filterCatalog);
+
+  document.querySelectorAll(".cat-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      setCatalogCategory(pill.dataset.cat);
+    });
+  });
+}
 
 // ==========================================
-// TRAIL / FAVOURITES + FLOATING BAR + WHATSAPP REDIRECT
+// TRAIL / FAVOURITES + WHATSAPP + EXPORT
 // ==========================================
 
 function toggleFavourite(id) {
@@ -845,7 +887,7 @@ function toggleFavourite(id) {
   }
 
   saveStored("uk_favourites", favourites);
-  filterDestinations();
+  filterCatalog();
   renderFavourites();
 }
 
@@ -856,19 +898,20 @@ function renderFavourites() {
   const floatingCount = document.getElementById("floatingTrailCount");
   const savedPlaces = destinations.filter(place => favourites.includes(place.id));
 
-  // Floating bar update
   if (floatingBar && floatingCount) {
     if (savedPlaces.length > 0) {
       floatingBar.style.display = "flex";
-      floatingCount.textContent = `${savedPlaces.length} ${savedPlaces.length === 1 ? "Place" : "Places"} added to your trail`;
+      floatingCount.textContent = `${savedPlaces.length} ${savedPlaces.length === 1 ? "Place" : "Places"} in trail`;
     } else {
       floatingBar.style.display = "none";
     }
   }
 
+  if (!container) return;
+
   if (!savedPlaces.length) {
     container.innerHTML =
-      '<p class="empty-state">Abhi aapki trail khali hai. Upar kisi bhi destination par "+ Add to Trail" click karein.</p>';
+      '<p class="empty-state">Abhi aapki trail khali hai. Upar kisi bhi category mein jaakar "+ Add to Trail" click karein.</p>';
     if (trailActions) trailActions.style.display = "none";
     return;
   }
@@ -900,111 +943,39 @@ function redirectToWhatsAppTrail() {
     `${placesListText}\n\n` +
     `Kripya batayein ki in sab jagahon ko cover karne mein kitna time lagega, best route kya hoga, aur guided tour / stay ke kya options hain?`;
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(whatsappUrl, "_blank", "noopener");
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+}
+
+function exportGuide() {
+  const savedPlaces = destinations.filter(place => favourites.includes(place.id));
+  const data = {
+    title: "My Unseen Kashi Travel Guide",
+    exportedAt: new Date().toISOString(),
+    savedDestinations: savedPlaces
+  };
+
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "my-unseen-kashi-guide.json";
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 document.getElementById("sendTrailWhatsapp")?.addEventListener("click", redirectToWhatsAppTrail);
 document.getElementById("floatingWhatsappBtn")?.addEventListener("click", redirectToWhatsAppTrail);
+document.getElementById("exportGuide")?.addEventListener("click", exportGuide);
 
 document.getElementById("clearTrail")?.addEventListener("click", () => {
   favourites = [];
   saveStored("uk_favourites", favourites);
-  filterDestinations();
+  filterCatalog();
   renderFavourites();
 });
 
-document.addEventListener("click", event => {
-  const favButton = event.target.closest("[data-fav]");
-  if (favButton) {
-    toggleFavourite(Number(favButton.dataset.fav));
-  }
-
-  const removeButton = event.target.closest("[data-remove]");
-  if (removeButton) {
-    toggleFavourite(Number(removeButton.dataset.remove));
-  }
-
-  const audioButton = event.target.closest("[data-audio]");
-  if (audioButton) {
-    const place = destinations.find(p => p.id === Number(audioButton.dataset.audio));
-    if (place) speak(place.name + ". " + place.description);
-  }
-});
-
 // ==========================================
-// FOOD EXPLORER
-// ==========================================
-
-function renderFood() {
-  const grid = document.getElementById("foodGrid");
-
-  grid.innerHTML = foods.map((food, index) => `
-    <article class="food-card-item">
-      <img
-        class="food-photo"
-        src="${food.image}"
-        alt="${food.name}"
-        loading="lazy"
-        onerror="this.src='images/default-kashi.jpg'"
-      >
-      <span>0${index + 1} / ${food.type.toUpperCase()}</span>
-      <h3>${food.name}</h3>
-      <p>${food.description}</p>
-    </article>
-  `).join("");
-}
-
-// ==========================================
-// MAP DESTINATIONS
-// ==========================================
-
-let mapCategory = "all";
-
-function renderMapList() {
-  const tabs = document.getElementById("mapTabs");
-  const list = document.getElementById("mapList");
-  if (!tabs || !list) return;
-
-  const categories = [
-    { key: "all", label: "All" },
-    { key: "Temple", label: "Temples" },
-    { key: "Ghat", label: "Ghats" },
-    { key: "Heritage", label: "Heritage" },
-    { key: "Food", label: "Food" }
-  ];
-
-  tabs.innerHTML = categories.map(c => {
-    const count = c.key === "all"
-      ? destinations.length
-      : destinations.filter(p => p.category === c.key).length;
-    return `<button type="button" class="map-tab ${mapCategory === c.key ? "active" : ""}" data-map-cat="${c.key}">${c.label} <small>${count}</small></button>`;
-  }).join("");
-
-  const shown = mapCategory === "all"
-    ? destinations
-    : destinations.filter(p => p.category === mapCategory);
-
-  list.innerHTML = shown.map(place => `
-    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}"
-      target="_blank" rel="noopener">
-      <span style="color:#c5a15d">⌖</span>
-      ${place.name} ↗
-    </a>
-  `).join("");
-  list.scrollTop = 0;
-}
-
-document.addEventListener("click", event => {
-  const tab = event.target.closest("[data-map-cat]");
-  if (tab) {
-    mapCategory = tab.dataset.mapCat;
-    renderMapList();
-  }
-});
-
-// ==========================================
-// AUDIO GUIDE - BROWSER SPEECH
+// AUDIO GUIDE (BROWSER SPEECH)
 // ==========================================
 
 function speak(text) {
@@ -1012,97 +983,23 @@ function speak(text) {
     alert("Speech is not supported by this browser.");
     return;
   }
-
   window.speechSynthesis.cancel();
-
   const message = new SpeechSynthesisUtterance(text);
-  message.lang = document.getElementById("audioLanguage").value;
+  message.lang = document.getElementById("audioLanguage")?.value || "en-IN";
   message.rate = 0.9;
-
   window.speechSynthesis.speak(message);
 }
 
-document.getElementById("playAudio").addEventListener("click", () => {
-  const language = document.getElementById("audioLanguage").value;
-
+document.getElementById("playAudio")?.addEventListener("click", () => {
+  const language = document.getElementById("audioLanguage")?.value || "en-IN";
   const story = language === "hi-IN"
     ? "काशी भारत के सबसे ऐतिहासिक और सांस्कृतिक शहरों में से एक है। गंगा के किनारे बसा यह शहर अपने घाटों, मंदिरों, संगीत और परंपराओं के लिए प्रसिद्ध है।"
     : "Welcome to Kashi, also known as Varanasi and Banaras. Along the sacred Ganga, discover ancient traditions, historic ghats, temples, music and the vibrant life of this remarkable city.";
-
   speak(story);
 });
 
-document.getElementById("stopAudio").addEventListener("click", () => {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-});
-
-// ==========================================
-// TRAVEL ASSISTANT - LOCAL DEMO
-// ==========================================
-
-const chatMessages = document.getElementById("chatMessages");
-
-function addChatMessage(message, type) {
-  const div = document.createElement("div");
-  div.className = `chat-message ${type}`;
-  div.textContent = message;
-  chatMessages.appendChild(div);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-function getAssistantReply(question) {
-  const q = question.toLowerCase();
-
-  if (q.includes("food") || q.includes("eat")) {
-    return "Try exploring Kachori Sabzi, Tamatar Chaat, Malaiyyo (seasonal), Banarasi Paan and local lassi. Check current availability locally.";
-  }
-  if (q.includes("ghat")) {
-    return "You can explore Assi Ghat, Dashashwamedh Ghat, Tulsi Ghat and Manikarnika Ghat. Each has its own history and character.";
-  }
-  if (q.includes("one day") || q.includes("trip")) {
-    return "For a short visit, consider an early visit to Assi Ghat, a temple visit, exploring the old city, local food and an evening at the Ganga riverfront. Check local timings before travelling.";
-  }
-  if (q.includes("temple")) {
-    return "Kashi Vishwanath Temple is one of the city's major spiritual landmarks. Verify current entry and visitor guidelines before visiting.";
-  }
-  if (q.includes("sarnath")) {
-    return "Sarnath is an important Buddhist heritage destination associated with Buddha's first sermon. Consider allowing enough time for its monuments and museum.";
-  }
-  if (q.includes("budget") || q.includes("cost")) {
-    return "Budget depends on your stay, food and transport choices. Add places to your Trail and ask us on WhatsApp for a personalised estimate.";
-  }
-  if (q.includes("weather")) {
-    return "I don't have live weather access in this demo. Please check a reliable weather service before your journey.";
-  }
-
-  return "I can help with basic information about Kashi's ghats, temples, food and trip planning. For current timings, prices and travel advisories, please verify with official or local sources.";
-}
-
-function sendChat(question) {
-  const cleaned = question.trim();
-  if (!cleaned) return;
-
-  addChatMessage(cleaned, "user");
-  const reply = getAssistantReply(cleaned);
-
-  setTimeout(() => {
-    addChatMessage(reply, "bot");
-  }, 250);
-}
-
-document.getElementById("chatForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const input = document.getElementById("chatInput");
-  sendChat(input.value);
-  input.value = "";
-});
-
-document.querySelectorAll(".chat-suggestions button").forEach(button => {
-  button.addEventListener("click", () => {
-    sendChat(button.dataset.question);
-  });
+document.getElementById("stopAudio")?.addEventListener("click", () => {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 });
 
 // ==========================================
@@ -1113,102 +1010,66 @@ const translations = {
   en: {
     home: "Home",
     explore: "Explore",
-    experiences: "Experiences",
+    myTrail: "My Trail",
     gallery: "Gallery",
+    about: "About",
     discoverCta: "Discover Kashi ↗"
   },
   hi: {
     home: "होम",
     explore: "घूमें",
-    experiences: "अनुभव",
+    myTrail: "मेरी ट्रेल",
     gallery: "गैलरी",
+    about: "परिचय",
     discoverCta: "काशी जानें ↗"
   }
 };
 
 function updateLanguage() {
   document.documentElement.lang = currentLanguage === "hi" ? "hi" : "en";
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
     if (translations[currentLanguage][key]) {
-      element.innerHTML = translations[currentLanguage][key];
+      el.innerHTML = translations[currentLanguage][key];
     }
   });
 
-  document.getElementById("languageToggle").textContent =
-    currentLanguage === "en" ? "हिंदी" : "English";
-
+  const toggleBtn = document.getElementById("languageToggle");
+  if (toggleBtn) toggleBtn.textContent = currentLanguage === "en" ? "हिंदी" : "English";
   saveStored("uk_language", currentLanguage);
 }
 
-document.getElementById("languageToggle").addEventListener("click", () => {
+document.getElementById("languageToggle")?.addEventListener("click", () => {
   currentLanguage = currentLanguage === "en" ? "hi" : "en";
   updateLanguage();
 });
 
 // ==========================================
-// EXPORT PERSONAL TRAVEL GUIDE
-// ==========================================
-
-function exportGuide() {
-  const savedPlaces = destinations.filter(place => favourites.includes(place.id));
-
-  const data = {
-    title: "My Unseen Kashi Travel Guide",
-    exportedAt: new Date().toISOString(),
-    savedDestinations: savedPlaces
-  };
-
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "my-unseen-kashi-guide.json";
-  link.click();
-
-  URL.revokeObjectURL(url);
-}
-
-document.getElementById("exportGuide").addEventListener("click", exportGuide);
-
-// ==========================================
-// MOBILE NAVIGATION
+// MOBILE NAVIGATION & BACK TO TOP
 // ==========================================
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
+menuToggle?.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
-navLinks.querySelectorAll("a").forEach(link => {
+navLinks?.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle?.setAttribute("aria-expanded", "false");
   });
 });
 
-// ==========================================
-// BACK TO TOP
-// ==========================================
-
 const backToTop = document.getElementById("backToTop");
-
 window.addEventListener("scroll", () => {
-  backToTop.classList.toggle("show", window.scrollY > 500);
+  backToTop?.classList.toggle("show", window.scrollY > 450);
 });
-
-backToTop.addEventListener("click", () => {
+backToTop?.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
-// ==========================================
-// SERIAL GHAT SEQUENCE (SOUTH TO NORTH) & POP-UP
-// ==========================================
 
 // ==========================================
 // ALL 84 GHATS IN SERIAL ORDER (SOUTH TO NORTH)
@@ -1307,23 +1168,18 @@ function renderGhatTimeline(filterText = "") {
   if (!container) return;
 
   const query = filterText.trim().toLowerCase();
-
   const html = all84Ghats
     .map((ghat, idx) => ({ ...ghat, num: String(idx + 1).padStart(2, "0"), originalIdx: idx }))
     .filter(g => g.name.toLowerCase().includes(query) || g.zone.toLowerCase().includes(query))
     .map((ghat, i, arr) => `
       <button type="button" class="ghat-pill" data-ghat-index="${ghat.originalIdx}">
         <span>${ghat.num}.</span> ${ghat.name}
-      </button>${i < arr.length - 1 ? '<span class="ghat-arrow">→</span>' : ''}
+      </button>${i < arr.length - 1 ? '<span class="ghat-arrow">→</span>' : ""}
     `)
     .join("");
 
   container.innerHTML = html || '<p class="empty-state">Is naam ka koi ghat nahi mila.</p>';
 }
-
-document.getElementById("ghatSearchInput")?.addEventListener("input", (e) => {
-  renderGhatTimeline(e.target.value);
-});
 
 function openGhatModal(index) {
   const ghat = all84Ghats[index];
@@ -1339,16 +1195,12 @@ function openGhatModal(index) {
 
   const addBtn = document.getElementById("modalAddTrail");
   if (ghat.destId) {
-    addBtn.style.display = "inline-flex";
-    const isAdded = favourites.includes(ghat.destId);
-    addBtn.textContent = isAdded ? "✓ Added in Trail" : "+ Add to My Trail";
+    addBtn.textContent = favourites.includes(ghat.destId) ? "✓ Added in Trail" : "+ Add to My Trail";
     addBtn.onclick = () => {
       toggleFavourite(ghat.destId);
       addBtn.textContent = favourites.includes(ghat.destId) ? "✓ Added in Trail" : "+ Add to My Trail";
     };
   } else {
-    // Jin ghats ka card upar Explore mein nahi hai, unke liye seedha WhatsApp enquiry button
-    addBtn.style.display = "inline-flex";
     addBtn.textContent = "Ask on WhatsApp ↗";
     addBtn.onclick = () => {
       const msg = `Namaste Unseen Kashi! Mujhe Ghat #${stepNum} (${ghat.name}) aur aas-paas ke ghats ke baare mein jaankari chahiye.`;
@@ -1369,7 +1221,10 @@ function openGhatListModal() {
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   const search = document.getElementById("ghatSearchInput");
-  if (search) { search.value = ""; renderGhatTimeline(); }
+  if (search) {
+    search.value = "";
+    renderGhatTimeline();
+  }
 }
 
 function closeGhatListModal() {
@@ -1380,43 +1235,52 @@ function closeGhatListModal() {
   document.body.style.overflow = "";
 }
 
-function closeGhatDetailModal() {
-  document.getElementById("ghatModal")?.classList.remove("open");
-}
-
+document.getElementById("ghatSearchInput")?.addEventListener("input", e => renderGhatTimeline(e.target.value));
 document.getElementById("openGhatListBtn")?.addEventListener("click", openGhatListModal);
 document.getElementById("closeGhatListModal")?.addEventListener("click", closeGhatListModal);
 
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   const detail = document.getElementById("ghatModal");
-  if (detail?.classList.contains("open")) closeGhatDetailModal();
+  if (detail?.classList.contains("open")) detail.classList.remove("open");
   else closeGhatListModal();
 });
 
-document.addEventListener("click", (e) => {
-  if (e.target.id === "ghatListModal") closeGhatListModal();
-  const stepCard = e.target.closest("[data-ghat-index]");
-  if (stepCard) {
-    openGhatModal(Number(stepCard.dataset.ghatIndex));
+// GLOBAL CLICK DELEGATION
+document.addEventListener("click", event => {
+  const favButton = event.target.closest("[data-fav]");
+  if (favButton) toggleFavourite(Number(favButton.dataset.fav));
+
+  const removeButton = event.target.closest("[data-remove]");
+  if (removeButton) toggleFavourite(Number(removeButton.dataset.remove));
+
+  const audioButton = event.target.closest("[data-audio]");
+  if (audioButton) {
+    const place = destinations.find(p => p.id === Number(audioButton.dataset.audio));
+    if (place) speak(place.name + ". " + place.description);
   }
-  if (e.target.id === "closeGhatModal" || e.target.id === "ghatModal") {
+
+  if (event.target.id === "ghatListModal") closeGhatListModal();
+
+  const stepCard = event.target.closest("[data-ghat-index]");
+  if (stepCard) openGhatModal(Number(stepCard.dataset.ghatIndex));
+
+  if (event.target.id === "closeGhatModal" || event.target.id === "ghatModal") {
     document.getElementById("ghatModal")?.classList.remove("open");
   }
 });
-
 
 // ==========================================
 // INITIALIZATION
 // ==========================================
 
 function initializeWebsite() {
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  renderDestinations();
-  renderGhatTimeline(); 
-  renderFood();
-  renderMapList();
+  updateCategoryCounts();
+  initCatalogPage();
+  renderGhatTimeline();
   renderFavourites();
   updateLanguage();
 }
