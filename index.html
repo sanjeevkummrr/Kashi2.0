@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171714">
   <meta name="description" content="Discover the hidden soul of Varanasi. Explore ancient temples, ghats, food, culture and personalized journeys with Unseen Kashi.">
@@ -30,10 +31,9 @@
       <a href="#home" data-i18n="home">Home</a>
       <a href="#explore" data-i18n="explore">Explore</a>
       <a href="#experiences" data-i18n="experiences">Experiences</a>
-      <a href="#planner" data-i18n="planner">Plan a Trip</a>
       <a href="#trail">My Trail</a>
       <a href="#gallery" data-i18n="gallery">Gallery</a>
-      <a href="#planner" class="nav-cta" data-i18n="discoverCta">Discover Kashi ↗</a>
+      <a href="#trail" class="nav-cta" data-i18n="discoverCta">Discover Kashi ↗</a>
     </nav>
 
     <div class="header-right-controls">
@@ -52,7 +52,7 @@
         <p>Where every narrow lane tells a story, every sunrise feels sacred, and every moment becomes a memory.</p>
         <div class="hero-actions">
           <a href="#explore" class="btn btn-gold">Explore the City ↗</a>
-          <a href="#planner" class="btn btn-outline">Plan Your Journey</a>
+          <a href="#trail" class="btn btn-outline">Plan Your Journey</a>
         </div>
         <div class="hero-caption">VARANASI · BANARAS · KASHI</div>
       </div>
@@ -96,22 +96,32 @@
       <div class="destination-grid" id="destinationGrid"></div>
     </section>
 
-    <!-- SERIAL GHAT WALK (SOUTH TO NORTH - ALL 84 GHATS) -->
+    <!-- COMPACT LAUNCHER FOR ALL 84 GHATS -->
     <section class="section ghat-walk-section" id="ghat-walk">
-      <div class="section-heading" style="margin-bottom: 18px;">
+      <div class="ghat-launcher">
         <div>
           <div class="eyebrow">SOUTH TO NORTH SEQUENCE • ALL 84 GHATS</div>
           <h2>The Sacred <em>Ghat Sequence</em></h2>
-          <p>Assi Ghat se Adi Keshav Ghat tak — kisi bhi ghat par click karke uski detail dekhein.</p>
+          <p>Assi Ghat se Adi Keshav Ghat tak — click to explore all 84 ghats in order.</p>
         </div>
+        <button type="button" id="openGhatListBtn" class="btn btn-gold">
+          Explore All 84 Ghats ↗
+        </button>
       </div>
-
-      <div class="ghat-filter-bar">
-        <input type="search" id="ghatSearchInput" placeholder="Ghat ka naam likh kar dhundhein (e.g. Manikarnika, Kedar)...">
-      </div>
-
-      <div class="ghat-timeline" id="ghatTimeline"></div>
     </section>
+
+    <!-- POP-UP MODAL: ALL 84 GHATS LIST -->
+    <div id="ghatListModal" class="ghat-modal" aria-hidden="true">
+      <div class="ghat-modal-box ghat-list-modal-box">
+        <button type="button" id="closeGhatListModal" class="ghat-modal-close" aria-label="Close">×</button>
+        <span class="eyebrow">SOUTH TO NORTH • ALL 84 GHATS</span>
+        <h3>The Sacred Ghat Sequence</h3>
+        <div class="ghat-filter-bar" style="margin-top: 12px;">
+          <input type="search" id="ghatSearchInput" placeholder="Ghat ka naam likh kar dhundhein (e.g. Manikarnika, Kedar)...">
+        </div>
+        <div class="ghat-timeline" id="ghatTimeline"></div>
+      </div>
+    </div>
 
     <!-- GHAT DETAIL POP-UP MODAL -->
     <div id="ghatModal" class="ghat-modal" aria-hidden="true">
@@ -196,7 +206,10 @@
         </div>
       </div>
       <div class="map-layout">
-        <div class="map-list" id="mapList"></div>
+        <div class="map-side">
+          <div class="map-tabs" id="mapTabs"></div>
+          <div class="map-list" id="mapList"></div>
+        </div>
         <div class="map-panel">
           <div class="map-placeholder">
             <span class="map-icon">⌖</span>
@@ -204,66 +217,6 @@
             <p>Open the interactive map to discover destinations and plan your route.</p>
             <a href="https://www.google.com/maps/search/Varanasi/" target="_blank" rel="noopener" class="btn btn-gold">Open Google Maps ↗</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRIP PLANNER -->
-    <section class="section planner-section" id="planner">
-      <div class="planner-intro">
-        <div class="eyebrow">YOUR JOURNEY, YOUR WAY</div>
-        <h2>Plan Your <em>Kashi Journey</em></h2>
-        <p>Create a simple itinerary and estimate your travel budget.</p>
-      </div>
-
-      <div class="planner-layout">
-        <div class="planner-box">
-          <h3>Build Your Itinerary</h3>
-          <label for="tripDays">How many days?</label>
-          <select id="tripDays">
-            <option value="1">1 day</option>
-            <option value="2" selected>2 days</option>
-            <option value="3">3 days</option>
-            <option value="4">4 days</option>
-            <option value="5">5 days</option>
-          </select>
-
-          <label for="travelType">Travel preference</label>
-          <select id="travelType">
-            <option value="spiritual">Spiritual & temples</option>
-            <option value="culture">Culture & heritage</option>
-            <option value="food">Food & local life</option>
-            <option value="mixed">A little bit of everything</option>
-          </select>
-
-          <button class="btn btn-gold full-btn" id="generateTrip">Generate My Journey ↗</button>
-          <div id="itineraryResult" class="result-box" aria-live="polite"></div>
-        </div>
-
-        <div class="planner-box budget-box">
-          <h3>Trip Budget Calculator</h3>
-          <p class="small-note">Enter your estimated costs in INR.</p>
-
-          <label for="travellers">Number of travellers</label>
-          <input type="number" id="travellers" min="1" max="30" value="2">
-
-          <label for="hotelCost">Hotel cost per night (₹)</label>
-          <input type="number" id="hotelCost" min="0" value="1500">
-
-          <label for="foodCost">Food per person per day (₹)</label>
-          <input type="number" id="foodCost" min="0" value="500">
-
-          <label for="transportCost">Transport per day (₹)</label>
-          <input type="number" id="transportCost" min="0" value="500">
-
-          <label for="otherCost">Other expenses (₹)</label>
-          <input type="number" id="otherCost" min="0" value="500">
-
-          <div class="budget-total">
-            <span>Estimated total</span>
-            <strong id="budgetTotal">₹5,000</strong>
-          </div>
-          <button class="btn btn-outline full-btn" id="calculateBudget">Calculate Budget</button>
         </div>
       </div>
     </section>
@@ -390,7 +343,7 @@
       <div>
         <div class="eyebrow">YOUR PERSONAL TRAVEL NOTES</div>
         <h2>Save Your <em>Kashi Guide</em></h2>
-        <p>Save your favourite destinations and itinerary in this browser for quick access later.</p>
+        <p>Save your favourite trail destinations in this browser for quick access later.</p>
       </div>
       <button class="btn btn-gold" id="exportGuide">Export My Saved Guide ↓</button>
     </section>
@@ -418,7 +371,6 @@
     <div class="footer-links">
       <a href="#explore">Explore</a>
       <a href="#trail">My Trail</a>
-      <a href="#planner">Plan a Trip</a>
       <a href="#about">About</a>
       <a href="#assistant">Travel Assistant</a>
     </div>
