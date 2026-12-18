@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171714">
-  <meta name="description" content="Discover the hidden soul of Varanasi. Explore ancient temples, ghats, food, culture and personalized journeys with Unseen Kashi.">
+  <meta name="theme-color" content="#1a1412">
+  <meta name="description" content="Discover the hidden soul of Varanasi. Explore ancient temples, ghats, heritage, food, and personalized journeys with Unseen Kashi.">
   <meta property="og:title" content="Unseen Kashi | Discover the Soul of Kashi">
   <meta property="og:description" content="Beyond the Ghats. Discover the Soul of Kashi.">
   <title>Unseen Kashi | Beyond the Ghats</title>
@@ -30,10 +30,10 @@
     <nav id="navLinks">
       <a href="#home" data-i18n="home">Home</a>
       <a href="#explore" data-i18n="explore">Explore</a>
-      <a href="#experiences" data-i18n="experiences">Experiences</a>
-      <a href="#trail">My Trail</a>
+      <a href="#trail" data-i18n="myTrail">My Trail</a>
       <a href="#gallery" data-i18n="gallery">Gallery</a>
-      <a href="#trail" class="nav-cta" data-i18n="discoverCta">Discover Kashi ↗</a>
+      <a href="#about" data-i18n="about">About</a>
+      <a href="catalog.html?category=all" class="nav-cta" data-i18n="discoverCta">Discover Kashi ↗</a>
     </nav>
 
     <div class="header-right-controls">
@@ -43,7 +43,7 @@
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- 1. HERO -->
     <section class="hero" id="home">
       <div class="hero-overlay"></div>
       <div class="hero-content">
@@ -51,57 +51,68 @@
         <h1>Beyond the Ghats.<br>Discover the <em>Soul</em> of Kashi.</h1>
         <p>Where every narrow lane tells a story, every sunrise feels sacred, and every moment becomes a memory.</p>
         <div class="hero-actions">
-          <a href="#explore" class="btn btn-gold">Explore the City ↗</a>
-          <a href="#trail" class="btn btn-outline">Plan Your Journey</a>
+          <a href="#explore" class="btn btn-gold">Explore by Category ↗</a>
+          <a href="#trail" class="btn btn-outline">My Kashi Trail</a>
         </div>
         <div class="hero-caption">VARANASI · BANARAS · KASHI</div>
       </div>
       <div class="hero-scroll">SCROLL TO DISCOVER ↓</div>
     </section>
 
-    <!-- INTRO -->
-    <section class="intro section">
-      <div class="intro-label">A CITY BEYOND TIME</div>
-      <h2>Some cities are visited.<br><em>Kashi is experienced.</em></h2>
-      <p>Along the sacred Ganga, through centuries-old streets and the rhythm of temple bells, discover a city that is more than a destination. It is an emotion.</p>
-      <div class="stats-grid">
-        <div><strong>01</strong><span>Timeless Heritage</span></div>
-        <div><strong>∞</strong><span>Stories to Discover</span></div>
-        <div><strong>24/7</strong><span>Life Along the Ghats</span></div>
-      </div>
-    </section>
-
-    <!-- EXPLORE -->
+    <!-- 2. EXPLORE BY CATEGORY (4 CATALOG CARDS + 84 GHATS LAUNCHER) -->
     <section class="section explore-section" id="explore">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">THE CITY AWAITS</div>
+          <div class="eyebrow">CHOOSE YOUR PATH</div>
           <h2>Explore <em>Kashi</em></h2>
-          <p>Select places you want to visit using "+ Add to Trail" and ask timing & route directly on WhatsApp.</p>
+          <p>Tap any category to browse places, check timings, and add stops to your personal WhatsApp trail.</p>
         </div>
-        <a href="#trail" class="text-link">View My Trail ↗</a>
+        <a href="catalog.html?category=all" class="text-link">View All 66 Places ↗</a>
       </div>
 
-      <div class="toolbar">
-        <input id="searchInput" type="search" placeholder="Search temples, ghats, places...">
-        <select id="categoryFilter" aria-label="Filter destinations">
-          <option value="all">All destinations</option>
-          <option value="Temple">Temples</option>
-          <option value="Ghat">Ghats</option>
-          <option value="Heritage">Heritage</option>
-          <option value="Food">Food</option>
-        </select>
+      <div class="catalog-grid">
+        <a href="catalog.html?category=Temple" class="catalog-card" style="background-image: url('images/place-32.jpg'), url('images/default-kashi.jpg');">
+          <span class="catalog-count" data-cat-count="Temple">Temples</span>
+          <div class="catalog-card-body">
+            <h3>Temples</h3>
+            <p>Ancient Jyotirlinga, Shakti Peethas & sacred hidden shrines.</p>
+            <span class="catalog-cta">Browse Temples ↗</span>
+          </div>
+        </a>
+
+        <a href="catalog.html?category=Ghat" class="catalog-card" style="background-image: url('images/place-10.jpg'), url('images/default-kashi.jpg');">
+          <span class="catalog-count" data-cat-count="Ghat">Ghats</span>
+          <div class="catalog-card-body">
+            <h3>Ghats</h3>
+            <p>Sunrise rituals, evening Ganga Aarti & quiet riverfront steps.</p>
+            <span class="catalog-cta">Browse Ghats ↗</span>
+          </div>
+        </a>
+
+        <a href="catalog.html?category=Heritage" class="catalog-card" style="background-image: url('images/place-18.jpg'), url('images/default-kashi.jpg');">
+          <span class="catalog-count" data-cat-count="Heritage">Heritage</span>
+          <div class="catalog-card-body">
+            <h3>Heritage</h3>
+            <p>Sarnath, stepwells, silk weaving lanes & historic landmarks.</p>
+            <span class="catalog-cta">Browse Heritage ↗</span>
+          </div>
+        </a>
+
+        <a href="catalog.html?category=Food" class="catalog-card" style="background-image: url('images/place-26.jpg'), url('images/default-kashi.jpg');">
+          <span class="catalog-count" data-cat-count="Food">Food</span>
+          <div class="catalog-card-body">
+            <h3>Food & Flavours</h3>
+            <p>Kachori sabzi, tamatar chaat, malaiyo, lassi & Banarasi paan.</p>
+            <span class="catalog-cta">Browse Food ↗</span>
+          </div>
+        </a>
       </div>
 
-      <div class="destination-grid" id="destinationGrid"></div>
-    </section>
-
-    <!-- COMPACT LAUNCHER FOR ALL 84 GHATS -->
-    <section class="section ghat-walk-section" id="ghat-walk">
-      <div class="ghat-launcher">
+      <!-- COMPACT LAUNCHER FOR ALL 84 GHATS -->
+      <div class="ghat-launcher" id="ghat-walk">
         <div>
           <div class="eyebrow">SOUTH TO NORTH SEQUENCE • ALL 84 GHATS</div>
-          <h2>The Sacred <em>Ghat Sequence</em></h2>
+          <h3>The Sacred <em>Ghat Sequence</em></h3>
           <p>Assi Ghat se Adi Keshav Ghat tak — click to explore all 84 ghats in order.</p>
         </div>
         <button type="button" id="openGhatListBtn" class="btn btn-gold">
@@ -110,249 +121,102 @@
       </div>
     </section>
 
-    <!-- POP-UP MODAL: ALL 84 GHATS LIST -->
-    <div id="ghatListModal" class="ghat-modal" aria-hidden="true">
-      <div class="ghat-modal-box ghat-list-modal-box">
-        <button type="button" id="closeGhatListModal" class="ghat-modal-close" aria-label="Close">×</button>
-        <span class="eyebrow">SOUTH TO NORTH • ALL 84 GHATS</span>
-        <h3>The Sacred Ghat Sequence</h3>
-        <div class="ghat-filter-bar" style="margin-top: 12px;">
-          <input type="search" id="ghatSearchInput" placeholder="Ghat ka naam likh kar dhundhein (e.g. Manikarnika, Kedar)...">
-        </div>
-        <div class="ghat-timeline" id="ghatTimeline"></div>
-      </div>
-    </div>
-
-    <!-- GHAT DETAIL POP-UP MODAL -->
-    <div id="ghatModal" class="ghat-modal" aria-hidden="true">
-      <div class="ghat-modal-box">
-        <button id="closeGhatModal" class="ghat-modal-close" aria-label="Close">×</button>
-        <span id="modalOrder" class="eyebrow"></span>
-        <h3 id="modalTitle"></h3>
-        <p id="modalZone" class="modal-zone"></p>
-        <p id="modalDesc" class="modal-desc"></p>
-        <div id="modalBestTime" class="modal-time"></div>
-        <div class="modal-actions">
-          <button id="modalAddTrail" class="btn btn-gold">+ Add to My Trail</button>
-          <a id="modalMapLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">Open Map ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- HIDDEN GEMS -->
-    <section class="hidden-section section">
-      <div class="hidden-copy">
-        <div class="eyebrow">THE OTHER SIDE OF BANARAS</div>
-        <h2>Find the <em>Unseen.</em></h2>
-        <p>Beyond the popular landmarks lie forgotten lanes, traditional workshops, old neighbourhoods and everyday stories of Banaras.</p>
-        <a href="#explore" class="btn btn-gold">Find Hidden Places ↗</a>
-      </div>
-      <div class="hidden-image">
-        <span>THE NARROW LANES OF OLD KASHI</span>
-      </div>
-    </section>
-
-    <!-- EXPERIENCES -->
-    <section class="section" id="experiences">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">TASTE · FEEL · EXPERIENCE</div>
-          <h2>Experience <em>Banaras</em></h2>
-          <p>Discover what makes this city unforgettable.</p>
-        </div>
-      </div>
-      <div class="experience-grid">
-        <article class="experience-card food-card">
-          <div class="experience-number">01 / FOOD</div>
-          <h3>A Taste of Banaras</h3>
-          <p>Explore kachori sabzi, tamatar chaat, malaiyyo, lassi and the city's famous street food.</p>
-          <a href="#food">Discover local flavours ↗</a>
-        </article>
-        <article class="experience-card culture-card">
-          <div class="experience-number">02 / CULTURE</div>
-          <h3>Living Traditions</h3>
-          <p>Explore Banarasi silk, classical music, traditional crafts and the stories behind them.</p>
-          <a href="#about">Discover the culture ↗</a>
-        </article>
-        <article class="experience-card spiritual-card">
-          <div class="experience-number">03 / SPIRITUALITY</div>
-          <h3>The Sacred Rhythm</h3>
-          <p>Experience the spiritual atmosphere of temple bells, morning prayers and Ganga Aarti.</p>
-          <a href="#events">Explore experiences ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- FOOD -->
-    <section class="section food-section" id="food">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">THE FLAVOUR OF KASHI</div>
-          <h2>Food & <em>Flavours</em></h2>
-          <p>A small introduction to the city's food culture.</p>
-        </div>
-      </div>
-      <div class="food-grid" id="foodGrid"></div>
-      <p class="small-note">Food prices and availability vary by shop and season. Confirm locally before visiting.</p>
-    </section>
-
-    <!-- MAP -->
-    <section class="section map-section" id="map">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">FIND YOUR WAY</div>
-          <h2>Kashi on the <em>Map</em></h2>
-          <p>Choose a destination and open its location in Google Maps.</p>
-        </div>
-      </div>
-      <div class="map-layout">
-        <div class="map-side">
-          <div class="map-tabs" id="mapTabs"></div>
-          <div class="map-list" id="mapList"></div>
-        </div>
-        <div class="map-panel">
-          <div class="map-placeholder">
-            <span class="map-icon">⌖</span>
-            <h3>Explore the streets of Kashi</h3>
-            <p>Open the interactive map to discover destinations and plan your route.</p>
-            <a href="https://www.google.com/maps/search/Varanasi/" target="_blank" rel="noopener" class="btn btn-gold">Open Google Maps ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- YOUR KASHI TRAIL (SAVED PLACES + WHATSAPP REDIRECT) -->
+    <!-- 3. YOUR KASHI TRAIL (SAVED PLACES + WHATSAPP + EXPORT) -->
     <section class="section favourites-section" id="trail">
       <div class="section-heading">
         <div>
           <div class="eyebrow">YOUR PERSONAL TRAIL</div>
           <h2>Your Kashi <em>Trail</em></h2>
-          <p>Jo jagah aapko ghoomni hain unhe add karein aur seedha WhatsApp par timing & route poochein.</p>
+          <p>Jo jagah aapko ghoomni hain unhe catalog se add karein aur seedha WhatsApp par timing & route poochein.</p>
         </div>
+        <a href="catalog.html?category=all" class="text-link">+ Add More Places ↗</a>
       </div>
+
       <div id="favouritesList" class="favourites-list">
-        <p class="empty-state">Abhi aapki trail khali hai. Upar kisi bhi destination par "+ Add to Trail" click karein.</p>
+        <p class="empty-state">Abhi aapki trail khali hai. Upar kisi bhi category mein jaakar "+ Add to Trail" click karein.</p>
       </div>
-      <div id="trailActions" class="trail-actions" style="display: none; margin-top: 24px;">
+
+      <div id="trailActions" class="trail-actions" style="display: none; margin-top: 22px;">
         <button id="sendTrailWhatsapp" class="btn btn-gold">
           Ask Timing & Plan on WhatsApp ↗
         </button>
-        <button id="clearTrail" class="btn btn-outline" style="margin-left: 10px;">
+        <button id="exportGuide" class="btn btn-outline">
+          Export Saved Guide ↓
+        </button>
+        <button id="clearTrail" class="btn btn-outline">
           Clear Trail
         </button>
       </div>
     </section>
 
-    <!-- GALLERY -->
+    <!-- 4. VISUAL STORIES & FESTIVALS -->
     <section class="section gallery-section" id="gallery">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">MOMENTS OF KASHI</div>
-          <h2>The <em>Visual Stories</em></h2>
-          <p>A glimpse into the timeless beauty of Banaras.</p>
+          <div class="eyebrow">MOMENTS & TRADITIONS</div>
+          <h2>Visual Stories & <em>Festivals</em></h2>
+          <p>A glimpse into the timeless rhythm and celebrations of Banaras.</p>
         </div>
       </div>
+
       <div class="gallery-grid">
         <div class="gallery-item gallery-one"><span>THE SACRED GANGA</span></div>
-        <div class="gallery-item gallery-two"><span>OLD KASHI</span></div>
+        <div class="gallery-item gallery-two"><span>OLD KASHI LANES</span></div>
         <div class="gallery-item gallery-three"><span>THE EVENING AARTI</span></div>
         <div class="gallery-item gallery-four"><span>THE SPIRIT OF BANARAS</span></div>
       </div>
-    </section>
 
-    <!-- EVENTS -->
-    <section class="section events-section" id="events">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">WHEN KASHI CELEBRATES</div>
-          <h2>Festivals & <em>Traditions</em></h2>
-          <p>Explore some of the city's celebrated occasions.</p>
-        </div>
-      </div>
       <div class="events-grid">
         <article class="event-card">
-          <span>01</span><h3>Dev Deepawali</h3>
-          <p>The ghats are illuminated with countless lamps. The date changes each year.</p>
+          <span>01</span>
+          <h3>Dev Deepawali</h3>
+          <p>The ghats are illuminated with countless lamps on Kartik Purnima.</p>
         </article>
         <article class="event-card">
-          <span>02</span><h3>Mahashivratri</h3>
-          <p>A major celebration associated with Lord Shiva and the spiritual traditions of Kashi.</p>
+          <span>02</span>
+          <h3>Mahashivratri</h3>
+          <p>Kashi's grandest night of devotion dedicated to Lord Shiva.</p>
         </article>
         <article class="event-card">
-          <span>03</span><h3>Ganga Mahotsav</h3>
-          <p>A cultural celebration featuring music, dance and local traditions.</p>
+          <span>03</span>
+          <h3>Ganga Mahotsav</h3>
+          <p>A vibrant cultural celebration of classical music, dance and crafts.</p>
         </article>
-      </div>
-      <p class="small-note">Festival dates, schedules and event arrangements must be checked against official announcements before travel.</p>
-    </section>
-
-    <!-- AUDIO GUIDE -->
-    <section class="audio-section">
-      <div>
-        <div class="eyebrow">LISTEN TO THE STORIES</div>
-        <h2>Let Kashi <em>Speak.</em></h2>
-        <p>Listen to a short introduction using your browser's speech feature.</p>
-      </div>
-      <div class="audio-controls">
-        <select id="audioLanguage" aria-label="Audio language">
-          <option value="en-IN">English</option>
-          <option value="hi-IN">Hindi</option>
-        </select>
-        <button class="btn btn-gold" id="playAudio">▶ Listen</button>
-        <button class="btn btn-outline" id="stopAudio">■ Stop</button>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- 5. ABOUT / HIDDEN KASHI (COMBINED STORYTELLING + COMPACT AUDIO) -->
     <section class="section about-section" id="about">
-      <div class="about-image"></div>
+      <div class="about-image">
+        <span>THE NARROW LANES OF OLD KASHI</span>
+      </div>
       <div class="about-content">
-        <div class="eyebrow">MORE THAN A DESTINATION</div>
-        <h2>The Story of <em>Kashi</em></h2>
-        <p>Varanasi, also known as Banaras and Kashi, is one of India's most historic and culturally significant cities. Set along the River Ganga, it is renowned for its spiritual traditions, temples, music, literature, crafts and vibrant everyday life.</p>
-        <p>From the morning boat rides to the narrow lanes of the old city, Kashi offers a meeting of heritage, devotion and living culture.</p>
-        <a href="#explore" class="text-link">Discover its stories ↗</a>
-      </div>
-    </section>
+        <div class="eyebrow">A CITY BEYOND TIME</div>
+        <h2>Some cities are visited.<br><em>Kashi is experienced.</em></h2>
+        <p>Along the sacred Ganga, through centuries-old lanes and the rhythm of temple bells, discover a city that is more than a destination. Beyond the famous landmarks lie traditional silk workshops, hidden shrines, and everyday Banarasi stories.</p>
 
-    <!-- AI ASSISTANT -->
-    <section class="section assistant-section" id="assistant">
-      <div class="assistant-heading">
-        <div class="eyebrow">YOUR DIGITAL TRAVEL COMPANION</div>
-        <h2>Ask <em>Unseen Kashi</em></h2>
-        <p>Get started with common travel questions. This demo uses local answers, not a live AI service.</p>
-      </div>
-      <div class="chat-box">
-        <div id="chatMessages" class="chat-messages" aria-live="polite">
-          <div class="chat-message bot">Namaste! Welcome to Unseen Kashi. What would you like to explore?</div>
+        <div class="stats-grid compact-stats">
+          <div><strong>66+</strong><span>Curated Places</span></div>
+          <div><strong>84</strong><span>Sacred Ghats</span></div>
+          <div><strong>24/7</strong><span>Living Heritage</span></div>
         </div>
-        <div class="chat-suggestions">
-          <button data-question="Suggest a one day Kashi trip">One-day trip</button>
-          <button data-question="What food should I try?">Local food</button>
-          <button data-question="Tell me about the ghats">About the ghats</button>
+
+        <div class="inline-audio-bar">
+          <select id="audioLanguage" aria-label="Audio language">
+            <option value="en-IN">English</option>
+            <option value="hi-IN">Hindi</option>
+          </select>
+          <button class="btn btn-gold" id="playAudio">▶ Listen to Kashi's Story</button>
+          <button class="btn btn-outline" id="stopAudio">■ Stop</button>
         </div>
-        <form id="chatForm" class="chat-input">
-          <input id="chatInput" placeholder="Ask something about Kashi..." autocomplete="off">
-          <button class="btn btn-gold" type="submit">Send ↗</button>
-        </form>
       </div>
     </section>
 
-    <!-- OFFLINE SAVED GUIDE -->
-    <section class="section offline-section">
-      <div>
-        <div class="eyebrow">YOUR PERSONAL TRAVEL NOTES</div>
-        <h2>Save Your <em>Kashi Guide</em></h2>
-        <p>Save your favourite trail destinations in this browser for quick access later.</p>
-      </div>
-      <button class="btn btn-gold" id="exportGuide">Export My Saved Guide ↓</button>
-    </section>
-
-    <!-- CONTACT -->
+    <!-- 6. CONTACT -->
     <section class="contact-section">
       <div class="eyebrow">LET YOUR JOURNEY BEGIN</div>
       <h2>See you in <em>Kashi.</em></h2>
-      <p>Have a question or need help planning your visit?</p>
+      <p>Need a local guide, custom city trail, or help planning your stay?</p>
       <a href="https://wa.me/9169203351?text=Namaste%2C%20I%20am%20interested%20in%20exploring%20Kashi.%20Please%20help%20me%20plan%20my%20trip."
          target="_blank"
          rel="noopener"
@@ -369,10 +233,11 @@
     </a>
     <p>Beyond the Ghats. Discover the Soul of Kashi.</p>
     <div class="footer-links">
-      <a href="#explore">Explore</a>
+      <a href="catalog.html?category=Temple">Temples</a>
+      <a href="catalog.html?category=Ghat">Ghats</a>
+      <a href="catalog.html?category=Heritage">Heritage</a>
+      <a href="catalog.html?category=Food">Food</a>
       <a href="#trail">My Trail</a>
-      <a href="#about">About</a>
-      <a href="#assistant">Travel Assistant</a>
     </div>
 
     <div class="image-credits">
@@ -384,11 +249,6 @@
         <a href="https://commons.wikimedia.org/wiki/File:A_lane_leading_to_Meera_Ghat,_in_Varanasi.jpg" target="_blank" rel="noopener">Old Kashi Lane – R. M. Calamar</a> ·
         <a href="https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_evening_at_Dashashwamedh_ghat,_Varanasi.jpg" target="_blank" rel="noopener">Ganga Aarti – Original photographer</a>
       </p>
-      <p>
-        Images are credited to their respective creators.
-        Please refer to the original Wikimedia Commons file pages
-        for individual licence and attribution requirements.
-      </p>
     </div>
 
     <div class="footer-bottom">
@@ -396,6 +256,35 @@
       <span>Made with ♥ for Kashi</span>
     </div>
   </footer>
+
+  <!-- POP-UP MODAL: ALL 84 GHATS LIST -->
+  <div id="ghatListModal" class="ghat-modal" aria-hidden="true">
+    <div class="ghat-modal-box ghat-list-modal-box">
+      <button type="button" id="closeGhatListModal" class="ghat-modal-close" aria-label="Close">×</button>
+      <span class="eyebrow">SOUTH TO NORTH • ALL 84 GHATS</span>
+      <h3>The Sacred Ghat Sequence</h3>
+      <div class="ghat-filter-bar" style="margin-top: 12px;">
+        <input type="search" id="ghatSearchInput" placeholder="Ghat ka naam likh kar dhundhein (e.g. Manikarnika, Kedar)...">
+      </div>
+      <div class="ghat-timeline" id="ghatTimeline"></div>
+    </div>
+  </div>
+
+  <!-- GHAT DETAIL POP-UP MODAL -->
+  <div id="ghatModal" class="ghat-modal" aria-hidden="true">
+    <div class="ghat-modal-box">
+      <button id="closeGhatModal" class="ghat-modal-close" aria-label="Close">×</button>
+      <span id="modalOrder" class="eyebrow"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalZone" class="modal-zone"></p>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div id="modalBestTime" class="modal-time"></div>
+      <div class="modal-actions">
+        <button id="modalAddTrail" class="btn btn-gold">+ Add to My Trail</button>
+        <a id="modalMapLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">Open Map ↗</a>
+      </div>
+    </div>
+  </div>
 
   <!-- FLOATING WHATSAPP TRAIL BAR -->
   <div id="floatingTrailBar" class="floating-trail-bar" style="display: none;">
