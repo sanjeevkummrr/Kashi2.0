@@ -4,20 +4,26 @@
 ========================================= */
 
 :root {
-  --bg: #1a1412;
-  --surface: #251d19;
-  --surface-light: #322722;
-  --ivory: #f7efe4;
-  --muted: #bfa999;
-  --gold: #e09145;
-  --gold-light: #f3b574;
-  --maroon: #8c2f27;
-  --border: rgba(224, 145, 69, 0.24);
+  --bg: #fbf0df;            /* Soft sunlit marigold-peach */
+  --surface: #f4dec2;       /* Warm apricot sandstone cards */
+  --surface-light: #fff8ee; /* Crisp cream inputs & dropdowns */
+  --ivory: #352015;         /* Rich dark espresso text */
+  --muted: #735542;         /* Warm brown secondary text */
+  --gold: #b8531a;          /* Burnt saffron accent */
+  --gold-light: #d46b2c;    /* Brighter marigold hover */
+  --maroon: #8c2f27;        /* Heritage maroon badges */
+  --border: rgba(184, 83, 26, 0.24);
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-pill: 999px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 * {
@@ -2726,4 +2732,95 @@ body.has-trail-bar {
 .forecast-icon {
   display: flex;
   justify-content: center;
+}
+/* =========================================
+   MARIGOLD DAWN THEME OVERRIDES
+========================================= */
+
+.announcement {
+  color: #fff8ee;
+}
+
+.navbar {
+  background: rgba(251, 240, 223, 0.92);
+}
+
+.explore-section,
+.gallery-section {
+  background: #f5e4cb;
+}
+
+/* Keep text crisp over dark photo overlays, badges & floating bar */
+.hero,
+.hero h1,
+.catalog-card-body h3,
+.catalog-count,
+.destination-tag,
+.gallery-item span,
+.contact-section,
+.contact-section h2,
+.floating-trail-bar span {
+  color: #fff8ee;
+}
+
+.hero-content > p,
+.contact-section p {
+  color: #f3e4d3;
+}
+
+.hero .eyebrow,
+.hero-caption,
+.hero-scroll,
+.contact-section .eyebrow {
+  color: #f5b971;
+}
+
+/* Crisp white text on active burnt-saffron buttons & pills */
+.btn-gold,
+.btn-outline:hover,
+.language-btn:hover,
+.cat-pill.active,
+.cat-pill.active small,
+.trail-toggle-btn:hover,
+.trail-toggle-btn.added,
+.fav-btn.active,
+.live-tab.active,
+.live-chip.active,
+.live-mini-btn.added,
+.map-popup-actions button.added,
+#backToTop {
+  color: #ffffff;
+}
+
+.floating-trail-bar {
+  background: rgba(53, 32, 21, 0.94);
+}
+
+/* Readable light-theme styling for Kashi Live crowd badges & map */
+.live-map {
+  background: #efe0c8;
+}
+
+.crowd-badge.low {
+  color: #2f6b2f;
+  background: rgba(47, 107, 47, 0.12);
+  border-color: rgba(47, 107, 47, 0.35);
+}
+
+.crowd-badge.moderate {
+  color: #a14d12;
+  background: rgba(184, 83, 26, 0.12);
+  border-color: rgba(184, 83, 26, 0.38);
+}
+
+.crowd-badge.high {
+  color: #b5451b;
+  background: rgba(181, 69, 27, 0.13);
+  border-color: rgba(181, 69, 27, 0.42);
+}
+
+.crowd-badge.veryhigh {
+  color: #a61c1c;
+  background: rgba(166, 28, 28, 0.12);
+  border-color: rgba(166, 28, 28, 0.42);
 }
