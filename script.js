@@ -109,8 +109,8 @@ const curatedTrails = [
     key: "spiritual",
     titleEn: "1-Day Spiritual Essentials",
     titleHi: "1-दिवसीय पावन दर्शन",
-    metaEn: "5 Stops • Morning to Evening",
-    metaHi: "5 स्थान • सुबह से संध्या आरती",
+    timeEn: "Morning to Evening",
+    timeHi: "सुबह से संध्या आरती",
     descEn: "Assi sunrise, Kashi Vishwanath, Annapurna, Kaal Bhairav, and evening Aarti at Dashashwamedh.",
     descHi: "अस्सी सूर्योदय, श्री काशी विश्वनाथ, अन्नपूर्णा, काल भैरव और दशाश्वमेध की संध्या आरती।",
     ids: [11, 32, 44, 33, 10]
@@ -119,8 +119,8 @@ const curatedTrails = [
     key: "foodWalk",
     titleEn: "Morning Ghat & Food Walk",
     titleHi: "सुबह की घाट और स्वाद यात्रा",
-    metaEn: "6 Stops • 6:00 AM – 5:00 PM",
-    metaHi: "6 स्थान • सुबह 6:00 – शाम 5:00",
+    timeEn: "6:00 AM – 5:00 PM",
+    timeHi: "सुबह 6:00 – शाम 5:00",
     descEn: "Assi & Tulsi Ghats, Ram Bhandar kachori-jalebi, seasonal Malaiyo, Blue Lassi, and Tamatar Chaat.",
     descHi: "अस्सी व तुलसी घाट, राम भंडार कचौड़ी-जलेबी, मौसमी मलइयो, ब्लू लस्सी और टमाटर चाट।",
     ids: [11, 14, 26, 30, 28, 27]
@@ -129,8 +129,8 @@ const curatedTrails = [
     key: "heritage",
     titleEn: "Hidden Heritage & Sarnath",
     titleHi: "विरासत और सारनाथ दर्शन",
-    metaEn: "6 Stops • Full Day",
-    metaHi: "6 स्थान • पूरा दिन",
+    timeEn: "Full Day",
+    timeHi: "पूरा दिन",
     descEn: "Sarnath Dhamek & Chaukhandi Stupa, Lolark Kund, Madanpura silk lanes, Man Mandir, and BHU Museum.",
     descHi: "सारनाथ धमेख व चौखंडी स्तूप, लोलार्क कुंड, मदनपुरा सिल्क गलियाँ, मान मंदिर और बीएचयू संग्रहालय।",
     ids: [18, 60, 19, 21, 22, 24]
@@ -138,7 +138,7 @@ const curatedTrails = [
 ];
 
 // ==========================================
-// ALL 85 GHATS (ENGLISH + HINDI NAMES)
+// ALL GHATS (ENGLISH + HINDI NAMES)
 // ==========================================
 
 const all84Ghats = [
@@ -239,6 +239,7 @@ const translations = {
     brandTagline: "THE SOUL OF VARANASI",
     home: "Home",
     explore: "Explore",
+    liveNav: "Kashi Live",
     myTrail: "My Trail",
     essentialsNav: "Essentials",
     gallery: "Gallery",
@@ -276,6 +277,7 @@ const translations = {
     trailTitle: "Your Kashi <em>Trail</em>",
     trailDesc: "Load a ready-made route below or add places from the catalog, then open your full route on Maps or WhatsApp.",
     curatedEyebrow: "READY-MADE ROUTES • 1-CLICK LOAD",
+    trailStopsLabel: "Stops",
     loadTrailBtn: "Load into My Trail",
     trailLoadedFeedback: "✓ Loaded!",
     addMorePlaces: "+ Add More Places ↗",
@@ -324,6 +326,10 @@ const translations = {
     stat3: "Living Heritage",
     playAudioBtn: "▶ Listen to Kashi's Story",
     stopAudioBtn: "■ Stop",
+    liveLaunchEyebrow: "MAP • WEATHER • TRIP PLANNER • PARKING",
+    liveLaunchTitle: "Kashi <em>Live</em> Tools",
+    liveLaunchDesc: "Open the interactive map, find places near you, build a 1–3 day plan, check weather, sunrise, sunset, crowd levels and parking.",
+    liveLaunchBtn: "Open Kashi Live ↗",
     contactEyebrow: "LET YOUR JOURNEY BEGIN",
     contactTitle: "See you in <em>Kashi.</em>",
     contactDesc: "Need a local guide, custom city trail, or help planning your stay?",
@@ -359,6 +365,7 @@ const translations = {
     brandTagline: "काशी की आत्मा",
     home: "होम",
     explore: "घूमें",
+    liveNav: "काशी लाइव",
     myTrail: "मेरी ट्रेल",
     essentialsNav: "जरूरी बातें",
     gallery: "गैलरी",
@@ -396,6 +403,7 @@ const translations = {
     trailTitle: "आपकी काशी <em>ट्रेल</em>",
     trailDesc: "नीचे से तैयार रूट चुनें या कैटलॉग से स्थान जोड़ें, फिर गूगल मैप्स या व्हाट्सऐप पर पूरा रूट देखें।",
     curatedEyebrow: "तैयार यात्रा रूट • 1-क्लिक में जोड़ें",
+    trailStopsLabel: "स्थान",
     loadTrailBtn: "मेरी ट्रेल में जोड़ें",
     trailLoadedFeedback: "✓ जुड़ गया!",
     addMorePlaces: "+ और स्थान जोड़ें ↗",
@@ -444,6 +452,10 @@ const translations = {
     stat3: "जीवंत विरासत",
     playAudioBtn: "▶ काशी की कहानी सुनें",
     stopAudioBtn: "■ रोकें",
+    liveLaunchEyebrow: "नक्शा • मौसम • ट्रिप प्लानर • पार्किंग",
+    liveLaunchTitle: "काशी <em>लाइव</em> साधन",
+    liveLaunchDesc: "इंटरैक्टिव नक्शा खोलें, अपने पास के स्थान खोजें, 1–3 दिन का प्लान बनाएँ और मौसम, सूर्योदय, सूर्यास्त, भीड़ व पार्किंग की जानकारी लें।",
+    liveLaunchBtn: "काशी लाइव खोलें ↗",
     contactEyebrow: "आपकी यात्रा की शुरुआत",
     contactTitle: "काशी में <em>मिलते हैं।</em>",
     contactDesc: "क्या आपको लोकल गाइड, कस्टम टूर या होटल प्लानिंग में मदद चाहिए?",
@@ -602,7 +614,7 @@ function renderCuratedTrails() {
   const isHi = currentLanguage === "hi";
   grid.innerHTML = curatedTrails.map(trail => `
     <article class="curated-trail-card">
-      <span class="curated-trail-meta">${isHi ? trail.metaHi : trail.metaEn}</span>
+      <span class="curated-trail-meta">${trail.ids.length} ${t("trailStopsLabel")} • ${isHi ? trail.timeHi : trail.timeEn}</span>
       <h3>${isHi ? trail.titleHi : trail.titleEn}</h3>
       <p>${isHi ? trail.descHi : trail.descEn}</p>
       <button type="button" class="btn btn-outline curated-load-btn" data-load-trail="${trail.key}">
@@ -720,7 +732,7 @@ function renderDestinations(list) {
   list.forEach(place => {
     const isAdded = favourites.includes(place.id);
     const isPlaying = activeAudioPlaceId === place.id;
-    const mapUrl = `[https://www.google.com/maps/search/?api=1&query=$](https://www.google.com/maps/search/?api=1&query=$){encodeURIComponent(place.map)}`;
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.map)}`;
     const card = document.createElement("article");
     card.className = "destination-card";
 
@@ -966,7 +978,7 @@ function exportGuide() {
           <h2>${getPlaceName(place)}</h2>
           <p class="print-meta">${getCategoryLabel(place.category)} · ◷ ${place.time}</p>
           <p>${getPlaceDesc(place)}</p>
-          <p class="print-map">${t("printGuideMapLabel")} [https://www.google.com/maps/search/?api=1&amp;query=$](https://www.google.com/maps/search/?api=1&amp;query=$){encodeURIComponent(place.map)}</p>
+          <p class="print-map">${t("printGuideMapLabel")} https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(place.map)}</p>
         </li>
       `).join("")}
     </ol>
@@ -1055,7 +1067,7 @@ function openGhatModal(index) {
   }
 
   document.getElementById("modalMapLink").href =
-    `[https://www.google.com/maps/search/?api=1&query=$](https://www.google.com/maps/search/?api=1&query=$){encodeURIComponent(ghat.name + ", Varanasi")}`;
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ghat.name + ", Varanasi")}`;
 
   modal.classList.add("open");
 }
@@ -1125,6 +1137,8 @@ function updateLanguage() {
   if (document.getElementById("destinationGrid")) {
     setCatalogCategory(activeCatalogCategory);
   }
+
+  document.dispatchEvent(new CustomEvent("uk:language"));
 }
 
 document.getElementById("languageToggle")?.addEventListener("click", () => {

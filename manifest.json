@@ -1,7 +1,7 @@
 {
   "name": "Unseen Kashi — Varanasi Travel Guide",
   "short_name": "Unseen Kashi",
-  "description": "Bilingual travel guide to Varanasi's temples, 85 ghats, heritage landmarks, and Banarasi food.",
+  "description": "Bilingual travel guide to Varanasi's temples, sacred ghats, heritage landmarks, and Banarasi food.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#1a1412",

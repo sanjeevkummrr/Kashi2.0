@@ -9,7 +9,7 @@
   <meta property="og:title" content="Unseen Kashi | Discover the Soul of Kashi">
   <meta property="og:description" content="Beyond the Ghats. Discover the Soul of Kashi.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="[https://sanjeevkummrr.github.io/Kashi2.0/images/og-share.jpg](https://sanjeevkummrr.github.io/Kashi2.0/images/og-share.jpg)">
+  <meta property="og:image" content="https://sanjeevkummrr.github.io/Kashi2.0/images/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,17 +18,17 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <title>Unseen Kashi | Beyond the Ghats</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
-    "@context": "[https://schema.org](https://schema.org)",
+    "@context": "https://schema.org",
     "@type": "TouristDestination",
     "name": "Unseen Kashi — Varanasi Travel Guide",
-    "description": "Curated bilingual travel guide to Varanasi's temples, 85 sacred ghats, heritage landmarks, and authentic Banarasi food.",
-    "url": "[https://sanjeevkummrr.github.io/Kashi2.0/](https://sanjeevkummrr.github.io/Kashi2.0/)",
+    "description": "Curated bilingual travel guide to Varanasi's temples, sacred ghats, heritage landmarks, and authentic Banarasi food.",
+    "url": "https://sanjeevkummrr.github.io/Kashi2.0/",
     "touristType": ["Cultural Tourism", "Heritage Tourism", "Spiritual Tourism", "Food Tourism"],
     "address": {
       "@type": "PostalAddress",
@@ -54,6 +54,7 @@
     <nav id="navLinks">
       <a href="#home" data-i18n="home">Home</a>
       <a href="#explore" data-i18n="explore">Explore</a>
+      <a href="live.html" data-i18n="liveNav">Kashi Live</a>
       <a href="#trail" data-i18n="myTrail">My Trail</a>
       <a href="#essentials" data-i18n="essentialsNav">Essentials</a>
       <a href="#gallery" data-i18n="gallery">Gallery</a>
@@ -103,7 +104,7 @@
           <h2 data-i18n="exploreTitle">Explore <em>Kashi</em></h2>
           <p data-i18n="exploreDesc">Tap any category to browse places, check timings, and add stops to your personal WhatsApp trail.</p>
         </div>
-        <a href="catalog.html?category=all" class="text-link" data-i18n="viewAllPlaces">View All 68 Places ↗</a>
+        <a href="catalog.html?category=all" class="text-link" data-i18n="viewAllPlaces">View All Places ↗</a>
       </div>
 
       <div class="catalog-grid">
@@ -147,13 +148,23 @@
       <!-- COMPACT LAUNCHER FOR ALL GHATS -->
       <div class="ghat-launcher" id="ghat-walk">
         <div>
-          <div class="eyebrow" data-i18n="ghatEyebrow">SOUTH TO NORTH SEQUENCE • ALL 85 GHATS</div>
+          <div class="eyebrow" data-i18n="ghatEyebrow">SOUTH TO NORTH SEQUENCE • ALL GHATS</div>
           <h3 data-i18n="ghatTitle">The Sacred <em>Ghat Sequence</em></h3>
-          <p data-i18n="ghatDesc">From Assi Ghat to Adi Keshav Ghat — click to explore all 85 ghats in serial order.</p>
+          <p data-i18n="ghatDesc">From Assi Ghat to Adi Keshav Ghat — click to explore all ghats in serial order.</p>
         </div>
         <button type="button" id="openGhatListBtn" class="btn btn-gold" data-i18n="ghatBtn">
-          Explore All 85 Ghats ↗
+          Explore All Ghats ↗
         </button>
+      </div>
+
+      <!-- KASHI LIVE TOOLS LAUNCHER -->
+      <div class="ghat-launcher live-launcher" id="live-tools-launch">
+        <div>
+          <div class="eyebrow" data-i18n="liveLaunchEyebrow">MAP • WEATHER • TRIP PLANNER • PARKING</div>
+          <h3 data-i18n="liveLaunchTitle">Kashi <em>Live</em> Tools</h3>
+          <p data-i18n="liveLaunchDesc">Open the interactive map, find places near you, build a 1–3 day plan, check weather, sunrise, sunset, crowd levels and parking.</p>
+        </div>
+        <a href="live.html" class="btn btn-gold" data-i18n="liveLaunchBtn">Open Kashi Live ↗</a>
       </div>
     </section>
 
@@ -275,8 +286,8 @@
         <p data-i18n="aboutDesc">Along the sacred Ganga, through centuries-old lanes and the rhythm of temple bells, discover a city that is more than a destination. Beyond the famous landmarks lie traditional silk workshops, hidden shrines, and everyday Banarasi stories.</p>
 
         <div class="stats-grid compact-stats">
-          <div><strong data-count="places">68</strong><span data-i18n="stat1">Curated Places</span></div>
-          <div><strong data-count="ghats">85</strong><span data-i18n="stat2">Sacred Ghats</span></div>
+          <div><strong data-count="places"></strong><span data-i18n="stat1">Curated Places</span></div>
+          <div><strong data-count="ghats"></strong><span data-i18n="stat2">Sacred Ghats</span></div>
           <div><strong>24/7</strong><span data-i18n="stat3">Living Heritage</span></div>
         </div>
 
@@ -325,11 +336,11 @@
     <div class="image-credits">
       <p><strong data-i18n="photoCredits">Photography Credits & Licences</strong></p>
       <p>
-        <a href="[https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg](https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg)" target="_blank" rel="noopener">Ganga Sunrise – Schwiki</a> ·
-        <a href="[https://commons.wikimedia.org/wiki/File:Kashi_Vishwanath_Corridor_Gate.jpg](https://commons.wikimedia.org/wiki/File:Kashi_Vishwanath_Corridor_Gate.jpg)" target="_blank" rel="noopener">Kashi Vishwanath – RishabhSinghIND</a> ·
-        <a href="[https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg](https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg)" target="_blank" rel="noopener">Sarnath – Hardy Explorer</a> ·
-        <a href="[https://commons.wikimedia.org/wiki/File:A_lane_leading_to_Meera_Ghat,_in_Varanasi.jpg](https://commons.wikimedia.org/wiki/File:A_lane_leading_to_Meera_Ghat,_in_Varanasi.jpg)" target="_blank" rel="noopener">Old Kashi Lane – R. M. Calamar</a> ·
-        <a href="[https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_evening_at_Dashashwamedh_ghat,_Varanasi.jpg](https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_evening_at_Dashashwamedh_ghat,_Varanasi.jpg)" target="_blank" rel="noopener">Ganga Aarti – Original photographer</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg" target="_blank" rel="noopener">Ganga Sunrise – Schwiki</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Kashi_Vishwanath_Corridor_Gate.jpg" target="_blank" rel="noopener">Kashi Vishwanath – RishabhSinghIND</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Dhamek_Stupa,_2025.jpg" target="_blank" rel="noopener">Sarnath – Hardy Explorer</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:A_lane_leading_to_Meera_Ghat,_in_Varanasi.jpg" target="_blank" rel="noopener">Old Kashi Lane – R. M. Calamar</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_evening_at_Dashashwamedh_ghat,_Varanasi.jpg" target="_blank" rel="noopener">Ganga Aarti – Original photographer</a>
       </p>
     </div>
 
@@ -343,7 +354,7 @@
   <div id="ghatListModal" class="ghat-modal" aria-hidden="true">
     <div class="ghat-modal-box ghat-list-modal-box">
       <button type="button" id="closeGhatListModal" class="ghat-modal-close" aria-label="Close">×</button>
-      <span class="eyebrow" data-i18n="ghatEyebrow">SOUTH TO NORTH • ALL 85 GHATS</span>
+      <span class="eyebrow" data-i18n="ghatEyebrow">SOUTH TO NORTH • ALL GHATS</span>
       <h3 data-i18n="ghatModalTitle">The Sacred Ghat Sequence</h3>
       <div class="ghat-filter-bar" style="margin-top: 12px;">
         <input type="search" id="ghatSearchInput" data-i18n-placeholder="ghatSearchPlaceholder" placeholder="Search ghat name (e.g. Manikarnika, Kedar)...">

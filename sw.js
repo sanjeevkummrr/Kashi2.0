@@ -1,4 +1,4 @@
-const CACHE_NAME = "unseen-kashi-v1";
+const CACHE_NAME = "unseen-kashi-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,8 +7,10 @@ const CORE_ASSETS = [
   "./ghats.html",
   "./heritage.html",
   "./food.html",
+  "./live.html",
   "./style.css",
   "./script.js",
+  "./live.js",
   "./manifest.json",
   "./images/default-kashi.jpg"
 ];
