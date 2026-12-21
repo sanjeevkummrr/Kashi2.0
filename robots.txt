@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: [https://sanjeevkummrr.github.io/Kashi2.0/sitemap.xml](https://sanjeevkummrr.github.io/Kashi2.0/sitemap.xml)
