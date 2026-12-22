@@ -1781,6 +1781,7 @@ function initLiveEvents() {
       const { stops } = getPlannerDay(dayIndex);
       favourites = stops.map(p => p.id);
       saveStored("uk_favourites", favourites);
+      if (typeof syncTrailUrl === "function") syncTrailUrl();
       renderFavourites();
       refreshTrailUI();
       loadDayBtn.textContent = lt("trailLoaded");
@@ -1869,6 +1870,8 @@ function initLivePage() {
   renderPlanner();
   renderCrowd();
   renderParking();
+  // Load weather in the background so the Weather tab opens with data ready.
+  loadWeather();
 }
 
 initLivePage();

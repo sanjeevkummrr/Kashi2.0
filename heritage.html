@@ -9,10 +9,13 @@
   <meta property="og:title" content="Heritage of Kashi | Unseen Kashi">
   <meta property="og:description" content="Explore heritage sites in Varanasi (Kashi) — Sarnath, ancient stepwells, silk weaving lanes, museums and historic landmarks.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/og-share.jpg">
+  <meta property="og:image" content="https://sanjeevkummrr.github.io/Kashi2.0/images/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://sanjeevkummrr.github.io/Kashi2.0/heritage.html">
+  <link rel="canonical" href="https://sanjeevkummrr.github.io/Kashi2.0/heritage.html">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -56,7 +59,7 @@
         </svg>
       </a>
       <button id="languageToggle" class="language-btn" aria-label="Switch Language">हिंदी</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -89,6 +92,54 @@
 
       <!-- RESULTS GRID -->
       <div class="destination-grid" id="destinationGrid"></div>
+    </section>
+    <!-- 8. REVIEWS -->
+    <section class="section reviews-section" id="reviews">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" data-i18n="reviewsEyebrow">TRAVELER STORIES</div>
+          <h2 data-i18n="reviewsTitle">Kashi <em>Reviews</em></h2>
+          <p data-i18n="reviewsDesc">Real words from travellers who walked the ghats and lanes with Unseen Kashi.</p>
+        </div>
+      </div>
+
+      <div class="reviews-layout">
+        <div class="reviews-list-wrap">
+          <div class="reviews-summary" id="reviewsSummary"></div>
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+
+        <form class="review-form" id="reviewForm" novalidate>
+          <div class="eyebrow" data-i18n="reviewFormEyebrow">SHARE YOUR EXPERIENCE</div>
+          <h3 data-i18n="reviewFormTitle">Write a <em>review</em></h3>
+
+          <label class="review-field" for="reviewName">
+            <span data-i18n="reviewNameLabel">Your name</span>
+            <input type="text" id="reviewName" name="name" maxlength="40" required autocomplete="name" data-i18n-placeholder="reviewNamePlaceholder" placeholder="e.g. Ananya from Delhi">
+          </label>
+
+          <div class="review-field review-stars-field">
+            <span id="reviewRatingLabel" data-i18n="reviewRatingLabel">Your rating</span>
+            <div class="star-input" id="starInput" role="radiogroup" aria-labelledby="reviewRatingLabel">
+              <input type="radio" name="reviewRating" id="star1" value="1"><label for="star1" aria-label="1 star">★</label>
+              <input type="radio" name="reviewRating" id="star2" value="2"><label for="star2" aria-label="2 stars">★</label>
+              <input type="radio" name="reviewRating" id="star3" value="3"><label for="star3" aria-label="3 stars">★</label>
+              <input type="radio" name="reviewRating" id="star4" value="4"><label for="star4" aria-label="4 stars">★</label>
+              <input type="radio" name="reviewRating" id="star5" value="5"><label for="star5" aria-label="5 stars">★</label>
+            </div>
+          </div>
+
+          <label class="review-field" for="reviewText">
+            <span data-i18n="reviewTextLabel">Your review</span>
+            <textarea id="reviewText" name="review" rows="4" maxlength="600" required data-i18n-placeholder="reviewTextPlaceholder" placeholder="What did you love about Kashi? Any tip for other travellers?"></textarea>
+          </label>
+
+          <p class="review-form-hint" data-i18n="reviewFormNote">Reviews you submit are saved on this device. Send your review on WhatsApp so we can publish it for all visitors.</p>
+          <button type="submit" class="btn btn-gold" data-i18n="reviewSubmitBtn">Post Review</button>
+          <p class="review-status" id="reviewStatus" role="status" aria-live="polite"></p>
+          <a class="review-wa-send" id="reviewWaSend" href="#" target="_blank" rel="noopener" hidden data-i18n="reviewWaSendBtn">Send on WhatsApp for publishing ↗</a>
+        </form>
+      </div>
     </section>
   </main>
 

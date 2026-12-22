@@ -3,8 +3,19 @@
 // Single source for the WhatsApp number: country code 91 + 10-digit Indian number.
 const WHATSAPP_NUMBER = "919169203351";
 
+// Google Sheet review storage.
+// Paste your Apps Script web app URL (it ends with /exec) between the quotes.
+// Setup steps are in google-apps-script.gs. Leave it empty "" to save reviews on this device only.
+const REVIEWS_SHEET_URL = "https://script.google.com/macros/s/AKfycbzLHdLdNt3oXHD8Bm1zVV2b-kAER0xEeb6Lb0JkqQHoMaTU2apgow5naZ5IZGU7SoPkcg/exec";
+const REVIEW_POLL_DELAY = 1500;
+const REVIEW_POLL_TRIES = 5;
+
 function getWhatsAppLink(message) {
   return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+}
+
+function getWhatsAppShareLink(message) {
+  return "https://wa.me/?text=" + encodeURIComponent(message);
 }
 
 function initWhatsAppLinks() {
@@ -20,74 +31,74 @@ function initWhatsAppLinks() {
 // ==========================================
 
 const destinations = [
-  { id: 1, name: "Mrityunjay Mahadev Mandir", nameHi: "मृत्युंजय महादेव मंदिर", category: "Temple", description: "Dedicated to Lord Shiva as the conqueror of death. Houses an ancient sacred well (Koop) believed to possess healing properties.", descHi: "मृत्यु पर विजय पाने वाले भगवान शिव को समर्पित। यहाँ एक प्राचीन पवित्र कूप है जिसके जल को रोगनाशक माना जाता है।", time: "5:00 AM – 11:00 PM", image: "images/place-1.jpg", map: "Mrityunjay Mahadev Mandir, Daranagar, Varanasi" },
-  { id: 2, name: "Kardameshwar Mahadev Mandir", nameHi: "कर्दमेश्वर महादेव मंदिर", category: "Temple", description: "One of the oldest surviving 12th-century stone temples in Varanasi and the first major halt of the sacred Panchakroshi Yatra.", descHi: "वाराणसी के सबसे प्राचीन 12वीं सदी के पाषाण मंदिरों में से एक और पवित्र पंचक्रोशी यात्रा का पहला प्रमुख पड़ाव।", time: "5:30 AM – 9:30 PM", image: "images/place-2.jpg", map: "Kardameshwar Mahadev Mandir, Kandwa, Varanasi" },
-  { id: 3, name: "Tilbhandeshwar Mahadev Mandir", nameHi: "तिलभांडेश्वर महादेव मंदिर", category: "Temple", description: "An ancient, serene Shiva temple where local tradition holds that the Shivling grows by the size of one sesame seed every year.", descHi: "एक प्राचीन शांत शिव मंदिर, जहाँ मान्यता है कि शिवलिंग हर साल एक तिल के आकार के बराबर बढ़ता है।", time: "5:00 AM – 10:00 PM", image: "images/place-3.jpg", map: "Tilbhandeshwar Mahadev Mandir, Bhelupur, Varanasi" },
-  { id: 4, name: "Ratneshwar Mahadev Mandir", nameHi: "रत्नेश्वर महादेव मंदिर", category: "Temple", description: "Famous for leaning at a 9-degree angle right on the riverbank, partially submerged for much of the year.", descHi: "गंगा तट पर 9 डिग्री के कोण पर झुके होने के लिए विश्व प्रसिद्ध, जो वर्ष के अधिकांश समय आंशिक रूप से जलमग्न रहता है।", time: "Viewable all day from Ghat", image: "images/place-4.jpg", map: "Ratneshwar Mahadev Mandir, Manikarnika Ghat, Varanasi" },
-  { id: 5, name: "Chintamani Ganesh Mandir", nameHi: "चिंतामणि गणेश मंदिर", category: "Temple", description: "One of Kashi's oldest Ganesh shrines, historically associated with poet-saint Goswami Tulsidas.", descHi: "काशी के सबसे प्राचीन गणेश मंदिरों में से एक, जो ऐतिहासिक रूप से गोस्वामी तुलसीदास से जुड़ा है।", time: "5:30 AM – 10:00 PM", image: "images/place-5.jpg", map: "Chintamani Ganesh Mandir, Sonarpura, Varanasi" },
-  { id: 6, name: "Nepali Temple (Kathwala Mandir)", nameHi: "नेपाली मंदिर (काठवाला मंदिर)", category: "Temple", description: "A 19th-century Kathmandu pagoda-style Shiva temple built from carved Himalayan wood and terracotta overlooking the Ganga.", descHi: "19वीं सदी में हिमालयी लकड़ी और टेराकोटा से बना काठमांडू पैगोडा शैली का भव्य शिव मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/place-6.jpg", map: "Nepali Temple, Lalita Ghat, Varanasi" },
-  { id: 7, name: "Swarved Mahamandir Dham", nameHi: "स्वर्वेद महामंदिर धाम", category: "Temple", description: "The world's largest meditation center—a 7-storey Makrana marble marvel crowned with a 125-petal lotus dome.", descHi: "विश्व का सबसे बड़ा ध्यान केंद्र—मकराना संगमरमर से बना 7 मंजिला अद्भुत मंदिर जिसमें 125 पंखुड़ियों वाला कमल गुंबद है।", time: "6:00 AM – 8:00 PM", image: "images/place-7.jpg", map: "Swarved Mahamandir Dham, Umaraha, Varanasi" },
-  { id: 8, name: "Adi Keshav Mandir (Varuna-Ganga Sangam)", nameHi: "आदि केशव मंदिर (वरुणा-गंगा संगम)", category: "Temple", description: "Considered the oldest Vishnu shrine in Kashi, located peacefully right where the Varuna river meets the Ganges.", descHi: "काशी का सबसे प्राचीन विष्णु मंदिर, जो वरुणा और गंगा नदी के शांत संगम पर स्थित है।", time: "6:00 AM – 8:00 PM", image: "images/place-8.jpg", map: "Adi Keshav Mandir, Rajghat, Varanasi" },
-  { id: 9, name: "Shooltankeshwar Mahadev Mandir", nameHi: "शूलटंकेश्वर महादेव मंदिर", category: "Temple", description: "A serene, historic Shiva temple right on a quiet rural bend of the Ganges where Lord Shiva rested before entering Kashi.", descHi: "गंगा के शांत तट पर स्थित ऐतिहासिक शिव मंदिर, जहाँ काशी प्रवेश से पूर्व भगवान शिव ने विश्राम किया था।", time: "5:30 AM – 8:30 PM", image: "images/place-9.jpg", map: "Shooltankeshwar Mahadev Mandir, Madhopur, Varanasi" },
-  { id: 10, name: "Dashashwamedh Ghat", nameHi: "दशाश्वमेध घाट", category: "Ghat", description: "The main and oldest ghat of Kashi, famous worldwide for its grand evening Ganga Aarti performed by priests.", descHi: "काशी का सबसे प्रमुख और प्राचीन घाट, जो अपनी भव्य संध्या गंगा आरती के लिए विश्वभर में प्रसिद्ध है।", time: "Evening Aarti: 6:00 PM / 7:00 PM", image: "images/place-10.jpg", map: "Dashashwamedh Ghat, Varanasi" },
-  { id: 11, name: "Assi Ghat (Subah-e-Banaras)", nameHi: "अस्सी घाट (सुबह-ए-बनारस)", category: "Ghat", description: "Where the Assi river meets the Ganga. Famous for 'Subah-e-Banaras'—a soulful sunrise ritual with Vedic chants, music, and yoga.", descHi: "जहाँ अस्सी नदी गंगा से मिलती है। वैदिक मंत्रोच्चार, शास्त्रीय संगीत और योग के साथ 'सुबह-ए-बनारस' के लिए प्रसिद्ध।", time: "Morning: 5:00 AM • Evening: 6:30 PM", image: "images/place-11.jpg", map: "Assi Ghat, Varanasi" },
-  { id: 12, name: "Namo Ghat (Khidkiya Ghat)", nameHi: "नमो घाट (खिड़किया घाट)", category: "Ghat", description: "Varanasi's modern riverfront marvel famous for its giant 'Namaste' sculptures, wide promenade, and food court.", descHi: "वाराणसी का आधुनिक घाट जो अपनी विशाल 'नमस्ते' प्रतिमाओं, चौड़े पाथवे और ओपन एयर फूड कोर्ट के लिए प्रसिद्ध है।", time: "5:30 AM – 9:30 PM", image: "images/place-12.jpg", map: "Namo Ghat, Varanasi" },
-  { id: 13, name: "Rajghat", nameHi: "राजघाट", category: "Ghat", description: "The historic northern gateway of Kashi, offering wide peaceful steps and panoramic views of Malviya Bridge.", descHi: "काशी का ऐतिहासिक उत्तरी प्रवेश द्वार, जहाँ से प्रतिष्ठित मालवीय ब्रिज और गंगा का सुंदर दृश्य दिखता है।", time: "Morning or Sunset", image: "images/place-13.jpg", map: "Rajghat, Varanasi" },
-  { id: 14, name: "Tulsi Ghat", nameHi: "तुलसी घाट", category: "Ghat", description: "Named after poet-saint Tulsidas who lived and wrote parts of the Ramcharitmanas here.", descHi: "संत कवि गोस्वामी तुलसीदास के नाम पर स्थित शांत घाट, जहाँ उन्होंने रामचरितमानस के अंश लिखे थे।", time: "Sunrise: 5:30 AM – 7:30 AM", image: "images/place-14.jpg", map: "Tulsi Ghat, Varanasi" },
-  { id: 15, name: "Scindia Ghat", nameHi: "सिंधिया घाट", category: "Ghat", description: "Known for its dramatic half-submerged Shiva temple and towering stone architecture along a quiet stretch of the river.", descHi: "गंगा में आंशिक रूप से डूबे शिव मंदिर और भव्य पाषाण वास्तुकला के लिए जाना जाने वाला शांत घाट।", time: "Morning or Sunset", image: "images/place-15.jpg", map: "Scindia Ghat, Varanasi" },
-  { id: 16, name: "Jain Ghat & Nishadraj Ghat", nameHi: "जैन घाट और निषादराज घाट", category: "Ghat", description: "Birthplace of the 7th Jain Tirthankara Suparshvanatha, featuring striking temple spires rising above quiet steps.", descHi: "7वें जैन तीर्थंकर सुपार्श्वनाथ की जन्मस्थली, जहाँ शांत सीढ़ियों के ऊपर सफेद-लाल मंदिर के शिखर सुशोभित हैं।", time: "Early Morning / Afternoon", image: "images/place-16.jpg", map: "Jain Ghat, Varanasi" },
-  { id: 17, name: "The Reti (Eastern Sandbanks)", nameHi: "रेती (गंगा का पूर्वी तट)", category: "Ghat", description: "The vast silver sandbank across the river offering an uninterrupted panoramic view of Kashi's ancient skyline.", descHi: "गंगा के उस पार फैला विशाल रेतीला तट, जहाँ से काशी के प्राचीन घाटों और सूर्योदय का अद्भुत दृश्य दिखता है।", time: "Sunrise: 5:30 AM – 7:30 AM", image: "images/place-17.jpg", map: "Ganga Sandbanks, Opposite Assi Ghat, Varanasi" },
-  { id: 18, name: "Sarnath (Dhamek Stupa)", nameHi: "सारनाथ (धमेख स्तूप)", category: "Heritage", description: "The sacred deer park where Gautama Buddha delivered his first sermon. Features Dhamek Stupa, Ashokan Pillar ruins, and museum.", descHi: "पवित्र स्थान जहाँ भगवान बुद्ध ने अपना पहला उपदेश दिया था। यहाँ धमेख स्तूप, अशोक स्तंभ और संग्रहालय स्थित हैं।", time: "8:00 AM – 5:30 PM", image: "images/place-18.jpg", map: "Sarnath, Varanasi" },
-  { id: 19, name: "Lolark Kund (Ancient Stepwell)", nameHi: "लोलार्क कुंड (प्राचीन बावड़ी)", category: "Heritage", description: "A deep, monumental stone stepwell mentioned in the Mahabharata, hidden inside quiet residential lanes.", descHi: "महाभारत में वर्णित एक गहरा और विशाल प्राचीन पाषाण कुंड, जो शांत गलियों के बीच स्थित है।", time: "6:30 AM – 9:00 AM", image: "images/place-19.jpg", map: "Lolark Kund, Bhadaini, Varanasi" },
-  { id: 20, name: "Rajghat Plateau & Malviya Bridge", nameHi: "राजघाट टीला और मालवीय ब्रिज", category: "Heritage", description: "Home to the 2,500-year-old archaeological site of ancient Kashi and the historic 1887 double-decker bridge.", descHi: "2,500 वर्ष पुरानी प्राचीन काशी का पुरातात्विक स्थल और 1887 में बना ऐतिहासिक डबल-डेकर मालवीय ब्रिज।", time: "Morning or Afternoon", image: "images/place-20.jpg", map: "Rajghat Plateau, Varanasi" },
-  { id: 21, name: "Madanpura & Lallapura Silk Lanes", nameHi: "मदनपुरा और लल्लापुरा की सिल्क गलियाँ", category: "Heritage", description: "Historic weaving quarters where master karigars craft authentic Banarasi zari brocade on traditional wooden looms.", descHi: "ऐतिहासिक बुनकर मोहल्ले जहाँ पारंपरिक हथकरघों पर असली बनारसी ज़री और सिल्क की साड़ियाँ बुनी जाती हैं।", time: "10:30 AM – 1:30 PM", image: "images/place-21.jpg", map: "Madanpura, Varanasi" },
-  { id: 22, name: "Man Mandir Rooftop Observatory", nameHi: "मान मंदिर वेधशाला", category: "Heritage", description: "A 17th-century palace rooftop housing giant masonry astronomical sundials built by Maharaja Jai Singh II.", descHi: "17वीं सदी के महल की छत पर महाराजा जय सिंह द्वितीय द्वारा निर्मित विशाल खगोलीय वेधशाला।", time: "8:30 AM – 5:00 PM", image: "images/place-22.jpg", map: "Man Mandir Observatory, Varanasi" },
-  { id: 23, name: "Kabir Math (Kabir Chaura)", nameHi: "कबीर मठ (कबीर चौरा)", category: "Heritage", description: "The peaceful monastery and former residence of 15th-century mystic poet Kabir, surrounded by heritage music lanes.", descHi: "15वीं सदी के महान संत कवि कबीर का शांत मठ और निवास स्थान, जो शास्त्रीय संगीत की गलियों से घिरा है।", time: "9:00 AM – 12:00 PM", image: "images/place-23.jpg", map: "Kabir Math, Kabir Chaura, Varanasi" },
-  { id: 24, name: "Bharat Kala Bhavan Museum (BHU)", nameHi: "भारत कला भवन संग्रहालय (बीएचयू)", category: "Heritage", description: "An extraordinary university museum housing rare paintings, ancient Kashi sculptures, royal textiles, and manuscripts.", descHi: "बीएचयू परिसर में स्थित अद्भुत संग्रहालय जहाँ दुर्लभ चित्र, प्राचीन मूर्तियाँ, शाही वस्त्र और पांडुलिपियाँ संरक्षित हैं।", time: "10:30 AM – 4:30 PM", image: "images/place-24.jpg", map: "Bharat Kala Bhavan, BHU, Varanasi" },
-  { id: 25, name: "Chunar Fort & Durga Khoh", nameHi: "चुनार किला और दुर्गा खोह", category: "Heritage", description: "A dramatic sandstone hilltop fort perched above a sharp bend of the Ganges, paired with an ancient rock-cut Durga shrine.", descHi: "गंगा के मोड़ पर ऊँची पहाड़ी पर स्थित ऐतिहासिक चुनार किला और पास ही प्राचीन दुर्गा खोह मंदिर।", time: "8:00 AM – 5:30 PM", image: "images/place-25.jpg", map: "Chunar Fort, Mirzapur" },
-  { id: 26, name: "Ram Bhandar (Kachori Sabzi & Jalebi)", nameHi: "राम भंडार (कचौड़ी सब्ज़ी और जलेबी)", category: "Food", description: "One of Varanasi's oldest breakfast shops, famous for crisp khasta kachoris with spicy aloo sabzi and hot desi ghee jalebis.", descHi: "वाराणसी की सबसे पुरानी मशहूर दुकान—खस्ता कचौड़ी, मसालेदार आलू सब्ज़ी और गरमा-गरम देसी घी की जलेबी के लिए प्रसिद्ध।", time: "7:00 AM – 11:30 AM", image: "images/place-26.jpg", map: "Ram Bhandar, Thatheri Bazar, Varanasi" },
-  { id: 27, name: "Kashi Chat Bhandar (Tamatar Chaat)", nameHi: "काशी चाट भंडार (टमाटर चाट)", category: "Food", description: "Iconic for Varanasi's signature Tamatar Chaat—tangy mashed tomatoes tempered with spices served hot in a clay kulhad.", descHi: "बनारस की पहचान टमाटर चाट के लिए प्रसिद्ध—मिट्टी के कुल्हड़ में गरमा-गरम चटपटी और स्वादिष्ट चाट।", time: "4:00 PM – 10:00 PM", image: "images/place-27.jpg", map: "Kashi Chat Bhandar, Godowlia, Varanasi" },
-  { id: 28, name: "Blue Lassi Shop", nameHi: "ब्लू लस्सी शॉप", category: "Food", description: "A 90-year-old family-run shop serving thick hand-churned kulhad lassi topped with rabri and dry fruits.", descHi: "90 साल पुरानी पारंपरिक दुकान जो रबड़ी और सूखे मेवों से सजी गाढ़ी कुल्हड़ लस्सी के लिए मशहूर है।", time: "8:00 AM – 9:30 PM", image: "images/place-28.jpg", map: "Blue Lassi Shop, Kachori Gali, Varanasi" },
-  { id: 29, name: "Pehelwan Lassi & Chachi Ki Kachori", nameHi: "पहलवान लस्सी और चाची की कचौड़ी", category: "Food", description: "Two iconic stops right across from each other at Lanka—famous for thick malai lassi and crispy morning kachori-sabzi.", descHi: "लंका (बीएचयू गेट के बाहर) पर आमने-सामने स्थित दो मशहूर ठिकाने—गाढ़ी मलाई लस्सी और कुरकुरी कचौड़ी के लिए प्रसिद्ध।", time: "7:30 AM – 10:00 PM", image: "images/place-29.jpg", map: "Pehelwan Lassi, Lanka, Varanasi" },
-  { id: 30, name: "Seasonal Malaiyo & Launglata", nameHi: "मौसमी मलइयो और लौंगलता (चौक)", category: "Food", description: "Airy, saffron-and-cardamom milk froth prepared under winter morning dew, garnished with pistachios.", descHi: "सर्दियों की ओस में तैयार होने वाली केसर-इलायची युक्त हल्की, मखमली मलइयो और स्वादिष्ट लौंगलता।", time: "6:30 AM – 9:30 AM (Nov – Feb)", image: "images/place-30.jpg", map: "Thatheri Bazar, Chowk, Varanasi" },
-  { id: 31, name: "Baati Chokha & Banarasi Paan", nameHi: "बाटी चोखा और बनारसी मीठा पान", category: "Food", description: "Rustic Purvanchali flavors—roasted wheat baati dipped in desi ghee with smoky chokha, followed by authentic Banarasi paan.", descHi: "देसी घी में डूबी बाटी, भुने बैंगन-आलू का चोखा और उसके बाद असली बनारसी मीठे पान का स्वाद।", time: "12:00 PM – 10:30 PM", image: "images/place-31.jpg", map: "Baati Chokha, Teliyabagh, Varanasi" },
-  { id: 32, name: "Shri Kashi Vishwanath Temple", nameHi: "श्री काशी विश्वनाथ मंदिर", category: "Temple", description: "One of the twelve sacred Jyotirlingas of Lord Shiva, standing at the spiritual heart of Varanasi beside the grand Corridor.", descHi: "भगवान शिव के बारह ज्योतिर्लिंगों में से एक, काशी की आध्यात्मिक आत्मा और भव्य काशी विश्वनाथ कॉरिडोर का केंद्र।", time: "3:00 AM – 11:00 PM", image: "images/place-32.jpg", map: "Shri Kashi Vishwanath Temple, Varanasi" },
-  { id: 33, name: "Shri Kaal Bhairav Temple", nameHi: "श्री काल भैरव मंदिर", category: "Temple", description: "Revered as the 'Kotwal of Kashi' (guardian deity of the city). Devotees traditionally seek his blessings upon arriving.", descHi: "'काशी के कोतवाल' के रूप में पूजे जाने वाले नगर रक्षक देवता, जिनके दर्शन के बिना काशी यात्रा अधूरी मानी जाती है।", time: "5:00 AM – 1:30 PM & 4:30 PM – 9:30 PM", image: "images/place-33.jpg", map: "Shri Kaal Bhairav Temple, Varanasi" },
-  { id: 34, name: "Shri Sankat Mochan Hanuman Temple", nameHi: "श्री संकट मोचन हनुमान मंदिर", category: "Temple", description: "Founded by poet-saint Goswami Tulsidas along the Assi stream, dedicated to Lord Hanuman as the reliever of troubles.", descHi: "गोस्वामी तुलसीदास द्वारा स्थापित प्रसिद्ध हनुमान मंदिर, जो भक्तों के सभी संकट हरने के लिए जाना जाता है।", time: "5:00 AM – 10:00 PM", image: "images/place-34.jpg", map: "Sankat Mochan Temple, Varanasi" },
-  { id: 35, name: "Shri Durga Temple (Durga Kund)", nameHi: "श्री दुर्गा मंदिर (दुर्गा कुंड)", category: "Temple", description: "An iconic 18th-century red-ochre Nagara-style temple built by Rani Bhavani beside a historic stone water tank.", descHi: "18वीं सदी में रानी भवानी द्वारा निर्मित लाल रंग का भव्य नागर शैली का मंदिर, जो ऐतिहासिक दुर्गा कुंड के किनारे स्थित है।", time: "5:00 AM – 11:00 PM", image: "images/place-35.jpg", map: "Durga Kund Mandir, Varanasi" },
-  { id: 36, name: "Vishwanath Temple, BHU (New VT)", nameHi: "विश्वनाथ मंदिर, बीएचयू (नया वीटी)", category: "Temple", description: "A towering white marble Shiva temple inside the BHU campus, featuring one of India's tallest temple shikhars.", descHi: "बीएचयू परिसर के भीतर सफेद संगमरमर से बना भव्य शिव मंदिर, जिसका शिखर भारत के सबसे ऊँचे शिखरों में से एक है।", time: "4:00 AM – 7:00 PM", image: "images/place-36.jpg", map: "Shri Vishwanath Mandir, BHU, Varanasi" },
-  { id: 37, name: "Gurudham Temple", nameHi: "गुरुधाम मंदिर", category: "Temple", description: "An extraordinary 19th-century octagonal stone temple built in 1814 by Maharaja Jai Narayan Ghoshal.", descHi: "1814 में महाराजा जय नारायण घोषाल द्वारा निर्मित अद्वितीय अष्टकोणीय पाषाण मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/place-37.jpg", map: "Gurudham Temple, Varanasi" },
-  { id: 38, name: "Vishalakshi Devi Temple", nameHi: "विशालाक्षी देवी मंदिर", category: "Temple", description: "One of the revered 51 Shakti Peethas, located near Meer Ghat and built in striking South Indian architectural style.", descHi: "51 शक्तिपीठों में से एक, मीर घाट के पास दक्षिण भारतीय वास्तुकला शैली में निर्मित पवित्र देवी मंदिर।", time: "4:30 AM – 11:00 AM & 5:00 PM – 10:00 PM", image: "images/place-38.jpg", map: "Vishalakshi Mata Temple, Varanasi" },
-  { id: 39, name: "Baba Kinaram Ashram (Krim Kund)", nameHi: "बाबा कीनाराम आश्रम (क्रीं कुंड)", category: "Temple", description: "The historic spiritual headquarters of the Aghor tradition in Ravindrapuri, featuring the sacred Krim Kund.", descHi: "रवींद्रपुरी में स्थित अघोर परंपरा का प्रमुख आध्यात्मिक केंद्र और पवित्र क्रीं कुंड।", time: "6:00 AM – 8:00 PM", image: "images/place-39.jpg", map: "Baba Kinaram Sthal, Varanasi" },
-  { id: 40, name: "Tulsi Manas Temple", nameHi: "तुलसी मानस मंदिर", category: "Temple", description: "A white marble temple dedicated to Lord Rama with verses from the Ramcharitmanas engraved across its interior walls.", descHi: "भगवान राम को समर्पित सफेद संगमरमर का मंदिर जिसकी दीवारों पर संपूर्ण रामचरितमानस की चौपाइयाँ उत्कीर्ण हैं।", time: "5:30 AM – 12:00 PM & 3:30 PM – 9:00 PM", image: "images/place-40.jpg", map: "Tulsi Manas Mandir, Varanasi" },
-  { id: 41, name: "Shri Guru Ravidas Janm Sthan Mandir", nameHi: "श्री गुरु रविदास जन्म स्थान मंदिर", category: "Temple", description: "A grand, peaceful temple complex in Seer Goverdhanpur marking the birthplace of 15th-century Bhakti saint Guru Ravidas.", descHi: "सीर गोवर्धनपुर में स्थित 15वीं सदी के महान भक्ति संत गुरु रविदास की जन्मस्थली का भव्य और शांत मंदिर।", time: "6:00 AM – 9:00 PM", image: "images/place-41.jpg", map: "Guru Ravidas Mandir, Seer Goverdhanpur, Varanasi" },
-  { id: 42, name: "Batuk Bhairav Temple", nameHi: "बटुक भैरव मंदिर", category: "Temple", description: "A revered ancient shrine in Kamachha dedicated to the youthful form of Lord Bhairav.", descHi: "कमाच्छा में स्थित भगवान भैरव के बाल रूप को समर्पित अत्यंत प्राचीन और सिद्ध मंदिर।", time: "5:00 AM – 1:30 PM & 4:30 PM – 9:30 PM", image: "images/place-42.jpg", map: "Batuk Bhairav Mandir, Kamachha, Varanasi" },
-  { id: 43, name: "Laat Bhairav Temple", nameHi: "लाट भैरव मंदिर", category: "Temple", description: "An ancient Bhairav shrine near Kashi Station centered around a historic stone pillar (Laat).", descHi: "काशी स्टेशन के पास ऐतिहासिक पाषाण स्तंभ (लाट) के चारों ओर स्थित प्राचीन भैरव मंदिर।", time: "6:00 AM – 8:30 PM", image: "images/place-43.jpg", map: "Laat Bhairav Mandir, Varanasi" },
-  { id: 44, name: "Annapurna Bhavani Temple", nameHi: "अन्नपूर्णा भवानी मंदिर", category: "Temple", description: "Located right beside Kashi Vishwanath, dedicated to Goddess Annapurna—the divine provider of food and nourishment.", descHi: "काशी विश्वनाथ के ठीक पास स्थित अन्न और समृद्धि की अधिष्ठात्री माता अन्नपूर्णा का पावन मंदिर।", time: "4:00 AM – 11:30 AM & 7:00 PM – 11:00 PM", image: "images/place-44.jpg", map: "Annapurna Mandir, Vishwanath Gali, Varanasi" },
-  { id: 45, name: "Bharat Mata Temple", nameHi: "भारत माता मंदिर", category: "Heritage", description: "Inaugurated by Mahatma Gandhi in 1936, this unique temple houses a detailed relief map of undivided India carved in marble.", descHi: "1936 में महात्मा गांधी द्वारा उद्घाटित अनोखा मंदिर, जहाँ संगमरमर से बना अखंड भारत का उभरा हुआ मानचित्र स्थित है।", time: "9:30 AM – 8:00 PM", image: "images/place-45.jpg", map: "Bharat Mata Mandir, Varanasi" },
-  { id: 46, name: "Sumera Devi Temple", nameHi: "सुमेरा देवी मंदिर", category: "Temple", description: "An ancient, serene Shakti temple on the Ramnagar side surrounded by rural calm and traditional stonework.", descHi: "रामनगर क्षेत्र में शांत ग्रामीण वातावरण के बीच स्थित प्राचीन और कलात्मक पाषाण शक्ति मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/place-46.jpg", map: "Sumeru Devi Temple, Ramnagar, Varanasi" },
-  { id: 47, name: "Trilochan Mahadev Temple", nameHi: "त्रिलोचन महादेव मंदिर", category: "Temple", description: "One of Kashi's oldest Shiva shrines above Trilochan Ghat, worshipped as the three-eyed form of Lord Shiva.", descHi: "त्रिलोचन घाट के ऊपर स्थित काशी के सबसे प्राचीन शिव मंदिरों में से एक, जहाँ त्रिनेत्र शिव की पूजा होती है।", time: "5:30 AM – 9:30 PM", image: "images/place-47.jpg", map: "Trilochan Mahadev Temple, Varanasi" },
-  { id: 48, name: "Sankatha Devi Temple", nameHi: "संकठा देवी मंदिर", category: "Temple", description: "A historic riverside temple above Sankatha Ghat dedicated to Goddess Sankatha, remover of obstacles.", descHi: "संकठा घाट के ऊपर स्थित ऐतिहासिक मंदिर, जहाँ कष्ट और बाधाओं को दूर करने वाली माता संकठा विराजमान हैं।", time: "5:00 AM – 10:00 PM", image: "images/place-48.jpg", map: "Sankatha Mata Mandir, Varanasi" },
-  { id: 49, name: "Panchakroshi Temple", nameHi: "पंचक्रोशी मंदिर", category: "Temple", description: "Located near Chowk, featuring reliefs of all key temples along the sacred Panchakroshi Yatra.", descHi: "चौक के पास स्थित अनोखा मंदिर जिसमें पवित्र पंचक्रोशी यात्रा के सभी प्रमुख मंदिरों की प्रतिकृतियाँ हैं।", time: "6:00 AM – 9:00 PM", image: "images/place-49.jpg", map: "Panchakroshi Temple, Chowk, Varanasi" },
-  { id: 50, name: "Kirittivasheshvara Temple", nameHi: "कृत्तिवासेश्वर महादेव मंदिर", category: "Temple", description: "A revered ancient Shiva shrine in Daranagar mentioned in the Kashi Khanda.", descHi: "दारानगर में स्थित काशी खंड में वर्णित एक अत्यंत पूजनीय प्राचीन शिव मंदिर।", time: "6:00 AM – 9:00 PM", image: "images/place-50.jpg", map: "Krittivaseshwar Mahadev Mandir, Daranagar, Varanasi" },
-  { id: 51, name: "Gauri Kedareshwar Temple", nameHi: "गौरी केदारेश्वर मंदिर", category: "Temple", description: "One of Kashi's most sacred Shiva temples sitting right above Kedar Ghat with red-and-white stripes.", descHi: "केदार घाट के ऊपर लाल-सफेद धारियों वाला अत्यंत पावन और प्राचीन शिव मंदिर।", time: "4:00 AM – 11:00 PM", image: "images/place-51.jpg", map: "Kedareshwar Mahadev Mandir, Kedar Ghat, Varanasi" },
-  { id: 52, name: "Vyasa Kashi Temple", nameHi: "व्यास काशी मंदिर", category: "Temple", description: "Located inside Ramnagar Fort, associated with Sage Ved Vyasa establishing his own Kashi on the eastern bank.", descHi: "रामनगर किले के भीतर स्थित मंदिर, जो महर्षि वेद व्यास द्वारा पूर्वी तट पर काशी स्थापना की कथा से जुड़ा है।", time: "6:00 AM – 8:00 PM", image: "images/place-52.jpg", map: "Vyas Kashi Temple, Ramnagar Fort, Varanasi" },
-  { id: 53, name: "Markandey Mahadev Temple", nameHi: "मार्कंडेय महादेव मंदिर", category: "Temple", description: "An ancient Shiva temple at Kaithi where the Gomti meets the Ganga, linked to Sage Markandeya.", descHi: "कैथी में गोमती और गंगा के संगम पर स्थित प्राचीन शिव मंदिर, जो ऋषि मार्कंडेय की कथा से जुड़ा है।", time: "5:00 AM – 9:00 PM", image: "images/place-53.jpg", map: "Markandey Mahadev Mandir, Kaithi, Varanasi" },
-  { id: 54, name: "Bindu Madhav Temple", nameHi: "बिंदु माधव मंदिर", category: "Temple", description: "One of the five most sacred Vishnu shrines in Kashi, perched quietly above Panchaganga Ghat.", descHi: "पंचगंगा घाट के ऊपर स्थित काशी के पाँच सबसे पवित्र विष्णु मंदिरों में से एक।", time: "6:00 AM – 8:30 PM", image: "images/place-54.jpg", map: "Bindu Madhav Temple, Panchaganga Ghat, Varanasi" },
-  { id: 55, name: "Beni Madhav Temple", nameHi: "बेनी माधव मंदिर", category: "Temple", description: "Part of the sacred Panchaganga Vishnu heritage above Venimadhav Ghat, offering tranquil glimpses of old Banaras.", descHi: "वेणीमाधव घाट के ऊपर स्थित शांत प्राचीन विष्णु मंदिर, जहाँ से पुराने बनारस की झलक मिलती है।", time: "6:00 AM – 8:00 PM", image: "images/place-55.jpg", map: "Veni Madhav Temple, Panchaganga Ghat, Varanasi" },
-  { id: 56, name: "Dehli Vinayak Temple", nameHi: "देहली विनायक मंदिर", category: "Temple", description: "A key guardian Ganesh temple along the Panchakroshi pilgrimage route on the western outskirts.", descHi: "वाराणसी के पश्चिमी छोर पर पंचक्रोशी यात्रा मार्ग का प्रमुख रक्षक गणेश मंदिर।", time: "6:00 AM – 8:30 PM", image: "images/place-56.jpg", map: "Dehli Vinayak Temple, Varanasi" },
-  { id: 57, name: "Dhundiraj Ganesh Temple", nameHi: "ढुंढिराज गणेश मंदिर", category: "Temple", description: "An ancient Ganesh shrine tucked near Kashi Vishwanath, traditionally visited before entering the main temple.", descHi: "काशी विश्वनाथ के पास स्थित प्राचीन गणेश मंदिर, जहाँ मुख्य मंदिर में प्रवेश से पहले दर्शन की परंपरा है।", time: "5:00 AM – 10:00 PM", image: "images/place-57.jpg", map: "Dhundiraj Ganesh Mandir, Varanasi" },
-  { id: 58, name: "Shitala Mata Mandir", nameHi: "शीतला माता मंदिर", category: "Temple", description: "A historic riverside temple beside Dashashwamedh Ghat dedicated to Goddess Shitala.", descHi: "दशाश्वमेध घाट के बगल में स्थित ऐतिहासिक माता शीतला मंदिर, जहाँ स्थानीय लोग और नवविवाहित जोड़े आते हैं।", time: "5:00 AM – 10:00 PM", image: "images/place-58.jpg", map: "Sheetla Mata Mandir, Dashashwamedh Ghat, Varanasi" },
-  { id: 59, name: "Lakshmi Kund", nameHi: "लक्ष्मी कुंड", category: "Heritage", description: "An ancient sacred water tank and Mahalakshmi temple complex in Luxa, famous for the 16-day Sorahiya Mela.", descHi: "लक्सा में स्थित प्राचीन पवित्र कुंड और महालक्ष्मी मंदिर, जो 16 दिवसीय सोरहिया मेले के लिए प्रसिद्ध है।", time: "6:00 AM – 9:00 PM", image: "images/place-59.jpg", map: "Lakshmi Kund, Luxa, Varanasi" },
-  { id: 60, name: "Chaukhandi Stupa", nameHi: "चौखंडी स्तूप", category: "Heritage", description: "A terraced Gupta-period Buddhist stupa topped with a Mughal octagonal tower in Sarnath.", descHi: "सारनाथ में गुप्तकालीन बौद्ध स्तूप, जिसके शीर्ष पर मुगलकालीन अष्टकोणीय मीनार बनी है।", time: "6:00 AM – 6:00 PM", image: "images/place-60.jpg", map: "Chaukhandi Stupa, Sarnath, Varanasi" },
-  { id: 61, name: "Sarnath Jain Temple", nameHi: "सारनाथ जैन मंदिर", category: "Temple", description: "A serene Digambara Jain temple beside Dhamek Stupa marking the birthplace of 11th Tirthankara Shreyansanatha.", descHi: "धमेख स्तूप के पास स्थित शांत दिगंबर जैन मंदिर, जो 11वें जैन तीर्थंकर श्रेयांसनाथ की जन्मस्थली है।", time: "6:00 AM – 7:00 PM", image: "images/place-61.jpg", map: "Digambar Jain Temple, Sarnath, Varanasi" },
-  { id: 62, name: "Chandrawati Jain Temple", nameHi: "चंद्रावती जैन मंदिर", category: "Temple", description: "A tranquil riverside Jain pilgrimage site marking the birthplace of the 8th Tirthankara, Chandraprabha.", descHi: "गंगा तट के पास स्थित शांत जैन तीर्थस्थल, जो 8वें जैन तीर्थंकर चंद्रप्रभ की जन्मस्थली है।", time: "6:00 AM – 8:00 PM", image: "images/place-62.jpg", map: "Chandrawati Jain Temple, Varanasi" },
-  { id: 63, name: "Bhadaini Jain Temple", nameHi: "भदैनी जैन मंदिर", category: "Temple", description: "Located near Jain Ghat in Bhadaini, honoring the birthplace of the 7th Jain Tirthankara Suparshvanatha.", descHi: "भदैनी में जैन घाट के पास स्थित 7वें जैन तीर्थंकर सुपार्श्वनाथ की जन्मस्थली का सुंदर मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/place-63.jpg", map: "Bhadaini Jain Temple, Varanasi" },
-  { id: 64, name: "Alamgir Mosque", nameHi: "आलमगीर मस्जिद (बेनी माधव का धरहरा)", category: "Heritage", description: "A 17th-century landmark overlooking Panchaganga Ghat, blending Indo-Islamic domes with Banarasi riverfront masonry.", descHi: "पंचगंगा घाट के ऊपर स्थित 17वीं सदी की ऐतिहासिक इमारत, जहाँ इंडो-इस्लामिक और बनारसी वास्तुकला का मेल दिखता है।", time: "6:00 AM – 7:00 PM", image: "images/place-64.jpg", map: "Alamgir Mosque, Panchaganga Ghat, Varanasi" },
-  { id: 65, name: "St. Mary's Cathedral (Catholic Church)", nameHi: "सेंट मैरी कैथेड्रल (कैथोलिक चर्च)", category: "Heritage", description: "A peaceful, architecturally distinctive cathedral in Varanasi Cantonment blending Indian motifs with Christian heritage.", descHi: "वाराणसी कैंट में स्थित शांत और भव्य गिरजाघर, जिसमें भारतीय स्थापत्य कला की अनूठी झलक मिलती है।", time: "7:00 AM – 7:00 PM", image: "images/place-65.jpg", map: "St. Mary's Cathedral, Varanasi" },
-  { id: 66, name: "Sri Guru Nanak Dev Ji Gurudwara", nameHi: "श्री गुरु नानक देव जी गुरुद्वारा (गुरुबाग)", category: "Heritage", description: "Historic Gurudwara Gurubagh in Kamachha commemorating Guru Nanak Dev Ji's visit to Kashi.", descHi: "कमाच्छा में स्थित ऐतिहासिक गुरुबाग गुरुद्वारा, जो गुरु नानक देव जी की काशी यात्रा की स्मृति में बना है।", time: "5:00 AM – 9:00 PM", image: "images/place-66.jpg", map: "Gurudwara Shri Guru Bagh, Kamachha, Varanasi" },
-  { id: 67, name: "Manikarnika Ghat", nameHi: "मणिकर्णिका घाट", category: "Ghat", description: "The primary Mahashamshana (sacred cremation ghat) of Kashi, believed to grant moksha and standing as a timeless symbol of life and liberation.", descHi: "काशी का सबसे प्रमुख महाश्मशान, जिसे मोक्षदायिनी माना जाता है। यह जीवन और मोक्ष के शाश्वत सत्य का प्रतीक है।", time: "Open 24 Hours", image: "images/place-67.jpg", map: "Manikarnika Ghat, Varanasi" },
-  { id: 68, name: "BHU VT Cold Coffee", nameHi: "बीएचयू वीटी की कोल्ड कॉफी", category: "Food", description: "Iconic thick, frothy cold coffee served right outside Vishwanath Temple (VT) inside the BHU campus—a must-try student and local favourite.", descHi: "बीएचयू परिसर में विश्वनाथ मंदिर (वीटी) के बाहर मिलने वाली मशहूर गाढ़ी और झागदार कोल्ड कॉफी, जो छात्रों और बनारसियों की पहली पसंद है।", time: "9:00 AM – 8:30 PM", image: "images/place-68.jpg", map: "Vishwanath Temple (VT) Cold Coffee, BHU, Varanasi" }
+  { id: 1, name: "Mrityunjay Mahadev Mandir", nameHi: "मृत्युंजय महादेव मंदिर", category: "Temple", description: "Dedicated to Lord Shiva as the conqueror of death. Houses an ancient sacred well (Koop) believed to possess healing properties.", descHi: "मृत्यु पर विजय पाने वाले भगवान शिव को समर्पित। यहाँ एक प्राचीन पवित्र कूप है जिसके जल को रोगनाशक माना जाता है।", time: "5:00 AM – 11:00 PM", image: "images/thumbs/place-1.webp", map: "Mrityunjay Mahadev Mandir, Daranagar, Varanasi" },
+  { id: 2, name: "Kardameshwar Mahadev Mandir", nameHi: "कर्दमेश्वर महादेव मंदिर", category: "Temple", description: "One of the oldest surviving 12th-century stone temples in Varanasi and the first major halt of the sacred Panchakroshi Yatra.", descHi: "वाराणसी के सबसे प्राचीन 12वीं सदी के पाषाण मंदिरों में से एक और पवित्र पंचक्रोशी यात्रा का पहला प्रमुख पड़ाव।", time: "5:30 AM – 9:30 PM", image: "images/thumbs/place-2.webp", map: "Kardameshwar Mahadev Mandir, Kandwa, Varanasi" },
+  { id: 3, name: "Tilbhandeshwar Mahadev Mandir", nameHi: "तिलभांडेश्वर महादेव मंदिर", category: "Temple", description: "An ancient, serene Shiva temple where local tradition holds that the Shivling grows by the size of one sesame seed every year.", descHi: "एक प्राचीन शांत शिव मंदिर, जहाँ मान्यता है कि शिवलिंग हर साल एक तिल के आकार के बराबर बढ़ता है।", time: "5:00 AM – 10:00 PM", image: "images/thumbs/place-3.webp", map: "Tilbhandeshwar Mahadev Mandir, Bhelupur, Varanasi" },
+  { id: 4, name: "Ratneshwar Mahadev Mandir", nameHi: "रत्नेश्वर महादेव मंदिर", category: "Temple", description: "Famous for leaning at a 9-degree angle right on the riverbank, partially submerged for much of the year.", descHi: "गंगा तट पर 9 डिग्री के कोण पर झुके होने के लिए विश्व प्रसिद्ध, जो वर्ष के अधिकांश समय आंशिक रूप से जलमग्न रहता है।", time: "Viewable all day from Ghat", image: "images/thumbs/place-4.webp", map: "Ratneshwar Mahadev Mandir, Manikarnika Ghat, Varanasi" },
+  { id: 5, name: "Chintamani Ganesh Mandir", nameHi: "चिंतामणि गणेश मंदिर", category: "Temple", description: "One of Kashi's oldest Ganesh shrines, historically associated with poet-saint Goswami Tulsidas.", descHi: "काशी के सबसे प्राचीन गणेश मंदिरों में से एक, जो ऐतिहासिक रूप से गोस्वामी तुलसीदास से जुड़ा है।", time: "5:30 AM – 10:00 PM", image: "images/thumbs/place-5.webp", map: "Chintamani Ganesh Mandir, Sonarpura, Varanasi" },
+  { id: 6, name: "Nepali Temple (Kathwala Mandir)", nameHi: "नेपाली मंदिर (काठवाला मंदिर)", category: "Temple", description: "A 19th-century Kathmandu pagoda-style Shiva temple built from carved Himalayan wood and terracotta overlooking the Ganga.", descHi: "19वीं सदी में हिमालयी लकड़ी और टेराकोटा से बना काठमांडू पैगोडा शैली का भव्य शिव मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-6.webp", map: "Nepali Temple, Lalita Ghat, Varanasi" },
+  { id: 7, name: "Swarved Mahamandir Dham", nameHi: "स्वर्वेद महामंदिर धाम", category: "Temple", description: "The world's largest meditation center—a 7-storey Makrana marble marvel crowned with a 125-petal lotus dome.", descHi: "विश्व का सबसे बड़ा ध्यान केंद्र—मकराना संगमरमर से बना 7 मंजिला अद्भुत मंदिर जिसमें 125 पंखुड़ियों वाला कमल गुंबद है।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-7.webp", map: "Swarved Mahamandir Dham, Umaraha, Varanasi" },
+  { id: 8, name: "Adi Keshav Mandir (Varuna-Ganga Sangam)", nameHi: "आदि केशव मंदिर (वरुणा-गंगा संगम)", category: "Temple", description: "Considered the oldest Vishnu shrine in Kashi, located peacefully right where the Varuna river meets the Ganges.", descHi: "काशी का सबसे प्राचीन विष्णु मंदिर, जो वरुणा और गंगा नदी के शांत संगम पर स्थित है।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-8.webp", map: "Adi Keshav Mandir, Rajghat, Varanasi" },
+  { id: 9, name: "Shooltankeshwar Mahadev Mandir", nameHi: "शूलटंकेश्वर महादेव मंदिर", category: "Temple", description: "A serene, historic Shiva temple right on a quiet rural bend of the Ganges where Lord Shiva rested before entering Kashi.", descHi: "गंगा के शांत तट पर स्थित ऐतिहासिक शिव मंदिर, जहाँ काशी प्रवेश से पूर्व भगवान शिव ने विश्राम किया था।", time: "5:30 AM – 8:30 PM", image: "images/thumbs/place-9.webp", map: "Shooltankeshwar Mahadev Mandir, Madhopur, Varanasi" },
+  { id: 10, name: "Dashashwamedh Ghat", nameHi: "दशाश्वमेध घाट", category: "Ghat", description: "The main and oldest ghat of Kashi, famous worldwide for its grand evening Ganga Aarti performed by priests.", descHi: "काशी का सबसे प्रमुख और प्राचीन घाट, जो अपनी भव्य संध्या गंगा आरती के लिए विश्वभर में प्रसिद्ध है।", time: "Evening Aarti: 6:00 PM / 7:00 PM", image: "images/thumbs/place-10.webp", map: "Dashashwamedh Ghat, Varanasi" },
+  { id: 11, name: "Assi Ghat (Subah-e-Banaras)", nameHi: "अस्सी घाट (सुबह-ए-बनारस)", category: "Ghat", description: "Where the Assi river meets the Ganga. Famous for 'Subah-e-Banaras'—a soulful sunrise ritual with Vedic chants, music, and yoga.", descHi: "जहाँ अस्सी नदी गंगा से मिलती है। वैदिक मंत्रोच्चार, शास्त्रीय संगीत और योग के साथ 'सुबह-ए-बनारस' के लिए प्रसिद्ध।", time: "Morning: 5:00 AM • Evening: 6:30 PM", image: "images/thumbs/place-11.webp", map: "Assi Ghat, Varanasi" },
+  { id: 12, name: "Namo Ghat (Khidkiya Ghat)", nameHi: "नमो घाट (खिड़किया घाट)", category: "Ghat", description: "Varanasi's modern riverfront marvel famous for its giant 'Namaste' sculptures, wide promenade, and food court.", descHi: "वाराणसी का आधुनिक घाट जो अपनी विशाल 'नमस्ते' प्रतिमाओं, चौड़े पाथवे और ओपन एयर फूड कोर्ट के लिए प्रसिद्ध है।", time: "5:30 AM – 9:30 PM", image: "images/thumbs/place-12.webp", map: "Namo Ghat, Varanasi" },
+  { id: 13, name: "Rajghat", nameHi: "राजघाट", category: "Ghat", description: "The historic northern gateway of Kashi, offering wide peaceful steps and panoramic views of Malviya Bridge.", descHi: "काशी का ऐतिहासिक उत्तरी प्रवेश द्वार, जहाँ से प्रतिष्ठित मालवीय ब्रिज और गंगा का सुंदर दृश्य दिखता है।", time: "Morning or Sunset", image: "images/thumbs/place-13.webp", map: "Rajghat, Varanasi" },
+  { id: 14, name: "Tulsi Ghat", nameHi: "तुलसी घाट", category: "Ghat", description: "Named after poet-saint Tulsidas who lived and wrote parts of the Ramcharitmanas here.", descHi: "संत कवि गोस्वामी तुलसीदास के नाम पर स्थित शांत घाट, जहाँ उन्होंने रामचरितमानस के अंश लिखे थे।", time: "Sunrise: 5:30 AM – 7:30 AM", image: "images/thumbs/place-14.webp", map: "Tulsi Ghat, Varanasi" },
+  { id: 15, name: "Scindia Ghat", nameHi: "सिंधिया घाट", category: "Ghat", description: "Known for its dramatic half-submerged Shiva temple and towering stone architecture along a quiet stretch of the river.", descHi: "गंगा में आंशिक रूप से डूबे शिव मंदिर और भव्य पाषाण वास्तुकला के लिए जाना जाने वाला शांत घाट।", time: "Morning or Sunset", image: "images/thumbs/place-15.webp", map: "Scindia Ghat, Varanasi" },
+  { id: 16, name: "Jain Ghat & Nishadraj Ghat", nameHi: "जैन घाट और निषादराज घाट", category: "Ghat", description: "Birthplace of the 7th Jain Tirthankara Suparshvanatha, featuring striking temple spires rising above quiet steps.", descHi: "7वें जैन तीर्थंकर सुपार्श्वनाथ की जन्मस्थली, जहाँ शांत सीढ़ियों के ऊपर सफेद-लाल मंदिर के शिखर सुशोभित हैं।", time: "Early Morning / Afternoon", image: "images/thumbs/place-16.webp", map: "Jain Ghat, Varanasi" },
+  { id: 17, name: "The Reti (Eastern Sandbanks)", nameHi: "रेती (गंगा का पूर्वी तट)", category: "Ghat", description: "The vast silver sandbank across the river offering an uninterrupted panoramic view of Kashi's ancient skyline.", descHi: "गंगा के उस पार फैला विशाल रेतीला तट, जहाँ से काशी के प्राचीन घाटों और सूर्योदय का अद्भुत दृश्य दिखता है।", time: "Sunrise: 5:30 AM – 7:30 AM", image: "images/thumbs/place-17.webp", map: "Ganga Sandbanks, Opposite Assi Ghat, Varanasi" },
+  { id: 18, name: "Sarnath (Dhamek Stupa)", nameHi: "सारनाथ (धमेख स्तूप)", category: "Heritage", description: "The sacred deer park where Gautama Buddha delivered his first sermon. Features Dhamek Stupa, Ashokan Pillar ruins, and museum.", descHi: "पवित्र स्थान जहाँ भगवान बुद्ध ने अपना पहला उपदेश दिया था। यहाँ धमेख स्तूप, अशोक स्तंभ और संग्रहालय स्थित हैं।", time: "8:00 AM – 5:30 PM", image: "images/thumbs/place-18.webp", map: "Sarnath, Varanasi" },
+  { id: 19, name: "Lolark Kund (Ancient Stepwell)", nameHi: "लोलार्क कुंड (प्राचीन बावड़ी)", category: "Heritage", description: "A deep, monumental stone stepwell mentioned in the Mahabharata, hidden inside quiet residential lanes.", descHi: "महाभारत में वर्णित एक गहरा और विशाल प्राचीन पाषाण कुंड, जो शांत गलियों के बीच स्थित है।", time: "6:30 AM – 9:00 AM", image: "images/thumbs/place-19.webp", map: "Lolark Kund, Bhadaini, Varanasi" },
+  { id: 20, name: "Rajghat Plateau & Malviya Bridge", nameHi: "राजघाट टीला और मालवीय ब्रिज", category: "Heritage", description: "Home to the 2,500-year-old archaeological site of ancient Kashi and the historic 1887 double-decker bridge.", descHi: "2,500 वर्ष पुरानी प्राचीन काशी का पुरातात्विक स्थल और 1887 में बना ऐतिहासिक डबल-डेकर मालवीय ब्रिज।", time: "Morning or Afternoon", image: "images/thumbs/place-20.webp", map: "Rajghat Plateau, Varanasi" },
+  { id: 21, name: "Madanpura & Lallapura Silk Lanes", nameHi: "मदनपुरा और लल्लापुरा की सिल्क गलियाँ", category: "Heritage", description: "Historic weaving quarters where master karigars craft authentic Banarasi zari brocade on traditional wooden looms.", descHi: "ऐतिहासिक बुनकर मोहल्ले जहाँ पारंपरिक हथकरघों पर असली बनारसी ज़री और सिल्क की साड़ियाँ बुनी जाती हैं।", time: "10:30 AM – 1:30 PM", image: "images/thumbs/place-21.webp", map: "Madanpura, Varanasi" },
+  { id: 22, name: "Man Mandir Rooftop Observatory", nameHi: "मान मंदिर वेधशाला", category: "Heritage", description: "A 17th-century palace rooftop housing giant masonry astronomical sundials built by Maharaja Jai Singh II.", descHi: "17वीं सदी के महल की छत पर महाराजा जय सिंह द्वितीय द्वारा निर्मित विशाल खगोलीय वेधशाला।", time: "8:30 AM – 5:00 PM", image: "images/thumbs/place-22.webp", map: "Man Mandir Observatory, Varanasi" },
+  { id: 23, name: "Kabir Math (Kabir Chaura)", nameHi: "कबीर मठ (कबीर चौरा)", category: "Heritage", description: "The peaceful monastery and former residence of 15th-century mystic poet Kabir, surrounded by heritage music lanes.", descHi: "15वीं सदी के महान संत कवि कबीर का शांत मठ और निवास स्थान, जो शास्त्रीय संगीत की गलियों से घिरा है।", time: "9:00 AM – 12:00 PM", image: "images/thumbs/place-23.webp", map: "Kabir Math, Kabir Chaura, Varanasi" },
+  { id: 24, name: "Bharat Kala Bhavan Museum (BHU)", nameHi: "भारत कला भवन संग्रहालय (बीएचयू)", category: "Heritage", description: "An extraordinary university museum housing rare paintings, ancient Kashi sculptures, royal textiles, and manuscripts.", descHi: "बीएचयू परिसर में स्थित अद्भुत संग्रहालय जहाँ दुर्लभ चित्र, प्राचीन मूर्तियाँ, शाही वस्त्र और पांडुलिपियाँ संरक्षित हैं।", time: "10:30 AM – 4:30 PM", image: "images/thumbs/place-24.webp", map: "Bharat Kala Bhavan, BHU, Varanasi" },
+  { id: 25, name: "Chunar Fort & Durga Khoh", nameHi: "चुनार किला और दुर्गा खोह", category: "Heritage", description: "A dramatic sandstone hilltop fort perched above a sharp bend of the Ganges, paired with an ancient rock-cut Durga shrine.", descHi: "गंगा के मोड़ पर ऊँची पहाड़ी पर स्थित ऐतिहासिक चुनार किला और पास ही प्राचीन दुर्गा खोह मंदिर।", time: "8:00 AM – 5:30 PM", image: "images/thumbs/place-25.webp", map: "Chunar Fort, Mirzapur" },
+  { id: 26, name: "Ram Bhandar (Kachori Sabzi & Jalebi)", nameHi: "राम भंडार (कचौड़ी सब्ज़ी और जलेबी)", category: "Food", description: "One of Varanasi's oldest breakfast shops, famous for crisp khasta kachoris with spicy aloo sabzi and hot desi ghee jalebis.", descHi: "वाराणसी की सबसे पुरानी मशहूर दुकान—खस्ता कचौड़ी, मसालेदार आलू सब्ज़ी और गरमा-गरम देसी घी की जलेबी के लिए प्रसिद्ध।", time: "7:00 AM – 11:30 AM", image: "images/thumbs/place-26.webp", map: "Ram Bhandar, Thatheri Bazar, Varanasi" },
+  { id: 27, name: "Kashi Chat Bhandar (Tamatar Chaat)", nameHi: "काशी चाट भंडार (टमाटर चाट)", category: "Food", description: "Iconic for Varanasi's signature Tamatar Chaat—tangy mashed tomatoes tempered with spices served hot in a clay kulhad.", descHi: "बनारस की पहचान टमाटर चाट के लिए प्रसिद्ध—मिट्टी के कुल्हड़ में गरमा-गरम चटपटी और स्वादिष्ट चाट।", time: "4:00 PM – 10:00 PM", image: "images/thumbs/place-27.webp", map: "Kashi Chat Bhandar, Godowlia, Varanasi" },
+  { id: 28, name: "Blue Lassi Shop", nameHi: "ब्लू लस्सी शॉप", category: "Food", description: "A 90-year-old family-run shop serving thick hand-churned kulhad lassi topped with rabri and dry fruits.", descHi: "90 साल पुरानी पारंपरिक दुकान जो रबड़ी और सूखे मेवों से सजी गाढ़ी कुल्हड़ लस्सी के लिए मशहूर है।", time: "8:00 AM – 9:30 PM", image: "images/thumbs/place-28.webp", map: "Blue Lassi Shop, Kachori Gali, Varanasi" },
+  { id: 29, name: "Pehelwan Lassi & Chachi Ki Kachori", nameHi: "पहलवान लस्सी और चाची की कचौड़ी", category: "Food", description: "Two iconic stops right across from each other at Lanka—famous for thick malai lassi and crispy morning kachori-sabzi.", descHi: "लंका (बीएचयू गेट के बाहर) पर आमने-सामने स्थित दो मशहूर ठिकाने—गाढ़ी मलाई लस्सी और कुरकुरी कचौड़ी के लिए प्रसिद्ध।", time: "7:30 AM – 10:00 PM", image: "images/thumbs/place-29.webp", map: "Pehelwan Lassi, Lanka, Varanasi" },
+  { id: 30, name: "Seasonal Malaiyo & Launglata", nameHi: "मौसमी मलइयो और लौंगलता (चौक)", category: "Food", description: "Airy, saffron-and-cardamom milk froth prepared under winter morning dew, garnished with pistachios.", descHi: "सर्दियों की ओस में तैयार होने वाली केसर-इलायची युक्त हल्की, मखमली मलइयो और स्वादिष्ट लौंगलता।", time: "6:30 AM – 9:30 AM (Nov – Feb)", image: "images/thumbs/place-30.webp", map: "Thatheri Bazar, Chowk, Varanasi" },
+  { id: 31, name: "Baati Chokha & Banarasi Paan", nameHi: "बाटी चोखा और बनारसी मीठा पान", category: "Food", description: "Rustic Purvanchali flavors—roasted wheat baati dipped in desi ghee with smoky chokha, followed by authentic Banarasi paan.", descHi: "देसी घी में डूबी बाटी, भुने बैंगन-आलू का चोखा और उसके बाद असली बनारसी मीठे पान का स्वाद।", time: "12:00 PM – 10:30 PM", image: "images/thumbs/place-31.webp", map: "Baati Chokha, Teliyabagh, Varanasi" },
+  { id: 32, name: "Shri Kashi Vishwanath Temple", nameHi: "श्री काशी विश्वनाथ मंदिर", category: "Temple", description: "One of the twelve sacred Jyotirlingas of Lord Shiva, standing at the spiritual heart of Varanasi beside the grand Corridor.", descHi: "भगवान शिव के बारह ज्योतिर्लिंगों में से एक, काशी की आध्यात्मिक आत्मा और भव्य काशी विश्वनाथ कॉरिडोर का केंद्र।", time: "3:00 AM – 11:00 PM", image: "images/thumbs/place-32.webp", map: "Shri Kashi Vishwanath Temple, Varanasi" },
+  { id: 33, name: "Shri Kaal Bhairav Temple", nameHi: "श्री काल भैरव मंदिर", category: "Temple", description: "Revered as the 'Kotwal of Kashi' (guardian deity of the city). Devotees traditionally seek his blessings upon arriving.", descHi: "'काशी के कोतवाल' के रूप में पूजे जाने वाले नगर रक्षक देवता, जिनके दर्शन के बिना काशी यात्रा अधूरी मानी जाती है।", time: "5:00 AM – 1:30 PM & 4:30 PM – 9:30 PM", image: "images/thumbs/place-33.webp", map: "Shri Kaal Bhairav Temple, Varanasi" },
+  { id: 34, name: "Shri Sankat Mochan Hanuman Temple", nameHi: "श्री संकट मोचन हनुमान मंदिर", category: "Temple", description: "Founded by poet-saint Goswami Tulsidas along the Assi stream, dedicated to Lord Hanuman as the reliever of troubles.", descHi: "गोस्वामी तुलसीदास द्वारा स्थापित प्रसिद्ध हनुमान मंदिर, जो भक्तों के सभी संकट हरने के लिए जाना जाता है।", time: "5:00 AM – 10:00 PM", image: "images/thumbs/place-34.webp", map: "Sankat Mochan Temple, Varanasi" },
+  { id: 35, name: "Shri Durga Temple (Durga Kund)", nameHi: "श्री दुर्गा मंदिर (दुर्गा कुंड)", category: "Temple", description: "An iconic 18th-century red-ochre Nagara-style temple built by Rani Bhavani beside a historic stone water tank.", descHi: "18वीं सदी में रानी भवानी द्वारा निर्मित लाल रंग का भव्य नागर शैली का मंदिर, जो ऐतिहासिक दुर्गा कुंड के किनारे स्थित है।", time: "5:00 AM – 11:00 PM", image: "images/thumbs/place-35.webp", map: "Durga Kund Mandir, Varanasi" },
+  { id: 36, name: "Vishwanath Temple, BHU (New VT)", nameHi: "विश्वनाथ मंदिर, बीएचयू (नया वीटी)", category: "Temple", description: "A towering white marble Shiva temple inside the BHU campus, featuring one of India's tallest temple shikhars.", descHi: "बीएचयू परिसर के भीतर सफेद संगमरमर से बना भव्य शिव मंदिर, जिसका शिखर भारत के सबसे ऊँचे शिखरों में से एक है।", time: "4:00 AM – 7:00 PM", image: "images/thumbs/place-36.webp", map: "Shri Vishwanath Mandir, BHU, Varanasi" },
+  { id: 37, name: "Gurudham Temple", nameHi: "गुरुधाम मंदिर", category: "Temple", description: "An extraordinary 19th-century octagonal stone temple built in 1814 by Maharaja Jai Narayan Ghoshal.", descHi: "1814 में महाराजा जय नारायण घोषाल द्वारा निर्मित अद्वितीय अष्टकोणीय पाषाण मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-37.webp", map: "Gurudham Temple, Varanasi" },
+  { id: 38, name: "Vishalakshi Devi Temple", nameHi: "विशालाक्षी देवी मंदिर", category: "Temple", description: "One of the revered 51 Shakti Peethas, located near Meer Ghat and built in striking South Indian architectural style.", descHi: "51 शक्तिपीठों में से एक, मीर घाट के पास दक्षिण भारतीय वास्तुकला शैली में निर्मित पवित्र देवी मंदिर।", time: "4:30 AM – 11:00 AM & 5:00 PM – 10:00 PM", image: "images/thumbs/place-38.webp", map: "Vishalakshi Mata Temple, Varanasi" },
+  { id: 39, name: "Baba Kinaram Ashram (Krim Kund)", nameHi: "बाबा कीनाराम आश्रम (क्रीं कुंड)", category: "Temple", description: "The historic spiritual headquarters of the Aghor tradition in Ravindrapuri, featuring the sacred Krim Kund.", descHi: "रवींद्रपुरी में स्थित अघोर परंपरा का प्रमुख आध्यात्मिक केंद्र और पवित्र क्रीं कुंड।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-39.webp", map: "Baba Kinaram Sthal, Varanasi" },
+  { id: 40, name: "Tulsi Manas Temple", nameHi: "तुलसी मानस मंदिर", category: "Temple", description: "A white marble temple dedicated to Lord Rama with verses from the Ramcharitmanas engraved across its interior walls.", descHi: "भगवान राम को समर्पित सफेद संगमरमर का मंदिर जिसकी दीवारों पर संपूर्ण रामचरितमानस की चौपाइयाँ उत्कीर्ण हैं।", time: "5:30 AM – 12:00 PM & 3:30 PM – 9:00 PM", image: "images/thumbs/place-40.webp", map: "Tulsi Manas Mandir, Varanasi" },
+  { id: 41, name: "Shri Guru Ravidas Janm Sthan Mandir", nameHi: "श्री गुरु रविदास जन्म स्थान मंदिर", category: "Temple", description: "A grand, peaceful temple complex in Seer Goverdhanpur marking the birthplace of 15th-century Bhakti saint Guru Ravidas.", descHi: "सीर गोवर्धनपुर में स्थित 15वीं सदी के महान भक्ति संत गुरु रविदास की जन्मस्थली का भव्य और शांत मंदिर।", time: "6:00 AM – 9:00 PM", image: "images/thumbs/place-41.webp", map: "Guru Ravidas Mandir, Seer Goverdhanpur, Varanasi" },
+  { id: 42, name: "Batuk Bhairav Temple", nameHi: "बटुक भैरव मंदिर", category: "Temple", description: "A revered ancient shrine in Kamachha dedicated to the youthful form of Lord Bhairav.", descHi: "कमाच्छा में स्थित भगवान भैरव के बाल रूप को समर्पित अत्यंत प्राचीन और सिद्ध मंदिर।", time: "5:00 AM – 1:30 PM & 4:30 PM – 9:30 PM", image: "images/thumbs/place-42.webp", map: "Batuk Bhairav Mandir, Kamachha, Varanasi" },
+  { id: 43, name: "Laat Bhairav Temple", nameHi: "लाट भैरव मंदिर", category: "Temple", description: "An ancient Bhairav shrine near Kashi Station centered around a historic stone pillar (Laat).", descHi: "काशी स्टेशन के पास ऐतिहासिक पाषाण स्तंभ (लाट) के चारों ओर स्थित प्राचीन भैरव मंदिर।", time: "6:00 AM – 8:30 PM", image: "images/thumbs/place-43.webp", map: "Laat Bhairav Mandir, Varanasi" },
+  { id: 44, name: "Annapurna Bhavani Temple", nameHi: "अन्नपूर्णा भवानी मंदिर", category: "Temple", description: "Located right beside Kashi Vishwanath, dedicated to Goddess Annapurna—the divine provider of food and nourishment.", descHi: "काशी विश्वनाथ के ठीक पास स्थित अन्न और समृद्धि की अधिष्ठात्री माता अन्नपूर्णा का पावन मंदिर।", time: "4:00 AM – 11:30 AM & 7:00 PM – 11:00 PM", image: "images/thumbs/place-44.webp", map: "Annapurna Mandir, Vishwanath Gali, Varanasi" },
+  { id: 45, name: "Bharat Mata Temple", nameHi: "भारत माता मंदिर", category: "Heritage", description: "Inaugurated by Mahatma Gandhi in 1936, this unique temple houses a detailed relief map of undivided India carved in marble.", descHi: "1936 में महात्मा गांधी द्वारा उद्घाटित अनोखा मंदिर, जहाँ संगमरमर से बना अखंड भारत का उभरा हुआ मानचित्र स्थित है।", time: "9:30 AM – 8:00 PM", image: "images/thumbs/place-45.webp", map: "Bharat Mata Mandir, Varanasi" },
+  { id: 46, name: "Sumera Devi Temple", nameHi: "सुमेरा देवी मंदिर", category: "Temple", description: "An ancient, serene Shakti temple on the Ramnagar side surrounded by rural calm and traditional stonework.", descHi: "रामनगर क्षेत्र में शांत ग्रामीण वातावरण के बीच स्थित प्राचीन और कलात्मक पाषाण शक्ति मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-46.webp", map: "Sumeru Devi Temple, Ramnagar, Varanasi" },
+  { id: 47, name: "Trilochan Mahadev Temple", nameHi: "त्रिलोचन महादेव मंदिर", category: "Temple", description: "One of Kashi's oldest Shiva shrines above Trilochan Ghat, worshipped as the three-eyed form of Lord Shiva.", descHi: "त्रिलोचन घाट के ऊपर स्थित काशी के सबसे प्राचीन शिव मंदिरों में से एक, जहाँ त्रिनेत्र शिव की पूजा होती है।", time: "5:30 AM – 9:30 PM", image: "images/thumbs/place-47.webp", map: "Trilochan Mahadev Temple, Varanasi" },
+  { id: 48, name: "Sankatha Devi Temple", nameHi: "संकठा देवी मंदिर", category: "Temple", description: "A historic riverside temple above Sankatha Ghat dedicated to Goddess Sankatha, remover of obstacles.", descHi: "संकठा घाट के ऊपर स्थित ऐतिहासिक मंदिर, जहाँ कष्ट और बाधाओं को दूर करने वाली माता संकठा विराजमान हैं।", time: "5:00 AM – 10:00 PM", image: "images/thumbs/place-48.webp", map: "Sankatha Mata Mandir, Varanasi" },
+  { id: 49, name: "Panchakroshi Temple", nameHi: "पंचक्रोशी मंदिर", category: "Temple", description: "Located near Chowk, featuring reliefs of all key temples along the sacred Panchakroshi Yatra.", descHi: "चौक के पास स्थित अनोखा मंदिर जिसमें पवित्र पंचक्रोशी यात्रा के सभी प्रमुख मंदिरों की प्रतिकृतियाँ हैं।", time: "6:00 AM – 9:00 PM", image: "images/thumbs/place-49.webp", map: "Panchakroshi Temple, Chowk, Varanasi" },
+  { id: 50, name: "Kirittivasheshvara Temple", nameHi: "कृत्तिवासेश्वर महादेव मंदिर", category: "Temple", description: "A revered ancient Shiva shrine in Daranagar mentioned in the Kashi Khanda.", descHi: "दारानगर में स्थित काशी खंड में वर्णित एक अत्यंत पूजनीय प्राचीन शिव मंदिर।", time: "6:00 AM – 9:00 PM", image: "images/thumbs/place-50.webp", map: "Krittivaseshwar Mahadev Mandir, Daranagar, Varanasi" },
+  { id: 51, name: "Gauri Kedareshwar Temple", nameHi: "गौरी केदारेश्वर मंदिर", category: "Temple", description: "One of Kashi's most sacred Shiva temples sitting right above Kedar Ghat with red-and-white stripes.", descHi: "केदार घाट के ऊपर लाल-सफेद धारियों वाला अत्यंत पावन और प्राचीन शिव मंदिर।", time: "4:00 AM – 11:00 PM", image: "images/thumbs/place-51.webp", map: "Kedareshwar Mahadev Mandir, Kedar Ghat, Varanasi" },
+  { id: 52, name: "Vyasa Kashi Temple", nameHi: "व्यास काशी मंदिर", category: "Temple", description: "Located inside Ramnagar Fort, associated with Sage Ved Vyasa establishing his own Kashi on the eastern bank.", descHi: "रामनगर किले के भीतर स्थित मंदिर, जो महर्षि वेद व्यास द्वारा पूर्वी तट पर काशी स्थापना की कथा से जुड़ा है।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-52.webp", map: "Vyas Kashi Temple, Ramnagar Fort, Varanasi" },
+  { id: 53, name: "Markandey Mahadev Temple", nameHi: "मार्कंडेय महादेव मंदिर", category: "Temple", description: "An ancient Shiva temple at Kaithi where the Gomti meets the Ganga, linked to Sage Markandeya.", descHi: "कैथी में गोमती और गंगा के संगम पर स्थित प्राचीन शिव मंदिर, जो ऋषि मार्कंडेय की कथा से जुड़ा है।", time: "5:00 AM – 9:00 PM", image: "images/thumbs/place-53.webp", map: "Markandey Mahadev Mandir, Kaithi, Varanasi" },
+  { id: 54, name: "Bindu Madhav Temple", nameHi: "बिंदु माधव मंदिर", category: "Temple", description: "One of the five most sacred Vishnu shrines in Kashi, perched quietly above Panchaganga Ghat.", descHi: "पंचगंगा घाट के ऊपर स्थित काशी के पाँच सबसे पवित्र विष्णु मंदिरों में से एक।", time: "6:00 AM – 8:30 PM", image: "images/thumbs/place-54.webp", map: "Bindu Madhav Temple, Panchaganga Ghat, Varanasi" },
+  { id: 55, name: "Beni Madhav Temple", nameHi: "बेनी माधव मंदिर", category: "Temple", description: "Part of the sacred Panchaganga Vishnu heritage above Venimadhav Ghat, offering tranquil glimpses of old Banaras.", descHi: "वेणीमाधव घाट के ऊपर स्थित शांत प्राचीन विष्णु मंदिर, जहाँ से पुराने बनारस की झलक मिलती है।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-55.webp", map: "Veni Madhav Temple, Panchaganga Ghat, Varanasi" },
+  { id: 56, name: "Dehli Vinayak Temple", nameHi: "देहली विनायक मंदिर", category: "Temple", description: "A key guardian Ganesh temple along the Panchakroshi pilgrimage route on the western outskirts.", descHi: "वाराणसी के पश्चिमी छोर पर पंचक्रोशी यात्रा मार्ग का प्रमुख रक्षक गणेश मंदिर।", time: "6:00 AM – 8:30 PM", image: "images/thumbs/place-56.webp", map: "Dehli Vinayak Temple, Varanasi" },
+  { id: 57, name: "Dhundiraj Ganesh Temple", nameHi: "ढुंढिराज गणेश मंदिर", category: "Temple", description: "An ancient Ganesh shrine tucked near Kashi Vishwanath, traditionally visited before entering the main temple.", descHi: "काशी विश्वनाथ के पास स्थित प्राचीन गणेश मंदिर, जहाँ मुख्य मंदिर में प्रवेश से पहले दर्शन की परंपरा है।", time: "5:00 AM – 10:00 PM", image: "images/thumbs/place-57.webp", map: "Dhundiraj Ganesh Mandir, Varanasi" },
+  { id: 58, name: "Shitala Mata Mandir", nameHi: "शीतला माता मंदिर", category: "Temple", description: "A historic riverside temple beside Dashashwamedh Ghat dedicated to Goddess Shitala.", descHi: "दशाश्वमेध घाट के बगल में स्थित ऐतिहासिक माता शीतला मंदिर, जहाँ स्थानीय लोग और नवविवाहित जोड़े आते हैं।", time: "5:00 AM – 10:00 PM", image: "images/thumbs/place-58.webp", map: "Sheetla Mata Mandir, Dashashwamedh Ghat, Varanasi" },
+  { id: 59, name: "Lakshmi Kund", nameHi: "लक्ष्मी कुंड", category: "Heritage", description: "An ancient sacred water tank and Mahalakshmi temple complex in Luxa, famous for the 16-day Sorahiya Mela.", descHi: "लक्सा में स्थित प्राचीन पवित्र कुंड और महालक्ष्मी मंदिर, जो 16 दिवसीय सोरहिया मेले के लिए प्रसिद्ध है।", time: "6:00 AM – 9:00 PM", image: "images/thumbs/place-59.webp", map: "Lakshmi Kund, Luxa, Varanasi" },
+  { id: 60, name: "Chaukhandi Stupa", nameHi: "चौखंडी स्तूप", category: "Heritage", description: "A terraced Gupta-period Buddhist stupa topped with a Mughal octagonal tower in Sarnath.", descHi: "सारनाथ में गुप्तकालीन बौद्ध स्तूप, जिसके शीर्ष पर मुगलकालीन अष्टकोणीय मीनार बनी है।", time: "6:00 AM – 6:00 PM", image: "images/thumbs/place-60.webp", map: "Chaukhandi Stupa, Sarnath, Varanasi" },
+  { id: 61, name: "Sarnath Jain Temple", nameHi: "सारनाथ जैन मंदिर", category: "Temple", description: "A serene Digambara Jain temple beside Dhamek Stupa marking the birthplace of 11th Tirthankara Shreyansanatha.", descHi: "धमेख स्तूप के पास स्थित शांत दिगंबर जैन मंदिर, जो 11वें जैन तीर्थंकर श्रेयांसनाथ की जन्मस्थली है।", time: "6:00 AM – 7:00 PM", image: "images/thumbs/place-61.webp", map: "Digambar Jain Temple, Sarnath, Varanasi" },
+  { id: 62, name: "Chandrawati Jain Temple", nameHi: "चंद्रावती जैन मंदिर", category: "Temple", description: "A tranquil riverside Jain pilgrimage site marking the birthplace of the 8th Tirthankara, Chandraprabha.", descHi: "गंगा तट के पास स्थित शांत जैन तीर्थस्थल, जो 8वें जैन तीर्थंकर चंद्रप्रभ की जन्मस्थली है।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-62.webp", map: "Chandrawati Jain Temple, Varanasi" },
+  { id: 63, name: "Bhadaini Jain Temple", nameHi: "भदैनी जैन मंदिर", category: "Temple", description: "Located near Jain Ghat in Bhadaini, honoring the birthplace of the 7th Jain Tirthankara Suparshvanatha.", descHi: "भदैनी में जैन घाट के पास स्थित 7वें जैन तीर्थंकर सुपार्श्वनाथ की जन्मस्थली का सुंदर मंदिर।", time: "6:00 AM – 8:00 PM", image: "images/thumbs/place-63.webp", map: "Bhadaini Jain Temple, Varanasi" },
+  { id: 64, name: "Alamgir Mosque", nameHi: "आलमगीर मस्जिद (बेनी माधव का धरहरा)", category: "Heritage", description: "A 17th-century landmark overlooking Panchaganga Ghat, blending Indo-Islamic domes with Banarasi riverfront masonry.", descHi: "पंचगंगा घाट के ऊपर स्थित 17वीं सदी की ऐतिहासिक इमारत, जहाँ इंडो-इस्लामिक और बनारसी वास्तुकला का मेल दिखता है।", time: "6:00 AM – 7:00 PM", image: "images/thumbs/place-64.webp", map: "Alamgir Mosque, Panchaganga Ghat, Varanasi" },
+  { id: 65, name: "St. Mary's Cathedral (Catholic Church)", nameHi: "सेंट मैरी कैथेड्रल (कैथोलिक चर्च)", category: "Heritage", description: "A peaceful, architecturally distinctive cathedral in Varanasi Cantonment blending Indian motifs with Christian heritage.", descHi: "वाराणसी कैंट में स्थित शांत और भव्य गिरजाघर, जिसमें भारतीय स्थापत्य कला की अनूठी झलक मिलती है।", time: "7:00 AM – 7:00 PM", image: "images/thumbs/place-65.webp", map: "St. Mary's Cathedral, Varanasi" },
+  { id: 66, name: "Sri Guru Nanak Dev Ji Gurudwara", nameHi: "श्री गुरु नानक देव जी गुरुद्वारा (गुरुबाग)", category: "Heritage", description: "Historic Gurudwara Gurubagh in Kamachha commemorating Guru Nanak Dev Ji's visit to Kashi.", descHi: "कमाच्छा में स्थित ऐतिहासिक गुरुबाग गुरुद्वारा, जो गुरु नानक देव जी की काशी यात्रा की स्मृति में बना है।", time: "5:00 AM – 9:00 PM", image: "images/thumbs/place-66.webp", map: "Gurudwara Shri Guru Bagh, Kamachha, Varanasi" },
+  { id: 67, name: "Manikarnika Ghat", nameHi: "मणिकर्णिका घाट", category: "Ghat", description: "The primary Mahashamshana (sacred cremation ghat) of Kashi, believed to grant moksha and standing as a timeless symbol of life and liberation.", descHi: "काशी का सबसे प्रमुख महाश्मशान, जिसे मोक्षदायिनी माना जाता है। यह जीवन और मोक्ष के शाश्वत सत्य का प्रतीक है।", time: "Open 24 Hours", image: "images/thumbs/place-67.webp", map: "Manikarnika Ghat, Varanasi" },
+  { id: 68, name: "BHU VT Cold Coffee", nameHi: "बीएचयू वीटी की कोल्ड कॉफी", category: "Food", description: "Iconic thick, frothy cold coffee served right outside Vishwanath Temple (VT) inside the BHU campus—a must-try student and local favourite.", descHi: "बीएचयू परिसर में विश्वनाथ मंदिर (वीटी) के बाहर मिलने वाली मशहूर गाढ़ी और झागदार कोल्ड कॉफी, जो छात्रों और बनारसियों की पहली पसंद है।", time: "9:00 AM – 8:30 PM", image: "images/thumbs/place-68.webp", map: "Vishwanath Temple (VT) Cold Coffee, BHU, Varanasi" }
 ];
 
 const famousOrder = [32, 33, 10, 11, 34, 44, 35, 36, 40, 18, 12, 67, 7, 38, 51, 45, 4, 6, 41, 26, 27];
@@ -358,7 +369,48 @@ const translations = {
     listenShort: "Listen ♫",
     stopShort: "■ Stop",
     bestTimeLabel: "Best Time",
-    askOnWa: "Ask on WhatsApp ↗"
+    askOnWa: "Ask on WhatsApp ↗",
+    shareShort: "Share",
+    shareMsg: "Check out {name} in Varanasi.\nTimings: {time}\nMap: {map}\n— Unseen Kashi",
+    routeLimitNote: "Your trail has more than 10 stops. Google Maps opens the first 10 stops.",
+    todayEyebrow: "TODAY IN KASHI · VARANASI",
+    todayWeather: "Weather now",
+    todaySunrise: "Sunrise",
+    todaySunset: "Sunset",
+    todayAarti: "Evening Ganga Aarti",
+    todayAartiWinter: "~6:00 PM (Oct–Feb)",
+    todayAartiSummer: "~6:45 PM (Mar–Sep)",
+    todayLink: "Full forecast & planner ↗",
+    todayWeatherError: "Open Kashi Live for weather",
+    reviewsEyebrow: "TRAVELER STORIES",
+    reviewsTitle: "Kashi <em>Reviews</em>",
+    reviewsDesc: "Real words from travellers who walked the ghats and lanes with Unseen Kashi.",
+    reviewFormEyebrow: "SHARE YOUR EXPERIENCE",
+    reviewFormTitle: "Write a <em>review</em>",
+    reviewNameLabel: "Your name",
+    reviewNamePlaceholder: "e.g. Ananya from Delhi",
+    reviewRatingLabel: "Your rating",
+    reviewTextLabel: "Your review",
+    reviewTextPlaceholder: "What did you love about Kashi? Any tip for other travellers?",
+    reviewFormNote: "Reviews you submit are saved on this device. Send your review on WhatsApp so we can publish it for all visitors.",
+    reviewFormNotePublic: "Your review will be posted on the website for all visitors to see.",
+    reviewSubmitBtn: "Post Review",
+    reviewWaSendBtn: "Send on WhatsApp for publishing ↗",
+    reviewThanks: "Thank you! Your review is saved on this device.",
+    reviewSending: "Sending your review…",
+    reviewThanksPublished: "Thank you! Your review is posted for all visitors.",
+    reviewSendFailed: "Could not post your review. Please try again, or send it on WhatsApp.",
+    reviewNeedName: "Please add your name.",
+    reviewNeedRating: "Please choose a star rating.",
+    reviewNeedText: "Please write at least 10 characters in your review.",
+    reviewNoReviews: "No reviews yet. Be the first to share your Kashi experience.",
+    reviewNoRating: "No ratings yet",
+    reviewThatsYou: "Saved on this device",
+    reviewAverage: "Average rating",
+    reviewCountOne: "review",
+    reviewCountMany: "reviews",
+    reviewWaHeader: "Namaste Unseen Kashi! Here is my review for the website:",
+    todayLabel: "Today"
   },
   hi: {
     announcement: "बनारस की अनंत गलियों की पावन यात्रा <span>✦</span> हर हर महादेव",
@@ -484,7 +536,48 @@ const translations = {
     listenShort: "सुनें ♫",
     stopShort: "■ रोकें",
     bestTimeLabel: "उत्तम समय",
-    askOnWa: "व्हाट्सऐप पर पूछें ↗"
+    askOnWa: "व्हाट्सऐप पर पूछें ↗",
+    shareShort: "शेयर",
+    shareMsg: "वाराणसी में {name} ज़रूर देखें।\nसमय: {time}\nमैप: {map}\n— Unseen Kashi",
+    routeLimitNote: "आपकी ट्रेल में 10 से ज़्यादा स्थान हैं। गूगल मैप्स पहले 10 स्थान खोलता है।",
+    todayEyebrow: "आज काशी में · वाराणसी",
+    todayWeather: "अभी मौसम",
+    todaySunrise: "सूर्योदय",
+    todaySunset: "सूर्यास्त",
+    todayAarti: "संध्या गंगा आरती",
+    todayAartiWinter: "~शाम 6:00 (अक्टूबर–फरवरी)",
+    todayAartiSummer: "~शाम 6:45 (मार्च–सितंबर)",
+    todayLink: "पूरा मौसम और प्लानर ↗",
+    todayWeatherError: "मौसम के लिए काशी लाइव खोलें",
+    reviewsEyebrow: "यात्रियों के अनुभव",
+    reviewsTitle: "काशी <em>रिव्यू</em>",
+    reviewsDesc: "उन यात्रियों की सच्ची बातें जिन्होंने अनसीन काशी के साथ घाट और गलियाँ देखीं।",
+    reviewFormEyebrow: "अपना अनुभव साझा करें",
+    reviewFormTitle: "<em>रिव्यू</em> लिखें",
+    reviewNameLabel: "आपका नाम",
+    reviewNamePlaceholder: "जैसे: दिल्ली से अनन्या",
+    reviewRatingLabel: "आपकी रेटिंग",
+    reviewTextLabel: "आपका रिव्यू",
+    reviewTextPlaceholder: "काशी में आपको क्या अच्छा लगा? दूसरे यात्रियों के लिए कोई टिप?",
+    reviewFormNote: "आपका रिव्यू इस डिवाइस पर सेव होता है। सभी यात्रियों को दिखाने के लिए इसे व्हाट्सऐप पर भेजें।",
+    reviewFormNotePublic: "आपका रिव्यू वेबसाइट पर सभी यात्रियों को दिखेगा।",
+    reviewSubmitBtn: "रिव्यू भेजें",
+    reviewWaSendBtn: "व्हाट्सऐप पर भेजें ↗",
+    reviewThanks: "धन्यवाद! आपका रिव्यू इस डिवाइस पर सेव हो गया।",
+    reviewSending: "आपका रिव्यू भेजा जा रहा है…",
+    reviewThanksPublished: "धन्यवाद! आपका रिव्यू सभी यात्रियों के लिए पोस्ट हो गया।",
+    reviewSendFailed: "रिव्यू पोस्ट नहीं हो सका। कृपया फिर कोशिश करें या व्हाट्सऐप पर भेजें।",
+    reviewNeedName: "कृपया अपना नाम लिखें।",
+    reviewNeedRating: "कृपया स्टार रेटिंग चुनें।",
+    reviewNeedText: "कृपया कम से कम 10 अक्षर का रिव्यू लिखें।",
+    reviewNoReviews: "अभी कोई रिव्यू नहीं है। काशी का पहला अनुभव आप साझा करें।",
+    reviewNoRating: "अभी कोई रेटिंग नहीं",
+    reviewThatsYou: "इस डिवाइस पर सेव",
+    reviewAverage: "औसत रेटिंग",
+    reviewCountOne: "रिव्यू",
+    reviewCountMany: "रिव्यू",
+    reviewWaHeader: "नमस्ते अनसीन काशी! वेबसाइट के लिए मेरा रिव्यू:",
+    todayLabel: "आज"
   }
 };
 
@@ -547,6 +640,7 @@ let currentLanguage = getStored("uk_language", "en");
 let activeCatalogCategory = "all";
 let activeQuickFilter = "all";
 let activeAudioPlaceId = null;
+let lastModalTrigger = null;
 
 function fillCounts(text) {
   return String(text)
@@ -575,7 +669,7 @@ function getPlaceDesc(place) {
 }
 
 function getPlaceThumb(place) {
-  return place.image.replace(/^images\//, "images/thumbs/").replace(/\.jpe?g$/i, ".webp");
+  return place.image || "images/default-kashi.jpg";
 }
 
 function getCategoryLabel(cat) {
@@ -630,6 +724,7 @@ function loadCuratedTrail(key, buttonEl) {
 
   favourites = [...trail.ids];
   saveStored("uk_favourites", favourites);
+  syncTrailUrl();
   renderFavourites();
   filterCatalog();
 
@@ -764,6 +859,9 @@ function renderDestinations(list) {
             <button type="button" class="${isPlaying ? "playing" : ""}" data-audio="${place.id}">
               ${isPlaying ? t("stopShort") : t("listenShort")}
             </button>
+            <button type="button" data-share="${place.id}" aria-label="${t("shareShort")}">
+              ${t("shareShort")}
+            </button>
           </div>
         </div>
       </div>
@@ -834,6 +932,49 @@ function initCatalogPage() {
 // TRAIL / FAVOURITES + ROUTE MAP + SHARE + WHATSAPP + EXPORT
 // ==========================================
 
+function syncTrailUrl() {
+  if (!window.history || !window.history.replaceState) return;
+  try {
+    const url = new URL(window.location.href);
+    if (favourites.length) {
+      url.searchParams.set("trail", favourites.join(","));
+    } else {
+      url.searchParams.delete("trail");
+    }
+    window.history.replaceState({}, "", url);
+  } catch (error) {
+    // URL update is optional. The trail still works without it.
+  }
+}
+
+let toastTimer = null;
+function showToast(message) {
+  let toast = document.getElementById("ukToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "ukToast";
+    toast.className = "uk-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3400);
+}
+
+function sharePlace(id) {
+  const place = destinations.find(p => p.id === id);
+  if (!place) return;
+  const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.map);
+  const message = t("shareMsg")
+    .replace("{name}", getPlaceName(place))
+    .replace("{time}", place.time)
+    .replace("{map}", mapUrl);
+  window.open(getWhatsAppShareLink(message), "_blank", "noopener");
+}
+
 function getOrderedSavedPlaces() {
   return favourites
     .map(id => destinations.find(place => place.id === id))
@@ -847,6 +988,7 @@ function toggleFavourite(id) {
     favourites.push(id);
   }
   saveStored("uk_favourites", favourites);
+  syncTrailUrl();
   filterCatalog();
   renderFavourites();
 }
@@ -921,6 +1063,7 @@ function openFullMapRoute() {
   }
 
   // Google Maps supports up to 10 stops cleanly in /dir/ URLs
+  if (savedPlaces.length > 10) showToast(t("routeLimitNote"));
   const routeStops = savedPlaces.slice(0, 10).map(p => encodeURIComponent(p.map)).join("/");
   window.open("https://www.google.com/maps/dir/" + routeStops, "_blank", "noopener");
 }
@@ -1000,6 +1143,7 @@ document.getElementById("exportGuide")?.addEventListener("click", exportGuide);
 document.getElementById("clearTrail")?.addEventListener("click", () => {
   favourites = [];
   saveStored("uk_favourites", favourites);
+  syncTrailUrl();
   filterCatalog();
   renderFavourites();
 });
@@ -1034,6 +1178,10 @@ function openGhatModal(index) {
   const ghat = all84Ghats[index];
   const modal = document.getElementById("ghatModal");
   if (!ghat || !modal) return;
+
+  if (!document.getElementById("ghatListModal")?.classList.contains("open")) {
+    lastModalTrigger = document.activeElement;
+  }
 
   const stepNum = String(index + 1).padStart(2, "0");
   const ghatDisplayName = currentLanguage === "hi" ? ghat.nameHi : ghat.name;
@@ -1070,11 +1218,35 @@ function openGhatModal(index) {
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ghat.name + ", Varanasi")}`;
 
   modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("closeGhatModal")?.focus();
+}
+
+function closeGhatModal() {
+  const modal = document.getElementById("ghatModal");
+  if (!modal || !modal.classList.contains("open")) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+
+  const listModal = document.getElementById("ghatListModal");
+  if (listModal?.classList.contains("open")) {
+    // The ghat list is still open behind the detail pop-up.
+    document.getElementById("ghatSearchInput")?.focus();
+    return;
+  }
+
+  document.body.style.overflow = "";
+  if (lastModalTrigger && document.body.contains(lastModalTrigger)) {
+    lastModalTrigger.focus();
+  }
+  lastModalTrigger = null;
 }
 
 function openGhatListModal() {
   const modal = document.getElementById("ghatListModal");
   if (!modal) return;
+  lastModalTrigger = document.activeElement;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -1083,14 +1255,19 @@ function openGhatListModal() {
     search.value = "";
     renderGhatTimeline();
   }
+  search?.focus();
 }
 
 function closeGhatListModal() {
   const modal = document.getElementById("ghatListModal");
-  if (!modal) return;
+  if (!modal || !modal.classList.contains("open")) return;
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (lastModalTrigger && document.body.contains(lastModalTrigger)) {
+    lastModalTrigger.focus();
+  }
+  lastModalTrigger = null;
 }
 
 document.getElementById("ghatSearchInput")?.addEventListener("input", e => renderGhatTimeline(e.target.value));
@@ -1133,6 +1310,8 @@ function updateLanguage() {
   updateCategoryCounts();
   renderCuratedTrails();
   renderFavourites();
+  renderReviews();
+  renderTodayStrip();
   renderGhatTimeline(document.getElementById("ghatSearchInput")?.value || "");
   if (document.getElementById("destinationGrid")) {
     setCatalogCategory(activeCatalogCategory);
@@ -1229,7 +1408,7 @@ backToTop?.addEventListener("click", () => {
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   const detail = document.getElementById("ghatModal");
-  if (detail?.classList.contains("open")) detail.classList.remove("open");
+  if (detail?.classList.contains("open")) closeGhatModal();
   else closeGhatListModal();
 });
 
@@ -1261,10 +1440,393 @@ document.addEventListener("click", event => {
   const stepCard = event.target.closest("[data-ghat-index]");
   if (stepCard) openGhatModal(Number(stepCard.dataset.ghatIndex));
 
+  const shareButton = event.target.closest("[data-share]");
+  if (shareButton) sharePlace(Number(shareButton.dataset.share));
+
   if (event.target.id === "closeGhatModal" || event.target.id === "ghatModal") {
-    document.getElementById("ghatModal")?.classList.remove("open");
+    closeGhatModal();
   }
 });
+
+// ==========================================
+// TODAY IN KASHI STRIP (SHORT WEATHER + SUN TIMES)
+// ==========================================
+
+let todayWeatherData = null;
+
+function todayWeatherLabel(code) {
+  const hi = currentLanguage === "hi";
+  const c = Number(code);
+  if (c === 0) return hi ? "साफ़" : "Clear";
+  if (c <= 2) return hi ? "हल्के बादल" : "Partly cloudy";
+  if (c === 3) return hi ? "बादल छाए" : "Overcast";
+  if (c === 45 || c === 48) return hi ? "कोहरा" : "Fog";
+  if (c >= 51 && c <= 57) return hi ? "बूँदाबाँदी" : "Drizzle";
+  if (c >= 61 && c <= 67) return hi ? "बारिश" : "Rain";
+  if (c >= 71 && c <= 77) return hi ? "बर्फ़" : "Snow";
+  if (c >= 80 && c <= 82) return hi ? "बारिश के झोंके" : "Rain showers";
+  if (c >= 95) return hi ? "आंधी और बिजली" : "Thunderstorm";
+  return hi ? "मौसम" : "Weather";
+}
+
+function formatIstClock(iso) {
+  const time = String(iso || "").slice(11, 16);
+  if (!/^\d{2}:\d{2}$/.test(time)) return "–";
+  const [hours, minutes] = time.split(":").map(Number);
+  const suffix = hours >= 12 ? "PM" : "AM";
+  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+  return `${hour12}:${String(minutes).padStart(2, "0")} ${suffix}`;
+}
+
+function getAartiTimeText() {
+  const month = new Date().getMonth();
+  const isWinter = month >= 9 || month <= 1;
+  return t(isWinter ? "todayAartiWinter" : "todayAartiSummer");
+}
+
+function renderTodayStrip() {
+  const strip = document.getElementById("today");
+  if (!strip) return;
+
+  const dateEl = document.getElementById("todayDate");
+  const aartiEl = document.getElementById("todayAarti");
+  if (dateEl) {
+    dateEl.textContent = new Date().toLocaleDateString(currentLanguage === "hi" ? "hi-IN" : "en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+  }
+  if (aartiEl) aartiEl.textContent = `${t("todayAarti")}: ${getAartiTimeText()}`;
+
+  const weatherEl = document.getElementById("todayWeather");
+  const riseEl = document.getElementById("todaySunrise");
+  const setEl = document.getElementById("todaySunset");
+  if (weatherEl) {
+    if (todayWeatherData) {
+      const temp = Math.round(todayWeatherData.current.temperature_2m);
+      weatherEl.textContent = `${temp}°C · ${todayWeatherLabel(todayWeatherData.current.weather_code)}`;
+    } else {
+      weatherEl.textContent = weatherEl.dataset.error === "1" ? t("todayWeatherError") : "…";
+    }
+  }
+  if (todayWeatherData && todayWeatherData.daily) {
+    if (riseEl) riseEl.textContent = formatIstClock(todayWeatherData.daily.sunrise?.[0]);
+    if (setEl) setEl.textContent = formatIstClock(todayWeatherData.daily.sunset?.[0]);
+  }
+}
+
+async function initTodayStrip() {
+  const strip = document.getElementById("today");
+  if (!strip) return;
+  renderTodayStrip();
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
+  try {
+    const res = await fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=25.3109&longitude=83.0107" +
+      "&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=Asia%2FKolkata&forecast_days=1",
+      { signal: controller.signal }
+    );
+    if (!res.ok) throw new Error("Weather HTTP " + res.status);
+    const data = await res.json();
+    if (data && data.current && data.daily) todayWeatherData = data;
+  } catch (error) {
+    todayWeatherData = null;
+    const weatherEl = document.getElementById("todayWeather");
+    if (weatherEl) weatherEl.dataset.error = "1";
+  } finally {
+    clearTimeout(timer);
+  }
+  renderTodayStrip();
+}
+
+// ==========================================
+// REVIEWS SECTION
+// ==========================================
+
+// Published reviews are shown to every visitor.
+// To publish a review, add an item here, for example:
+// { name: "Ananya", rating: 5, text: "The ghat walk at sunrise was unforgettable.", date: "December 2026" }
+const publishedReviews = [];
+
+let sheetReviews = null;
+let sheetRequestId = 0;
+
+// Load public reviews from the Google Sheet through a script tag (JSONP).
+// This works from a static site without CORS problems.
+function loadSheetReviews(callback) {
+  if (!REVIEWS_SHEET_URL) return;
+  const requestId = ++sheetRequestId;
+  const cbName = "__ukReviewsCb" + requestId;
+  const script = document.createElement("script");
+  let finished = false;
+  const finish = data => {
+    if (finished) return;
+    finished = true;
+    script.remove();
+    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+    if (requestId !== sheetRequestId) return;
+    if (data && Array.isArray(data.reviews)) {
+      sheetReviews = data.reviews;
+      renderReviews();
+      if (typeof callback === "function") callback(sheetReviews);
+    } else if (typeof callback === "function") {
+      callback(null);
+    }
+  };
+  window[cbName] = data => finish(data);
+  script.onerror = () => finish(null);
+  script.src = REVIEWS_SHEET_URL + (REVIEWS_SHEET_URL.indexOf("?") === -1 ? "?" : "&") + "callback=" + cbName;
+  document.head.appendChild(script);
+  setTimeout(() => finish(null), 12000);
+}
+
+function postReviewToSheet(review) {
+  if (!REVIEWS_SHEET_URL) return;
+  try {
+    fetch(REVIEWS_SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ name: review.name, rating: review.rating, text: review.text })
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+function getLocalReviews() {
+  const saved = getStored("uk_reviews", []);
+  return Array.isArray(saved) ? saved : [];
+}
+
+function formatReviewDate(value) {
+  const raw = String(value || "");
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return raw;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return date.toLocaleDateString(currentLanguage === "hi" ? "hi-IN" : "en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function getStarString(rating) {
+  const value = Math.max(1, Math.min(5, Math.round(Number(rating) || 1)));
+  return "★".repeat(value) + "☆".repeat(5 - value);
+}
+
+function renderReviews() {
+  const list = document.getElementById("reviewsList");
+  const summary = document.getElementById("reviewsSummary");
+  if (!list) return;
+
+  const sheetMode = Boolean(REVIEWS_SHEET_URL);
+  const showSheetReviews = sheetMode && Array.isArray(sheetReviews);
+  const allReviews = showSheetReviews
+    ? [...sheetReviews.map(r => ({ ...r, fromSheet: true })), ...publishedReviews]
+    : [...getLocalReviews().map(r => ({ ...r, local: true })), ...publishedReviews];
+
+  if (summary) {
+    summary.innerHTML = "";
+    if (allReviews.length) {
+      const total = allReviews.reduce((sum, review) => sum + (Number(review.rating) || 0), 0);
+      const average = total / allReviews.length;
+      const box = document.createElement("div");
+      box.className = "reviews-average";
+      const score = document.createElement("strong");
+      score.textContent = average.toFixed(1);
+      const meta = document.createElement("div");
+      const stars = document.createElement("span");
+      stars.className = "review-stars";
+      stars.setAttribute("aria-hidden", "true");
+      stars.textContent = getStarString(average);
+      const count = document.createElement("small");
+      count.textContent = `${t("reviewAverage")} · ${allReviews.length} ${allReviews.length === 1 ? t("reviewCountOne") : t("reviewCountMany")}`;
+      meta.appendChild(stars);
+      meta.appendChild(count);
+      box.appendChild(score);
+      box.appendChild(meta);
+      summary.appendChild(box);
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = t("reviewNoRating");
+      summary.appendChild(empty);
+    }
+  }
+
+  list.innerHTML = "";
+  if (!allReviews.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = t("reviewNoReviews");
+    list.appendChild(empty);
+    return;
+  }
+
+  allReviews.forEach(review => {
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const head = document.createElement("div");
+    head.className = "review-head";
+    const avatar = document.createElement("span");
+    avatar.className = "review-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = String(review.name || "?").trim().charAt(0).toUpperCase() || "?";
+    const who = document.createElement("div");
+    const nameEl = document.createElement("strong");
+    nameEl.textContent = review.name || "Traveller";
+    who.appendChild(nameEl);
+    if (review.date) {
+      const dateEl = document.createElement("small");
+      dateEl.textContent = formatReviewDate(review.date);
+      who.appendChild(dateEl);
+    }
+    head.appendChild(avatar);
+    head.appendChild(who);
+    card.appendChild(head);
+
+    const stars = document.createElement("div");
+    stars.className = "review-stars";
+    stars.setAttribute("aria-label", review.rating + " out of 5");
+    stars.textContent = getStarString(review.rating);
+    card.appendChild(stars);
+
+    const text = document.createElement("p");
+    text.textContent = review.text || "";
+    card.appendChild(text);
+
+    if (review.local) {
+      const tag = document.createElement("small");
+      tag.className = "review-local-tag";
+      tag.textContent = t("reviewThatsYou");
+      card.appendChild(tag);
+    }
+    list.appendChild(card);
+  });
+}
+
+function initReviewForm() {
+  const form = document.getElementById("reviewForm");
+  if (!form) return;
+
+  const starInput = document.getElementById("starInput");
+  const status = document.getElementById("reviewStatus");
+  const waLink = document.getElementById("reviewWaSend");
+  const nameInput = document.getElementById("reviewName");
+  const textInput = document.getElementById("reviewText");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  const note = document.querySelector('[data-i18n="reviewFormNote"]');
+  if (REVIEWS_SHEET_URL && note) {
+    note.setAttribute("data-i18n", "reviewFormNotePublic");
+    updateLanguage();
+  }
+
+  const setStatus = (message, isError) => {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.toggle("error", Boolean(isError));
+  };
+
+  const paintStars = () => {
+    if (!starInput) return;
+    const checked = form.querySelector('input[name="reviewRating"]:checked');
+    const value = checked ? Number(checked.value) : 0;
+    starInput.querySelectorAll("label").forEach(label => {
+      const starValue = Number(String(label.getAttribute("for")).replace("star", ""));
+      label.classList.toggle("filled", starValue <= value);
+    });
+  };
+  starInput?.addEventListener("change", paintStars);
+
+  const resetForm = () => {
+    form.reset();
+    if (starInput) starInput.querySelectorAll("label").forEach(label => label.classList.remove("filled"));
+  };
+
+  const showWaFallback = review => {
+    if (!waLink) return;
+    const message = `${t("reviewWaHeader")}\n\n${review.name} · ${review.rating}/5\n${review.text}`;
+    waLink.href = getWhatsAppLink(message);
+    waLink.hidden = false;
+  };
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = (nameInput?.value || "").trim();
+    const text = (textInput?.value || "").trim();
+    const checked = form.querySelector('input[name="reviewRating"]:checked');
+    const rating = checked ? Number(checked.value) : 0;
+
+    if (!name) return setStatus(t("reviewNeedName"), true);
+    if (!rating) return setStatus(t("reviewNeedRating"), true);
+    if (text.length < 10) return setStatus(t("reviewNeedText"), true);
+
+    const review = {
+      id: Date.now(),
+      name: name.slice(0, 40),
+      rating,
+      text: text.slice(0, 600),
+      date: new Date().toLocaleDateString(currentLanguage === "hi" ? "hi-IN" : "en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      })
+    };
+
+    // Without a sheet URL, keep the review on this device only.
+    if (!REVIEWS_SHEET_URL) {
+      const saved = getLocalReviews();
+      saved.unshift(review);
+      saveStored("uk_reviews", saved.slice(0, 50));
+      showWaFallback(review);
+      resetForm();
+      setStatus(t("reviewThanks"), false);
+      renderReviews();
+      return;
+    }
+
+    // With a sheet URL, save the review to the Google Sheet,
+    // then wait for it to show up in the public list.
+    const sameReview = r =>
+      String(r.name || "").trim() === review.name &&
+      Number(r.rating) === review.rating &&
+      String(r.text || "").trim() === review.text;
+    const beforeCount = Array.isArray(sheetReviews) ? sheetReviews.filter(sameReview).length : 0;
+
+    if (waLink) waLink.hidden = true;
+    if (submitBtn) submitBtn.disabled = true;
+    setStatus(t("reviewSending"), false);
+    postReviewToSheet(review);
+
+    let tries = 0;
+    const checkPosted = () => {
+      tries += 1;
+      loadSheetReviews(fresh => {
+        if (fresh && fresh.filter(sameReview).length > beforeCount) {
+          if (submitBtn) submitBtn.disabled = false;
+          resetForm();
+          setStatus(t("reviewThanksPublished"), false);
+          return;
+        }
+        if (tries < REVIEW_POLL_TRIES) {
+          setTimeout(checkPosted, REVIEW_POLL_DELAY);
+        } else {
+          if (submitBtn) submitBtn.disabled = false;
+          setStatus(t("reviewSendFailed"), true);
+          showWaFallback(review);
+        }
+      });
+    };
+    setTimeout(checkPosted, REVIEW_POLL_DELAY);
+  });
+
+  if (REVIEWS_SHEET_URL) loadSheetReviews();
+}
 
 // ==========================================
 // PWA SERVICE WORKER REGISTRATION
@@ -1291,6 +1853,8 @@ function initializeWebsite() {
   updateLanguage();
   updateDataCounts();
   initWhatsAppLinks();
+  initReviewForm();
+  initTodayStrip();
   registerServiceWorker();
 }
 

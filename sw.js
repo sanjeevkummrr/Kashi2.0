@@ -1,4 +1,4 @@
-const CACHE_NAME = "unseen-kashi-v3";
+const CACHE_NAME = "unseen-kashi-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,15 @@ const CORE_ASSETS = [
   "./script.js",
   "./live.js",
   "./manifest.json",
-  "./images/default-kashi.jpg"
+  "./images/default-kashi.jpg",
+  "./images/gallery/ganga-sunrise.webp",
+  "./images/gallery/old-kashi-lane.webp",
+  "./images/gallery/evening-aarti.webp",
+  "./images/gallery/kashi-vishwanath.webp",
+  "./images/icon-192.png",
+  "./images/icon-512.png",
+  "./vendor/leaflet/leaflet.css",
+  "./vendor/leaflet/leaflet.js"
 ];
 
 self.addEventListener("install", event => {
@@ -31,15 +39,29 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+  const request = event.request;
+  const sameOrigin = new URL(request.url).origin === self.location.origin;
+
   event.respondWith(
-    fetch(event.request)
+    fetch(request)
       .then(response => {
-        if (response && response.status === 200 && response.type === "basic") {
+        if (sameOrigin && response && response.status === 200 && response.type === "basic") {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then(res => res || caches.match("./index.html")))
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        // An offline image should fall back to a photo, not to an HTML page.
+        if (sameOrigin && request.destination === "image") {
+          return caches.match("./images/default-kashi.jpg");
+        }
+        if (request.mode === "navigate") {
+          return caches.match("./index.html");
+        }
+        return Response.error();
+      })
   );
 });
