@@ -1860,8 +1860,26 @@ function initLiveEvents() {
   document.addEventListener("uk:language", applyLiveLanguage);
 }
 
+function applyThemeLive() {
+  try {
+    const mode = JSON.parse(localStorage.getItem("uk_theme") || '"light"');
+    const isDark = mode === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    const btn = document.getElementById("themeToggle");
+    if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+  } catch (e) {}
+}
+function toggleThemeLive() {
+  const isDark = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("uk_theme", JSON.stringify(isDark ? "dark" : "light")); } catch (e) {}
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+}
+
 function initLivePage() {
   if (!document.getElementById("panel-map")) return;
+  applyThemeLive();
+  document.getElementById("themeToggle")?.addEventListener("click", toggleThemeLive);
   initLiveTabs();
   applyLiveLanguage();
   initLiveMap();

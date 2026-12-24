@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('uk_theme')||'"light"');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
 </head>
 <body>
 
@@ -58,6 +59,7 @@
           <path d="M16.01 3C8.84 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.74A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm0 23.75c-2.06 0-4.08-.55-5.84-1.6l-.42-.25-3.96 1.03 1.06-3.86-.27-.44a10.68 10.68 0 0 1-1.64-5.63c0-5.91 4.82-10.72 10.74-10.72 5.91 0 10.72 4.81 10.72 10.72 0 5.92-4.81 10.75-10.39 10.75zm5.88-8.04c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.15-.15.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.86.4-.29.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/>
         </svg>
       </a>
+      <button id="themeToggle" class="language-btn" aria-label="Toggle theme" title="Toggle dark mode">🌙</button>
       <button id="languageToggle" class="language-btn" aria-label="Switch Language">हिंदी</button>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
@@ -164,7 +166,7 @@
 
   <!-- FLOATING WHATSAPP TRAIL BAR -->
   <div id="floatingTrailBar" class="floating-trail-bar" style="display: none;">
-    <span id="floatingTrailCount">0 Places added</span>
+    <span id="floatingTrailCount" role="status" aria-live="polite">0 Places added</span>
     <button id="floatingWhatsappBtn" class="btn btn-gold" data-i18n="floatingWaBtn">
       Ask Time & Plan on WhatsApp ↗
     </button>

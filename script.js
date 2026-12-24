@@ -297,6 +297,7 @@ const translations = {
     copyTrailLinkBtn: "Copy Trail Link",
     copiedTrailLinkBtn: "✓ Link Copied!",
     exportGuideBtn: "Print / Save Guide as PDF ↓",
+    exportCalendarBtn: "Add to Calendar (.ics) ↓",
     printGuideTitle: "My Kashi Trail",
     printGuideStops: "stops",
     printGuidePrepared: "Prepared on",
@@ -464,6 +465,7 @@ const translations = {
     copyTrailLinkBtn: "ट्रेल लिंक कॉपी करें",
     copiedTrailLinkBtn: "✓ लिंक कॉपी हुआ!",
     exportGuideBtn: "गाइड प्रिंट करें / PDF सेव करें ↓",
+    exportCalendarBtn: "कैलेंडर में जोड़ें (.ics) ↓",
     printGuideTitle: "मेरी काशी यात्रा",
     printGuideStops: "स्थान",
     printGuidePrepared: "तैयारी:",
@@ -633,6 +635,18 @@ function saveStored(key, value) {
   } catch (error) {
     console.warn("Storage save failed:", error);
   }
+}
+
+let themeMode = getStored("uk_theme", "light");
+function applyTheme(mode) {
+  themeMode = mode === "dark" ? "dark" : "light";
+  document.documentElement.classList.toggle("dark", themeMode === "dark");
+  saveStored("uk_theme", themeMode);
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.textContent = themeMode === "dark" ? "☀️" : "🌙";
+}
+function toggleTheme() {
+  applyTheme(themeMode === "dark" ? "light" : "dark");
 }
 
 let favourites = getStored("uk_favourites", []);
@@ -1134,6 +1148,60 @@ function exportGuide() {
   }, { once: true });
   window.print();
 }
+
+function exportCalendar() {
+  const savedPlaces = getOrderedSavedPlaces();
+  if (!savedPlaces.length) return;
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const toIcsDate = (d) =>
+    d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00Z";
+
+  // Build an all-day-ish schedule starting 06:00 IST, 90 min per stop.
+  const base = new Date();
+  base.setHours(6, 0, 0, 0);
+  let cursor = new Date(base.getTime());
+
+  const events = savedPlaces.map((place, idx) => {
+    const start = new Date(cursor.getTime());
+    const end = new Date(cursor.getTime() + 90 * 60 * 1000);
+    cursor = new Date(end.getTime() + 15 * 60 * 1000);
+    const uid = `kashi-trail-${place.id}-${Date.now()}@unseenkashi`;
+    const desc = (getPlaceDesc(place) || "").replace(/\n/g, " ") + "\nMap: https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.map);
+    return [
+      "BEGIN:VEVENT",
+      `UID:${uid}`,
+      `DTSTAMP:${toIcsDate(new Date())}`,
+      `DTSTART:${toIcsDate(start)}`,
+      `DTEND:${toIcsDate(end)}`,
+      `SUMMARY:${getPlaceName(place)}`,
+      `LOCATION:${place.map}`,
+      `DESCRIPTION:${desc.replace(/,/g, "\\,").replace(/;/g, "\\;")}`,
+      "END:VEVENT"
+    ].join("\r\n");
+  });
+
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Unseen Kashi//Trail//EN",
+    "CALSCALE:GREGORIAN",
+    ...events,
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "kashi-trail.ics";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.getElementById("exportCalendar")?.addEventListener("click", exportCalendar);
 
 document.getElementById("sendTrailWhatsapp")?.addEventListener("click", redirectToWhatsAppTrail);
 document.getElementById("floatingWhatsappBtn")?.addEventListener("click", redirectToWhatsAppTrail);
@@ -1852,6 +1920,8 @@ function initializeWebsite() {
   initCatalogPage();
   updateLanguage();
   updateDataCounts();
+  applyTheme(themeMode);
+  document.getElementById("themeToggle")?.addEventListener("click", toggleTheme);
   initWhatsAppLinks();
   initReviewForm();
   initTodayStrip();

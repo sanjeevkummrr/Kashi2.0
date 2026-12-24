@@ -3238,3 +3238,27 @@ body.has-trail-bar {
     font-size: 16px;
   }
 }
+
+/* =========================================
+   DARK MODE (user toggle, persisted)
+========================================= */
+html.dark {
+  --bg: #1a1412;
+  --surface: #2a1f1a;
+  --surface-light: #3a2c24;
+  --ivory: #f4e6d3;
+  --muted: #c9a88a;
+  --gold: #e09a5a;
+  --gold-light: #f0b07a;
+  --maroon: #c06050;
+  --border: rgba(224, 154, 90, 0.30);
+}
+html.dark body { background: var(--bg); color: var(--ivory); }
+html.dark img { opacity: 0.92; }
+
+/* Visible keyboard focus for accessibility */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
